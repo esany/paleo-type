@@ -497,6 +497,7 @@ Testdateien, aus denen keine Anforderung einen Test nennt. Sie können trotzdem 
 - `tests/test_engineering_context.py`
 - `tests/test_governance_ownership.py`
 - `tests/test_metrics.py`
+- `tests/test_pocock_skills.py`
 - `tests/test_prompt.py`
 - `tests/test_recovery_assurance.py`
 - `tests/test_regii3_crosswalk_restart.py`
