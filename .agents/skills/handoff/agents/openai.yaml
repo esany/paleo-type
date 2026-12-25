@@ -1,0 +1,5 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Check restartability from a remote branch and its owners"
+policy:
+  allow_implicit_invocation: false

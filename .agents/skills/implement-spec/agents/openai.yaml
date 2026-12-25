@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Spec"
+  short_description: "Work through authorized slices of a specification"
+policy:
+  allow_implicit_invocation: false
