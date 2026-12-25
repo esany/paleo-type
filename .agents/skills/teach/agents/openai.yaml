@@ -1,0 +1,5 @@
+interface:
+  display_name: "Teach"
+  short_description: "Teach through a worked example and recall in chat"
+policy:
+  allow_implicit_invocation: false

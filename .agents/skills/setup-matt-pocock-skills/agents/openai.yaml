@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Matt Pocock Skills"
+  short_description: "Verify the existing integration without changing settings"
+policy:
+  allow_implicit_invocation: false

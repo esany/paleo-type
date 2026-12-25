@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wizard"
+  short_description: "Guide a human-only step without shell scripts or secrets"
+policy:
+  allow_implicit_invocation: false
