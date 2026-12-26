@@ -504,6 +504,7 @@ Testdateien, aus denen keine Anforderung einen Test nennt. Sie können trotzdem 
 - `tests/test_regii5_packet_benchmark.py`
 - `tests/test_regii5_visual_retrieval.py`
 - `tests/test_sd_ka_wp6_qualification.py`
+- `tests/test_wk1.py`
 
 ## Funktionen nach Rang
 
