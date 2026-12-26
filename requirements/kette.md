@@ -14,13 +14,13 @@ Erzeugt von `tools/anforderungskette.py` aus `requirements/beduerfnisse.tsv` und
 |---|---:|---:|---:|---:|
 | immer | 47 | 14 | 17 | 16 |
 | G1 | 7 | 3 | 2 | 2 |
-| G2 | 30 | 5 | 1 | 24 |
+| G2 | 30 | 6 | 1 | 23 |
 | G3 | 8 | 0 | 2 | 6 |
 | G4 | 3 | 0 | 0 | 3 |
 | G5 | 3 | 0 | 1 | 2 |
 | G6 | 23 | 0 | 13 | 10 |
 | Auslöser (bei Bedarf) | 14 | 1 | 5 | 8 |
-| **alle** | **135** | 23 | 41 | 71 |
+| **alle** | **135** | 24 | 41 | 70 |
 
 Bei **18** Anforderungen lautet die Selbstbewertung in der Spalte `current_support` ohne Einschränkung „adequate“ oder „strong“, aber kein Test ist genannt: ARCH-007, PHIL-001, PHIL-004, PHIL-006, PHIL-009, DOM-002, DOM-004, DOM-007, ONO-001, ONO-007, ONO-008, MET-009, GWP-006, RSE-002, RSE-009, AI-003, UX-002, UX-007. Die Selbstbewertung stammt aus KI-Fachaudits (#26–#37; Tabelle angelegt am 27.08.2026, vor dieser Änderung zuletzt am 08.09.2026 geändert) und ist eine Auskunft, kein Beleg.
 
@@ -140,7 +140,7 @@ O-Ton (abgeleitet): „Gerade versuche die entstehenden Forschungsdaten mitzules
 |---|---|---|---|
 | UX-002 | Aktive Quelle und Stelle ohne Technikwissen sichtbar | immer | Prüfung im Gebrauch |
 | UX-007 | Stufe, Lücken, nächster Schritt ohne Chat sichtbar | immer | **kein Test bekannt**, Prüfung im Gebrauch |
-| EDIT-008 | Lesbare Ansicht aus den Daten erzeugt | G2 | **kein Test bekannt** |
+| EDIT-008 | Lesbare Ansicht aus den Daten erzeugt | G2 | Test genannt (2) |
 | GWP-010 | Ausgaben aus den Daten erzeugt, nie von Hand doppelt | G2 | Test genannt (2) |
 | RSE-006 | Ansichten werden erzeugt, nicht gepflegt | G2 | **kein Test bekannt** |
 | UX-003 | Diplomatischer Text in Lesefolge lesbar | G2 | **kein Test bekannt**, Prüfung im Gebrauch |
@@ -243,7 +243,7 @@ O-Ton (abgeleitet): „ich erwarte funktionalität, wo keine Ist“
 |---|---|---|---|
 | AI-008 | Feste Fehlerklassen prüft ein Werkzeug, nicht die KI | immer | Test genannt (3) |
 | RSE-001 | Jedes Werkzeug dient einer Anforderung | immer | **kein Test bekannt** |
-| EDIT-008 | Lesbare Ansicht aus den Daten erzeugt | G2 | **kein Test bekannt** |
+| EDIT-008 | Lesbare Ansicht aus den Daten erzeugt | G2 | Test genannt (2) |
 | GWP-010 | Ausgaben aus den Daten erzeugt, nie von Hand doppelt | G2 | Test genannt (2) |
 | RSE-006 | Ansichten werden erzeugt, nicht gepflegt | G2 | **kein Test bekannt** |
 | UX-009 | Ansichten sind abgeleitet, keine zweite Wahrheit | G2 | Test genannt (2) |
@@ -414,7 +414,6 @@ Prüfbare Anforderungen ohne bekannten Test, geordnet danach, ab wann sie gelten
 | G2 | EDIT-001 | Diplomatischer Text getrennt von Ansicht | B-01, B-03 |  |
 | G2 | EDIT-002 | Seiten, Zeilen, Lesefolge bleiben erhalten | B-01, B-03 |  |
 | G2 | EDIT-003 | Text, Befund, Ergänzung, Normalform getrennt | B-01, B-03 |  |
-| G2 | EDIT-008 | Lesbare Ansicht aus den Daten erzeugt | B-04, B-07 | EDIT-001, EDIT-002, EDIT-003 |
 | G2 | COD-004 | Layout, Randnotizen, Lesefolge darstellbar | B-01 |  |
 | G2 | COD-005 | Schaden getrennt von Leseunsicherheit | B-05, B-01 |  |
 | G2 | ONO-001 | Namensform getrennt von Person oder Ort | B-01, B-02 |  |
