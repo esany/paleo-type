@@ -4,8 +4,8 @@
 
 Source blobs used for this generation:
 - `306v.tsv` — `d73cf39d016d4ad47e9ada3709911f0debb4f563`
-- `307r.tsv` — `300ff211132524bd28e8eac9dccc4befccc14614`
-- `307v.tsv` — `51d343baf9e100e792c57731645101bfd2bd897b`
+- `307r.tsv` — `62a1020eea7b253ef12b0ac097f11c20d77349e8`
+- `307v.tsv` — `00b33a19c4a0fa0c1b806cebc6c0e0272d18a3bc`
 - `308r.tsv` — `ddf972cc2602b3a8aa1622ca0d67cb5fc4eb4871`
 - `308v.tsv` — `157a06a03f2e860d9275f7f3fdfddf88b1c55287`
 - `309r.tsv` — `2f0423b2047d23b1baf461bfe29b7fecf5b87510`
@@ -37,12 +37,12 @@ Source blobs used for this generation:
 ## fol. 307r / image 668
 
 **307r-01**  Kirchhauß zů Laßa
-**307r-02**  It̄ ⟦unclear: G…⟧
+**307r-02**  It̄ Greffendorff
 **307r-03**  It̄ ⟦unclear⟧ der pfarrer
 **307r-04**  ahn außstehenden geldt, ⟦unclear⟧ alle
 **307r-05**  ⟦unclear⟧
 **307r-06**  silbernn kelich
-**307r-07**  Kirchhauß zů ⟦unclear: parem⟧,
+**307r-07**  Kirchhauß zů paren,
 **307r-08**  It̄ ⟦unclear: numeral/accounting notation + text⟧
 **307r-09**  silbernn kelich
 **307r-10**  It̄ ⟦unclear: numeral/accounting notation + text⟧
@@ -73,7 +73,7 @@ Source blobs used for this generation:
 **307v-13**  sollen,
 **307v-14**  Das dem kirchner zů knawen aufs der
 **307v-15**  kirchen zů Laßa ⟦unclear⟧, vnd
-**307v-16**  aus der kirchen zů ⟦unclear: p/b…⟧ ⟦unclear⟧
+**307v-16**  aus der kirchen zů ⟦unclear: p…⟧ ⟦unclear⟧
 **307v-17**  ⟦unclear⟧ soll ⟦unclear⟧
 **307v-18**  dem pfarrer zů ⟦unclear⟧ der ⟦unclear⟧
 **307v-19**  ⟦unclear⟧ sein soll,
