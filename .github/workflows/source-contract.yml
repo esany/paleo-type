@@ -21,6 +21,18 @@ jobs:
           python-version: '3.12'
       - name: Run shared deterministic full check
         run: python tools/check.py
+      - name: Check out the exact WK-1 source revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: wk1-head
+          persist-credentials: false
+      - name: WK-1 positiv 768d1e872a758792ebcdae24538c26512749bb4b
+        working-directory: wk1-head
+        run: python tests/test_wk1.py Positive -v
+      - name: WK-1 negativ 768d1e872a758792ebcdae24538c26512749bb4b
+        working-directory: wk1-head
+        run: python tests/test_wk1.py Negative -v
       - name: Human-readable assurance boundary
         if: always()
         run: |
