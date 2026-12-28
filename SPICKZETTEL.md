@@ -18,6 +18,7 @@ Ohne Angabe beziehen sich die Stichworte auf diese Projekte, in dieser Reihenfol
 
 | Du schreibst | an wen | was passiert |
 |---|---|---|
+| **Wiedereinstieg Paleo-Type** | neuer Chat | In `esany/paleo-type` auf `main` dem [Leseweg in der README](README.md#wiedereinstieg) folgen und die gefundenen Bestände nennen. Nur lesen. |
 | **weiter** | Hauptchat (Astra) | Der Chat erledigt zuerst offene Issues mit Label `an:chatgpt` (älteste zuerst), dann den nächsten Durchgang nach Plan und Rückkehrpunkt im `STATUS.md`. Am Ende kommt eine kurze Meldung an dich. |
 | **vorab** / **gegenlesen** | **neuer** Chat im ChatGPT-Projekt (dort liegt das PDF), nicht der Astra-Chat | Der Chat führt [`docs/gegenlesung-vorab.md`](docs/gegenlesung-vorab.md) aus: Er liest offene Seiten blind vorab und legt das Ergebnis im Repo ab. |
 | **Prüfen** + PR-Nummer | Prüfchat (Claude) | Der Chat prüft den PR gegen Plan und Regeln, führt Tests selbst aus und schreibt ein Urteil in den PR. |
@@ -72,6 +73,7 @@ paleo-type: Bei „paleo-type“: Du bist Prüfer, nicht Bauer. Lies im GitHub-R
 
 1. Im alten Chat **„Abschluss“** schreiben und auf die Bestätigung warten.
 2. Neuen Chat öffnen:
+   - Archive und Originale finden: [„Wiedereinstieg Paleo-Type“](README.md#wiedereinstieg)
    - Hauptchat: „weiter“
    - Prüfchat: „paleo-type“
    - Gegenlese-Chat: „gegenlesen“, immer in einem neuen Chat im ChatGPT-Projekt
