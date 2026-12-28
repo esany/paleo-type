@@ -250,6 +250,11 @@
       "path": "0105-pruefung.json",
       "bytes": 16651,
       "sha256": "d3871fd9562ceb4e7ad08c64034b5a68fbfa4b1b97bc53c1a3f1a4b51c29254a"
+    },
+    {
+      "path": "0105-pruefung-02.json",
+      "bytes": 11470,
+      "sha256": "1840cec44bb7710cee57d737e2208c7c83fc94687803d3c98d4ca5ee11598bf8"
     }
   ],
   "supplements": [
@@ -260,6 +265,14 @@
       "baseline_ref": "c6e0c5437eda4abe74f722d1ccc68cff817125d7",
       "scope": "Unabhängiger Neulauf und nachgelagerte Herkunftsprüfung. original_review und evidence_scope oben beziehen sich auf den vorherigen Archivstand.",
       "status": "Keine fachliche Freigabe."
+    },
+    {
+      "review_id": "PT-WISSEN-0105-REPRO-02",
+      "date": "2026-12-28",
+      "entrypoint": "0105-pruefung-02.json",
+      "baseline_ref": "6adfba931e1d67299f505005decc62a5f829a7e5",
+      "scope": "Historische Hauptrechnung für 0105 einschließlich aller Einzelauslassungen. Eigene Merkmalsbildung vor dem Sollvergleich.",
+      "status": "Technisch reproduziert. Keine fachliche Freigabe."
     }
   ]
 }
