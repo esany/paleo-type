@@ -17,6 +17,7 @@ Stand: 21.11.2026. Hier stehen nur Hinweise, wo der jeweilige Stand liegt; der S
 - **Aktives Projekt:** `projects/ssta-20578-nr-632/` (Sächsisches Staatsarchiv, 20578, Nr. 632), laut [`SPICKZETTEL.md`](SPICKZETTEL.md).
 - **Forschungspause:** Die Forschung an Nr. 632 ruht seit dem 03.11.2026; der Eigentümer hat das am 14.11.2026 bestätigt. Maßgeblich ist Issue [#399](https://github.com/esany/paleo-type/issues/399). Seit dem 21.11.2026 gilt eine einzige Ausnahme: ein Durchgang am Gesuch 0104R–0107L. Was dazu gehört, steht in [#399](https://github.com/esany/paleo-type/issues/399#issuecomment-7066954647). Ganz endet die Pause erst durch Entscheidung des Eigentümers.
 - **Wo die Forschung zu Nr. 632 liegt:** nicht auf `main`, sondern auf dem Branch `research/nr632-transcription-t0-t1-20261030` (Entwurfs-PR [#359](https://github.com/esany/paleo-type/pull/359)). Der Rückkehrpunkt ist die dortige `projects/ssta-20578-nr-632/STATUS.md`. Die gleichnamige Datei auf `main` ist vom 30.10.2026 und nicht der aktuelle Stand. Die Vorab-Gegenlesung liegt auf dem Branch `review/nr632-gegenlesung-vorab`.
+- **Archive und Originale zu Nr. 632** · [Wiedereinstieg ohne alten Chat](#wiedereinstieg).
 - **Prüfung des Gesamtsystems:** Am 21.11.2026 hat der Eigentümer entschieden: reparieren statt neu starten (D-022 in `DECISIONS.md`). Grundlage ist `engineering/evidence/audits/zweck-und-zielbild-2026-11-21-fassung-2.md`. Die Audit-Kette ([#398](https://github.com/esany/paleo-type/issues/398), [#405](https://github.com/esany/paleo-type/issues/405), [#411](https://github.com/esany/paleo-type/issues/411)–[#413](https://github.com/esany/paleo-type/issues/413) und die Entwurfs-PRs #401, #402, #408, #409, #414) ist auf seine Entscheidung hin beendet: geschlossen, nicht abgenommen, die Branches als `archiv/…` gesichert. Jeder einzelne Reparaturschritt braucht weiter seine Freigabe. Die Ursachenanalyse der bekannten Bugs (Warum-Ketten, Hypothese) steht in `engineering/evidence/audits/warum-ketten-bekannte-bugs-2026-11-21.md`.
 - **Systementwicklung:** Das Vorhaben SD-KA-01 ist abgeschlossen. Laut `engineering/configuration.json` gibt es keinen aktuellen Engineering-Fokus und keine laufende Änderung.
 - **Übergabestand des Prüfchats:** das offene Issue mit Label `uebergabe` ([#368](https://github.com/esany/paleo-type/issues/368)), jüngster Kommentar.
@@ -53,6 +54,22 @@ Ob ein Projekt existiert und welchen Vorrang es hat, wird nie aus der Struktur v
 5. nur von einer freigegebenen Aufgabe oder `NEXT ACTION` aus weiterarbeiten, wenn es eine gibt.
 
 Alter Chat darf nie nötig sein, um den dauerhaften Forschungs- oder Engineering-Stand zu rekonstruieren.
+
+### Wiedereinstieg
+
+**„Wiedereinstieg Paleo-Type“** führt zu den Archivständen für Nr. 632 vom 28.12.2026. Nur lesen. Für den aktuellen Forschungsstand gilt der [Rückkehrpunkt](#aktuelle-lage). Vor einer blinden Gegenlesung die Archive geschlossen lassen.
+
+1. **Technische Versuche.** Im [Archivindex](https://github.com/esany/paleo-type/blob/6a212b02c78a7e917d0e1bbdb62bb188d282dd2c/engineering/evidence/research/zeilen-und-flaechen-2026-12-28/index.json) stehen die Versuche zu 0044, 0104 und 0105. Unter `supplements` führt `PT-WISSEN-0105-REPRO-02` zur Reproduktion. Die Kennung `PT-WISSEN-0105` verbindet den Index mit dem Sitzungsabschluss.
+2. **Private Archive finden.** Über den GitHub-Connector die für das eigene Konto zugänglichen privaten Repos von `esany` auflisten. In jedem die **Branchnamen** nach `paleo-type` durchsuchen. Für jeden Treffer die aktuelle Commit-ID ermitteln und den Dateibaum dieses Commits prüfen. Fehlt ein Zweig, auch die Historie und PRs der zugänglichen Repos nach `paleo-type` durchsuchen.
+
+   | Gesucht | Einstieg auf dem gefundenen Zweig |
+   |---|---|
+   | Dialog und Herkunft | Im Dateibaum des Archivzweigs `sitzungsabschluss.json` vom 28.12.2026 öffnen und die Kennung abgleichen. `evidence` und `topics` führen zu den Belegen. |
+   | Bildbelege | Im Dateibaum des Werkzweigs die `werk.md` zu den Paleo-Type-Bildbelegen suchen. Sie verlinkt auf die ZIP und den Prüfbericht zu den Original-JPEGs. Dieser spätere Nachweis ergänzt die Angaben zur Sicherung im Sitzungsabschluss. |
+
+3. **Originale in OneDrive.** Den Ordnernamen aus „Geprüfter Bestand“ im privaten Prüfbericht in der aktiven OneDrive-Bibliothek suchen. Die ZIP enthält abgeleitete Bildbelege. Den Originalbestand anhand der Bildfolge `0001.jpg` bis `0135.jpg` und der SHA-256-Werte in [corpus/files.tsv](corpus/files.tsv) für `SSTA-ARCHIVIALE-EDD69AA1` identifizieren. Bei mehreren Treffern die aktive Synchronisation prüfen und ältere lokale Kopien getrennt halten.
+
+Beim Wiedereinstieg je Archiv den tatsächlich gelesenen Commit und die Einstiegsdatei nennen. Bei OneDrive zwischen einem dokumentierten Speicherort und heute gelesenen Originalen unterscheiden. Fehlenden Zugriff ausdrücklich benennen. Private Pfade, Dialoge und Bilder bleiben geschützt.
 
 ## Navigation zur Systementwicklung
 
