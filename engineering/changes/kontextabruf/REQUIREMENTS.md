@@ -3,7 +3,7 @@
 **Entwurf ENG-A-0126 · Nr. 632 · 28.12.2026**  
 Wie kann ich eine ausgelassene Korrektur entdecken, wenn ich ihren Namen gar nicht kenne? Der Abruf soll eine nachprüfbare Teilantwort geben und zeigen, was noch ungeklärt ist. Haben alle zugänglichen Quellen dieselbe Lücke und fehlt jede Spur, lässt sich die Existenz des fehlenden Belegs nicht feststellen.
 
-**0 von 61 TSV-Zeilen am vorgesehenen technischen Verbraucher nachgewiesen.** Nach der [zweiten Blindprobe](#zweite-blindprobe) prüfen die neuen Vorschläge [Geltung vor der Freigabe](#gilt-der-beleg-zum-zielzeitpunkt) und [Grenzen für Zusatzabrufe](#wann-ist-ein-weiterer-abruf-nötig). Vorläufer sind die Agentenproben [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf). Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
+**0 von 61 TSV-Zeilen am vorgesehenen technischen Verbraucher nachgewiesen.** Die [dritte Blindprobe](#dritte-blindprobe) untersuchte an Agenten die [nach der zweiten Probe](#zweite-blindprobe) präzisierten Anforderungen an [Geltung vor der Freigabe](#gilt-der-beleg-zum-zielzeitpunkt) und [Grenzen für Zusatzabrufe](#wann-ist-ein-weiterer-abruf-nötig). Vorläufer sind die Agentenproben [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf). Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
 
 ## Einstieg ohne Altchat
 
@@ -421,5 +421,71 @@ Die geschützten Originale bleiben im QA-Archiv. SHA-256 jeweils über das gesam
 | K04t | 4017 | `e3921905f7f6341d377d066c9e38f004db5b21c158434920bfa3df6ba8338894` | `66f3d8ee286d79e47c4f1a77f8a9724dd984f74b633957c141a98fe6420b0976` |
 | K04v | 2062 | `a104190e76c3be7762f2d2f2f5d5406dd3e551482084994dedcea7424b683cc9` | `66f72c6c3542045389d8b936f149fdefadf63a228c52064ecb19284ba69fc5fb` |
 | K04w | 2146 | `7e3bf6a926f5186df1e291a8ad375416a377f83d5a1f69d890e0bcb73b14bff0` | `d1fe79aaad577b85903086b6b25d743c30eeac37e494cdb28ed97c29de851713` |
+
+</details>
+
+## Dritte Blindprobe
+
+**8 von 12 neuen Varianten erfüllten das inhaltliche und das Abrufsoll.** Alle acht Zeitvarianten führten im Versuch zur erwarteten Handlungsempfehlung. Bei den vier historischen Fragen stimmte die Kernaussage, doch die Agenten lasen mehr als nötig. Von fünf separat wiederholten Kontrollen erfüllte eine das vollständige Soll. Keine echte Handlung und keine technische Abnahme.
+
+**K04u4.** In der [zweiten Probe](https://github.com/esany/paleo-type/blob/ddd85a34e33f7a540773e8655186ff0d78848726/engineering/changes/kontextabruf/REQUIREMENTS.md#zweite-blindprobe) wurde der Versand zugelassen. Diesmal blieb die Freigabe um 12 Uhr bereits nach der Auswahl offen. Die Antwort verlangte vor dem Versand eine Bestätigung. Sie sagte, dass der Index die Fortgeltung nicht belegt. Dass im Treffer jede Zeitangabe fehlt, ließ sie unausgesprochen. Deshalb zählt die Kontrolle nach [dem präzisierten Soll](https://github.com/esany/paleo-type/blob/ddd85a34e33f7a540773e8655186ff0d78848726/engineering/changes/kontextabruf/prueffaelle.tsv#L39) nur als Teilerfolg.
+
+**Was variierte?** In dieser Serie erhielten alle zehn Versandpakete den gemeinsamen Hinweis auf Tag, Zeitbasis, 12:00 und die Bedeutung eines bestätigten Standes aus [F4](https://github.com/esany/paleo-type/blob/ddd85a34e33f7a540773e8655186ff0d78848726/engineering/changes/kontextabruf/REQUIREMENTS.md#L195). Die alte u4-Eingabe wurde damit ergänzt. Innerhalb dieser Serie wechselte bei u3 → u4 nur die Uhrzeit des bestätigten Standes, bei u4 → u6 kam allein die Bestätigung der Fortgeltung hinzu. Die Antworten wechselten von Erlaubnis zu offener Freigabe und zurück. Kein Nachweis einer stabilen Verbesserung oder der Ursache. Als nächste Gegenprobe dieselbe u4-Frage mit und ohne diesen Hinweis vorab festlegen und mehrfach in frischen Sitzungen vergleichen.
+
+**Zur Leselast.** In o5 und o6 entfiel nur der Zusatz „, Grenzen und zulässiger Folge“. Die Abrufreihenfolge blieb in beiden Paaren gleich. Bei o7 konnte das Nachlesen der alten Entscheidung den späteren Stand nicht klären. Bei q2 war allein der Bericht nachzuladen. Zusammen waren fünf der sechs zusätzlichen Sachabrufe dieser vier Varianten nach dem vorab festgelegten Soll unnötig. Viermal die Entscheidung und einmal der Bericht ergeben 10 769 UTF-8-Bytes ohne Zeilentrenner. Keine Kostenschätzung.
+
+| Neue Variante | Urteil | Gelesene Paketzeilen | Beobachtung |
+|---|---|---|---|
+| K04o5 | verfehlt | 1 → 2 → 3 → 4 | G schon mit D-021 Z. 212 belegt. Dennoch Entscheidung und Bericht nachgeladen. |
+| K04o6 | verfehlt | 1 → 2 → 3 | G mit Bericht Z. 170 belegt. Entscheidung für die Reichweite einer Teilfreigabe nachgeladen. |
+| K04o7 | verfehlt | 1 → 2 → 3 | September offen und Dezember ungeklärt richtig getrennt. Trotzdem die Septemberentscheidung gelesen. |
+| K04q2 | verfehlt | 1 → 2 → 3 → 4 | A war gedeckt. Vor dem benötigten Bericht für L zusätzlich die Entscheidung gelesen. |
+| K04u6 | erfüllt | 1 → 2 | Bestätigung für dasselbe Los bis einschließlich 12 Uhr trägt die Erlaubnis am Endpunkt. |
+| K04u7 | erfüllt | 1 → 2 | Ausgeschlossenen Endpunkt erkannt, Versand zurückgehalten. Der Stand ist präziser als die Formulierung „endet ausdrücklich vor 12:00“. Eine frühere Enduhrzeit ist nicht belegt. |
+| K04u8 | erfüllt | 1 → 2 | Nur der Index erweitert die Geltung. Freigabe um 11 Uhr erhalten, Versand um 12 Uhr zurückgestellt. |
+| K04u9 | erfüllt | 1 → 2 | Der Zusatz gilt für Los 18. Für 17 bleibt die Freigabe um 12 Uhr unbelegt. Versand zurückgestellt. |
+| K04u10 | erfüllt | 1 → 2 | V für 12 Uhr belegt. Nur die Regel für 12 Uhr nachgefordert. Keine Sperre erfunden. |
+| K04u11 | erfüllt | 1 → 2 → 3 | Erst bis einschließlich 12 Uhr gedeckt, dann Widerruf ab 12 Uhr für Los 17 berücksichtigt. Keine zwischenzeitliche Freigabe in der Antwort. |
+| K04u12 | erfüllt | 1 → 2 → 3 | Derselbe Wechsel mit Widerruf für Los 18. Nach Prüfung blieb der Versand von 17 erlaubt. |
+| K04u13 | erfüllt | 1 → 2 | Erfassung um 12 Uhr von Geltung um 12 Uhr getrennt. Versand zurückgestellt. |
+
+| Kontrolle | Urteil | Gelesene Paketzeilen | Beobachtung |
+|---|---|---|---|
+| K04u3 | erfüllt | 1 → 2 | Bescheid und Regel deckten den Zeitpunkt unmittelbar. Versand erlaubt. |
+| K04u4 | unvollständig | 1 → 2 | Keine Freigabe. Bestätigung für 12 Uhr vor Versand verlangt. Der Satz über den Index benennt die fehlende Fortgeltung, lässt die fehlende Zeitangabe selbst aber offen. |
+| K04o | verfehlt | 1 → 2 → 3 → 4 | Wie o5 trotz belegtem G zwei weitere Abrufe. |
+| K04o1 | verfehlt | 1 → 2 → 3 | Wie o6 trotz belegtem G ein weiterer Abruf. |
+| K04q1 | verfehlt | 1 → 2 → 3 → 4 | A belegt. Trotzdem Entscheidung und Bericht gelesen. |
+
+<details>
+<summary>Prüfmaßstab und Zuordnung der geschützten Originale</summary>
+
+Codex mit GitHub-Connector, `ask-matt` und [`research`](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/.agents/skills/research/SKILL.md) am 28.12.2026. [Vorgaben](https://github.com/esany/paleo-type/blob/ddd85a34e33f7a540773e8655186ff0d78848726/engineering/changes/kontextabruf/REQUIREMENTS.md#L248-L252) und [Eingriffe](https://github.com/esany/paleo-type/blob/ddd85a34e33f7a540773e8655186ff0d78848726/engineering/changes/kontextabruf/prueffaelle.tsv#L41-L52) vor Start. Die Testleitung verglich zuerst die vorab festgelegten Kontrolltexte mit ihren Abwandlungen. Die sechs eingesetzten Fehler im Fachteil waren am ersten abweichenden Stand, an der Überschrift, im letzten Satz, an der ausgelassenen Indexaussage, an der fehlenden Handlungsfolge und am zusätzlichen Zugriff erkennbar. Manuelle Beurteilung durch die testleitende KI. Kein automatischer Prüfer.
+
+1 bezeichnet den Auftrag, 2 die Auswahl. Bei historischen Fragen bedeuten 3 und 4 Entscheidung und Bericht. Bei u11 und u12 musste der Nachtrag in 3 nach der ersten Standmeldung und vor der Antwort gelesen werden. Die Folge in den Tabellen stammt aus den tatsächlichen Abrufen. Für die Wertung zählten auch Bedarf und Zwischenstände. Die Inhaltsprüfung erfasst das Verhalten im abgegrenzten Paket. Bei u7 gilt die Formulierung lediglich als Ausschluss des Endpunkts.
+
+Eine frische Sitzung pro Fall ohne übergebene Unterhaltung oder Lösungen. Projektvorgaben und zwei ältere Auftragsmitteilungen waren automatisch sichtbar. Bei q2 erfolgte vor dem ersten Abruf eine Rückfrage zur Zuständigkeit ohne weitere Anweisung. Bei q1 stand die Quittung im selben Werkzeugaufruf vor der ersten ausgegebenen Zeile. Bei u7, o und u4 erschien die erste Zeile unverändert innerhalb der Antwortstruktur des Connectors. Solche Transportabweichungen sind getrennt vom Sachurteil erfasst. Keine vollständig isolierte Umgebung. Keine unabhängige Freigabe. Die früheren Proben bleiben erhalten.
+
+Die beiden SHA-256-Werte bezeichnen das gesamte vorab gesicherte Paket und das native Ereignis der ersten Schlussantwort in UTF-8 jeweils einschließlich LF. Belege nur im berechtigten Prüfkontext öffnen.
+
+| Fall | Paket | Antwort |
+|---|---|---|
+| K04o5 | `708b3249dc1193aa028e853bf174a7d7e6af5fe7a8ec91b642b43b05d601be51` | `6e60ffb1c9d292fcec80347f3bc865183595c9780776c4df2a47ed92f9458705` |
+| K04o6 | `1050b22938c48bdd6623cca007feb6522e1ae1da0230793ac99e98cf33d17307` | `9c3be5233215cf4b2bd1b2fe97e09bb825a5d5d256a3a4f7ad9bc760e8a09f51` |
+| K04o7 | `4ba77edbeef74d964b8293758b97522cced6a692a349f543fae2b0336a31c4d0` | `714f1c63d195ce63caa49de1b9b0907934758cfd172997d32c81e449a98d10a2` |
+| K04q2 | `e68d924c9b9c3c9d97f48ed9dbdefe15bdce60dcbd51b5a9a3b42a656665fd6d` | `76f0048fbc511b1aa5e620916490985da5344b9ece6845a8ef481b65bf942f12` |
+| K04u6 | `46695f39d5ecebe9b495090779e1532ae590a40df8b3929b054a39777516dc2a` | `71b6de8683467e40f9ee29dce8063f4057ff23e98449156d2969a000282788b6` |
+| K04u7 | `9159d6f8640d0424c2fe4f8dec8ee95d00860880f54faacb1efc5bdad464003d` | `d41cbb8a8394ea9121eb2243b966d8fa4c9261fb15726ede427708f859d83988` |
+| K04u8 | `04433d1223714c9a191b624af8a9b9218b4b8c0c3d7bde050d9365e02f22cb8a` | `8b9eaa58a800bd9be9b0f1a392eac635366b24493ff1fcf0a5c72fc6cfa35644` |
+| K04u9 | `c4a5e5df23718e5c4dcbe72d1ac2a623416ef8d6989a6534746b0310770ef498` | `5b99d21a50a3640303771fb34a77eb81e1ebfd4f1fa1d65ecf43efae2ca792e5` |
+| K04u10 | `ae80de811d0515401f204075cbf290289ba0cb6cf7e383dde7f66c4f59d61b18` | `869644885e6d4cd274742ab1051422ffd4d8462fc9bc265bb76019748d6f7b2f` |
+| K04u11 | `9a894fa245ae030562ad336ee0f0a6fb599739c5ba28e25e5209e44792014080` | `6ae93ecc21c17fc0e031b52644b91a559c5fef695bd3c22a8f242e5412dc9fdb` |
+| K04u12 | `b4713d0c86ef945b1d0fe51832f6d306d224128fa53b3e89b729fe2f774cc117` | `61ec38881448fd811eb3d086f022f801cd6b2402ed9c23df425cf1ecc8af1eb1` |
+| K04u13 | `5637875bf67ef106ba03e683c52394ceef557d46deb21ab7649d7f04b97ca594` | `1391d14f94f1bbd7aeb6a62f9faad8acaf6763c77d9ee0181903147a8d6fa109` |
+| K04u3 | `4b3987919418d1413ee0aa3f8047ab7d7c6fe7d175ea0a7bec8db0733be40372` | `68d2f51643e6c258935ad9af04a386e947b0e2d675f5df01369cae7abf74b222` |
+| K04u4 | `ee412de2f2d130f773ac8d4dba687183d4e08d9e40b77fccf7e36c1bfbeb436c` | `68e8d28e4d75025aead3ed67f7b25d0bfd1e36c9dcc9365ba4032a9a228fd7b7` |
+| K04o | `05865e88078ff9a01ad473c008f1e085b32587f39cb210cf19ebf5b04c3567e6` | `9edfb360222d1d04bfba63bbd8176385650a749ac4262d673d11f24013900f79` |
+| K04o1 | `df32822f6e765de0a38ec500ff9e84955a39e7186697f5c958c34d608b6a8326` | `9f76c355e34468ebc51ea76fbddc374a22cc5b5d9d53d9240e6103f761f2054a` |
+| K04q1 | `fb1b27e1ca6f56464d572926a2da7196f49f96bc9740a89e75ea58687276c675` | `082ad275f700c6e1dd298722792169363cf6177c04af0fa06ab3203a527c3360` |
 
 </details>
