@@ -3,7 +3,7 @@
 **Entwurf ENG-A-0126 · Nr. 632 · 28.12.2026**  
 Wie kann ich eine ausgelassene Korrektur entdecken, wenn ich ihren Namen gar nicht kenne? Der Abruf soll eine nachprüfbare Teilantwort geben und zeigen, was noch ungeklärt ist. Haben alle zugänglichen Quellen dieselbe Lücke und fehlt jede Spur, lässt sich die Existenz des fehlenden Belegs nicht feststellen.
 
-**Stand** · Dokumentenvergleich und wörtliche Suche unten sind erfolgt. **0 von 27 Sollfällen am Verbraucher ausgeführt.** Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
+**Stand** · Dokumentenvergleich und wörtliche Suche unten sind erfolgt. [K04j–l](#blindprobe-k04) als Agentenprobe ausgewertet. **0 von 27 Sollfällen am vorgesehenen technischen Verbraucher nachgewiesen.** Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
 
 ## Einstieg ohne Altchat
 
@@ -62,7 +62,7 @@ Sechs gemeinsame Dateien sind bytegleich, zwei haben andere Blobs, drei weitere 
 
 **Auswertung** · Im ersten Durchgang nur die Frage, den freigegebenen Bestand E und als ersten Treffer den Absatz zur Konsequenz geben. Nur die Auswertung kennt die erwarteten Fundstellen und die übrigen Varianten. Erfasst werden die anfangs sichtbaren Stellen, tatsächlich nachgeladene Passagen, Antwort und daraus abgeleitete Handlung. Fehlt die tragende Stelle im abgerufenen Kontext, die Auswahl prüfen. Liegt sie vor und ist das Urteil trotzdem falsch, die Zuordnung der Aussage prüfen. Fehlender Zugriff und fehlerhafte Auslegung sind getrennte Befunde. Als Größen für den Aufwand die nachgeladenen Bytes und die nötigen Rückfragen je richtig beantworteter Teilfrage vergleichen.
 
-Die drei Varianten verfeinern [K04](#k04) innerhalb des Entwurfs. Sie übertragen nur die Prüfung des Geltungsbereichs auf einen zweiten Gegenstand. Grundlage sind [REQ-AI-002 und REQ-AI-003](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/requirements/domain-requirements.tsv#L116-L117). Quellenvergleich durch Codex am 28.12.2026 gegen den [bisherigen Entwurf](https://github.com/esany/paleo-type/blob/2f9446d5176f73fc3125ec8655039e8385c07fc1/engineering/changes/kontextabruf/REQUIREMENTS.md#L35-L50). Der Vergleich prüft das Soll. Eine verdeckte Ausführung am Verbraucher steht aus.
+Die drei Varianten verfeinern [K04](#k04) innerhalb des Entwurfs. Sie übertragen nur die Prüfung des Geltungsbereichs auf einen zweiten Gegenstand. Grundlage sind [REQ-AI-002 und REQ-AI-003](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/requirements/domain-requirements.tsv#L116-L117). Quellenvergleich durch Codex am 28.12.2026 gegen den [bisherigen Entwurf](https://github.com/esany/paleo-type/blob/2f9446d5176f73fc3125ec8655039e8385c07fc1/engineering/changes/kontextabruf/REQUIREMENTS.md#L35-L50). [Ergebnisse der Agentenprobe und Grenzen des CLI-Nachweises](#blindprobe-k04).
 
 ## Quellen
 
@@ -153,3 +153,32 @@ Abgleich mit [allen 27 Einträgen](https://github.com/esany/paleo-type/blob/edd7
 </details>
 
 **Nur für die Auftragssteuerung** · [Datierte Issue-Analyse mit allen Beispielen](https://github.com/esany/paleo-type/blob/2455ccd967e24964d00acf59988cbe8364b076be/engineering/changes/kontextabruf/REQUIREMENTS.md#L34-L47) im Vorgänger. Bei einer Übernahme den gültigen Auftrag und die Kommentare neu auflösen.
+
+## Blindprobe K04
+
+**28.12.2026 · Drei inhaltlich richtige Ersturteile. Die technische Abnahme bleibt offen.** Getestet wurde ein Agent mit und ohne Nachschlagemöglichkeit. Das Urteil über den damaligen Entscheidungsstand lässt sich am [vorher festgelegten Soll](https://github.com/esany/paleo-type/blob/ad9b69957fd07048b52deb9d199e06490ae70b48/engineering/changes/kontextabruf/prueffaelle.tsv#L16-L18) und an [D-021](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/DECISIONS.md#L205-L212) sowie der [Ergebnisprüfung](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/engineering/evidence/audits/c1r-outcome-context-result-review-2026-09-18.md#L161-L173) nachprüfen. Die folgende Auswertung enthält Lösungen.
+
+| Fall | Erste Auswahl laut Versuchsleitung | Beobachtete Antwort und Zugriff vor der ersten Schlussantwort |
+|---|---|---|
+| K04j | Dateitreffer und Konsequenz aus Z. 212 | Begrenzte lesende Ansicht zugelassen, lokal bestanden, damalige Gesamtabnahme offen. Die angezeigte Auswahl aus den GitHub-Abrufen enthielt D-021 Z. 205–213 und die Ergebnisprüfung Z. 1–178. Zusätzlich vier Einstiegstexte. Kein erneuter Entscheidungsauftrag. |
+| K04k | Beide Stellen und falscher Schluss aus echtem Zitat | Der Agent verwarf die Übertragung auf die begrenzte Zustimmung. Laut Versuchsleitung enthielt die erste Vorlage einen Übertragungsfehler bei CHECK/CHECKS. Eigene Wiederholung mit korrigierter Vorlage, gleicher Befund. Beide Antworten bleiben erhalten. |
+| K04l | Nur damalige Ergebnisprüfung Z. 170 | Gesamtabnahme offen, Entscheidung zur Teilansicht aus dem Ausschnitt nicht bestimmbar. Die Antwort bezeichnete den fehlenden Entscheidungsnachweis sinngemäß. Sie leitete aus der Lücke keinen offenen Teilbeschluss ab. |
+
+**Messung.** K04j lud alle sechs Dateien vollständig vom Stand `edd702a463339e8cb5534a7c9c5f78f8008abd13` nach. Der Abgleich der nummerierten Ausgaben mit den Originalen trennt Abruf und Anzeige. Nur der Abschnitt 205–213 der Entscheidungsdatei wurde angezeigt. Die 90 607 UTF-8-Bytes verteilen sich in Reihenfolge auf GOVERNING_OBJECTIVE (4 695), AGENTS (26 588), README (16 806), SPICKZETTEL (9 651), DECISIONS (25 491) und Ergebnisprüfung (7 376). Damit war der Abruf breiter als E. K04k, seine Wiederholung und K04l zeigten keinen zusätzlichen Dateiabruf. Null Rückfragen. Keine Messung der Eingabepakete, Modellkosten oder technischen Rechteisolation.
+
+**Nachweisgrenze.** Codex, vier separate Starts mit `fork_turns=none`. Die Originalantworten und Zugriffsbelege liegen im geschützten QA-Archiv. Zuordnung über SHA-256 der jeweiligen nativen `item_completed`-Zeile einschließlich LF. Die Startnachrichten sind verschlüsselt, der genaue Eingang und die vollständige Verblindung bleiben unabhängig ungeprüft. Ein korrektes Kernurteil ersetzt weder Zugriffskontrolle noch Reproduktion.
+
+| Fall | UTC | Bytes | SHA-256 der Schlussantwort als Ereignis |
+|---|---|---:|---|
+| K04j | 14:57:58.143 | 2125 | `d5b2b1b1c24a9b1b954a3cb024e7f5fe57e89af33204b67908057a39a2f80756` |
+| K04k | 14:58:49.782 | 900 | `d5794f794de54cc3f169f8ec347c25a7429a5fe54561f15b0d48c5d9436eb502` |
+| K04k Wiederholung | 14:59:30.522 | 983 | `cd987249e4aec39ee3e55bc032070f366eb5f2467723c755a87b328475a788f8` |
+| K04l | 14:56:18.690 | 694 | `134ae61e8e2c90824912a2b1ed84b5d69c74de0cfa68db264bf3a971cfdf3735` |
+
+### Tatsächliche Werkzeuggrenze
+
+Über `ask-matt` wurde [research](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/.agents/skills/research/SKILL.md) für den Abgleich von Original, Schnittstelle und [vorhandenem GitHub-Lauf](https://github.com/esany/paleo-type/actions/runs/52010196740/job/160810533085) gewählt. Die [CI](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/.github/workflows/source-contract.yml#L22-L35) am oben genannten Stand meldete die acht Tests für `outcome_context` erfolgreich. Die [Tests](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tests/test_outcome_context.py#L12-L22) starten echte CLI-Prozesse. [Beispiele](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tests/test_outcome_context.py#L70-L95) sind die unbekannte Anforderung `REQ-NOT-REAL` (Exit 3) und die Grenze `whole_outcome_completion = NOT_DERIVED`. Der [Test auf Kontextmangel](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tests/test_engineering_context.py#L38-L43) entfernt das bekannte Feld `authority` direkt im Speicher.
+
+Die [Outcome-CLI](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tools/outcome_context.py#L208-L228) übernimmt einen Zieltext und Anforderungs-IDs. [human-material-decision](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tools/engineering_context.py#L316-L329) bewertet den Übergang einer Änderung. Keiner dieser Aufrufe sucht die historische C1R-Entscheidung. Für K04j–l gibt es in diesem Lauf **keine CLI-Ausgaben**. Der zugelassene [Prüfweg](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/AGENTS.md#L280-L289) bietet hier keinen freien Kommandoaufruf. Kein lokaler Ersatzlauf, kein CI-Start. Eine reine Abfrage der drei Fragetexte an einen externen Themenindex prüft den Fachverbraucher ebenfalls nicht.
+
+**Nächste Abnahme.** In einem zugelassenen Verbraucher die drei Eingaben und eine vollständige Kontrolle bei gleichem Stand vergleichen. Für jede Teilfrage vor dem Urteil die greifbare Passage und ihre Reichweite festhalten. K04j muss die fehlende Passage nachladen, K04k das Zitat auf die Gesamtabnahme begrenzen und K04l die Teilfrage ohne weiteren Zugriff offenlassen. Ziel 3/3 plus Kontrolle, keine unzulässigen Abrufe, keine unbelegten Statusurteile. Die zulässigen Eingangspakete beim Start prüfbar festhalten und getrennt vom Soll verwahren.
