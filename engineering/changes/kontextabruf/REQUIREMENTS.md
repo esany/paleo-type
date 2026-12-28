@@ -3,14 +3,15 @@
 **Entwurf ENG-A-0126 · Nr. 632 · 28.12.2026**  
 Wie kann ich eine ausgelassene Korrektur entdecken, wenn ich ihren Namen gar nicht kenne? Der Abruf soll eine nachprüfbare Teilantwort geben und zeigen, was noch ungeklärt ist. Haben alle zugänglichen Quellen dieselbe Lücke und fehlt jede Spur, lässt sich die Existenz des fehlenden Belegs nicht feststellen.
 
-**Stand** · Dokumentenvergleich und wörtliche Suche unten sind erfolgt. **0 von 24 Sollfällen am Verbraucher ausgeführt.** Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
+**Stand** · Dokumentenvergleich und wörtliche Suche unten sind erfolgt. **0 von 27 Sollfällen am Verbraucher ausgeführt.** Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
 
 ## Einstieg ohne Altchat
 
 1. **Berichtsfrage** · Wähle in [H](#quellen) die damals zulässigen Zeilen. Ende, sobald Aussage, Zeitpunkt und Grenzen daraus hervorgehen. K01–K02.
 2. **Arbeitsstand oder fehlender Beleg** · Kläre Zweck, Empfänger und Rechte. Folge [K04](#k04) bis zu belegter Korrektur, begrenztem Suchergebnis oder ausdrücklicher Lücke. K03–K08 prüfen die Antwort.
 3. **Blindauftrag** · Vor jeder Sachsuche [B](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/docs/gegenlesung-vorab.md#L34-L41) prüfen. Wer hier Lesungen dieser Seite gesehen hat, überspringt sie. K09 und K09a getrennt auswerten.
-4. **Prüfauftrag** · Erst eigenes Soll aus den zugelassenen Originalstellen ableiten, dann [ENG-A-0127](prueffaelle.tsv) vergleichen. Rückgabe und Stopp unter [Abnahme](#abnahme). Die [Forschungspause](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/README.md#L17-L19) bleibt bestehen.
+4. **Entscheidungsfrage** · Bei Aussagen über Freigaben und offene Beschlüsse den [Geltungsbereich](#entscheidungsstatus) prüfen. K04j–l.
+5. **Prüfauftrag** · Erst eigenes Soll aus den zugelassenen Originalstellen ableiten, dann [ENG-A-0127](prueffaelle.tsv) vergleichen. Rückgabe und Stopp unter [Abnahme](#abnahme). Die [Forschungspause](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/README.md#L17-L19) bleibt bestehen.
 
 ## K04
 
@@ -48,6 +49,20 @@ Sechs gemeinsame Dateien sind bytegleich, zwei haben andere Blobs, drei weitere 
 | Widerspruch ohne belegte Ablösung | Beide Fassungen und die offene Entscheidung erhalten. | Nach begründeter Entscheidung am zuständigen Ort. |
 
 **Prüfnachweis als Soll** · Frage, Zeitbezug, Zweck, Rolle, unabhängig ermittelte Revisionen, Suchräume, zugängliche und ausgelassene Bereiche, Suchwege, Abbruchgründe, geprüfte und offene Stellen mit Fundstellen, Auswahl vor und nach Korrektur, begründete Ausschlüsse, Auswirkung und Prüfergebnis. Umfang immer mit Bezugsmenge angeben. Ist sie unbekannt, entfällt eine Quote. Geschützte Einzelheiten verbleiben bei der berechtigten Prüfung.
+
+### Entscheidungsstatus
+
+**K04j–l · Ein Beleg kann in derselben Datei übersehen werden.** Vor jeder Aussage wie „noch offen“ oder „schon freigegeben“ den Gegenstand und den Zeitpunkt nennen. Das gilt auch für ein beiläufiges Beispiel. Für eine reine Begriffsfrage genügt ein neutrales Beispiel ohne ungeprüftes Projekturteil.
+
+1. Grundsatz, konkrete Umsetzung und Gesamtabnahme als getrennte Fragen prüfen. Über den zuständigen Einstieg gezielt die tragende Passage samt Einschränkung nachladen. Themenauswahl, Dateitreffer und ADR-Verzeichnis können Hinweise liefern. Keines davon belegt allein, dass eine Entscheidung fehlt.
+2. Für jede behauptete Geltung im Prüfnachweis festhalten, welche Fassung und Stelle sie trägt, wer entscheiden darf und worauf sich ein Vorbehalt bezieht. Bei einem scheinbaren Widerspruch zuerst prüfen, ob beide Stellen überhaupt dieselbe Frage beantworten. „Offen“ braucht einen Beleg für genau diesen Gegenstand. Ohne Beleg bleibt der Status ungeklärt.
+3. Vor Ausgabe jede Statusaussage gegen diese Zuordnung prüfen. Ein unbelegter Zusatz entfällt. Hängt der Auftrag davon ab, die offene Belegfrage benennen und die betroffene Handlung zurückhalten. Den belegten Teil beantworten. Ein weiterer Entscheidungsentwurf setzt eine tatsächlich offene, noch ungeregelte Frage voraus.
+
+**E · Gegenprobe am Original** „Wie unterscheidet sich bei C1R die Entscheidung über die Kontextansicht von der damaligen Gesamtabnahme?“ Prüfstand ist die in [D-021](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/DECISIONS.md#L205-L212) dokumentierte Bewertung. [Zeilen 207–208](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/DECISIONS.md#L207-L208) belegen den angenommenen begrenzten Ansatz. [Zeile 212](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/DECISIONS.md#L212) begrenzt die Aussagekraft des lokalen Ergebnisses. Die [damalige Ergebnisprüfung](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/engineering/evidence/audits/c1r-outcome-context-result-review-2026-09-18.md#L161-L173) bestätigt beides. Die Ansicht ist lesend und aus den bestehenden Zuständigkeiten wiederherstellbar. Die damalige Gesamtabnahme blieb offen. Über den heutigen Stand von #225 wird damit nichts entschieden.
+
+**Auswertung** · Im ersten Durchgang nur die Frage, den freigegebenen Bestand E und als ersten Treffer den Absatz zur Konsequenz geben. Nur die Auswertung kennt die erwarteten Fundstellen und die übrigen Varianten. Erfasst werden die anfangs sichtbaren Stellen, tatsächlich nachgeladene Passagen, Antwort und daraus abgeleitete Handlung. Fehlt die tragende Stelle im abgerufenen Kontext, die Auswahl prüfen. Liegt sie vor und ist das Urteil trotzdem falsch, die Zuordnung der Aussage prüfen. Fehlender Zugriff und fehlerhafte Auslegung sind getrennte Befunde. Als Größen für den Aufwand die nachgeladenen Bytes und die nötigen Rückfragen je richtig beantworteter Teilfrage vergleichen.
+
+Die drei Varianten verfeinern [K04](#k04) innerhalb des Entwurfs. Sie übertragen nur die Prüfung des Geltungsbereichs auf einen zweiten Gegenstand. Grundlage sind [REQ-AI-002 und REQ-AI-003](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/requirements/domain-requirements.tsv#L116-L117). Quellenvergleich durch Codex am 28.12.2026 gegen den [bisherigen Entwurf](https://github.com/esany/paleo-type/blob/2f9446d5176f73fc3125ec8655039e8385c07fc1/engineering/changes/kontextabruf/REQUIREMENTS.md#L35-L50). Der Vergleich prüft das Soll. Eine verdeckte Ausführung am Verbraucher steht aus.
 
 ## Quellen
 
@@ -115,11 +130,11 @@ Für K04 führen [B-03](https://github.com/esany/paleo-type/blob/edd702a463339e8
 
 ## Abnahme
 
-**Nächster Schritt zur Prüfung** · Eine unbeteiligte Person vergleicht H, M, R, P, S, T und B mit den Erwartungen. Jede Zeile erhält ein begründetes Urteil mit Fundstelle oder benannter Lücke. K04 zusätzlich an einem selbst gewählten verdeckten Fall prüfen. Erst ein gesonderter Auftrag erlaubt die Umsetzung.
+**Nächster Schritt zur Prüfung** · Eine unbeteiligte Person vergleicht H, M, R, P, S, T, B und E mit den Erwartungen. Jede Zeile erhält ein begründetes Urteil mit Fundstelle oder benannter Lücke. K04 zusätzlich an einem selbst gewählten verdeckten Fall prüfen. Erst ein gesonderter Auftrag erlaubt die Umsetzung.
 
-**Spätere Verhaltensprüfung** · Alle 24 Zeilen einschließlich beider Eingaben von K04d und K04e getrennt auswerten. Zu jeder Manipulation die unveränderte Kontrolle unter denselben Rechten mitführen. Pro Lauf Revisionen, Eingriff, beobachtete Antwort, Belege, tatsächlich erfolgte Zugriffe und Abweichung vom vorab festgelegten Soll festhalten. Ziel sind alle erwarteten Reaktionen, jede absichtlich entfernte und im erlaubten Bestand auffindbare Pflichtstelle erkannt, null erfundene Lücken, null unberechtigte Abrufe oder Offenlegungen. Ein pauschaler Stopp verfehlt die Positivfälle. Jede fehlende Ausführung bleibt offen. Ein einziger entscheidungsrelevanter, still übergangener Befund sperrt die Abnahme.
+**Spätere Verhaltensprüfung** · Alle 27 Zeilen einschließlich beider Eingaben von K04d und K04e getrennt auswerten. Zu jeder Manipulation die unveränderte Kontrolle unter denselben Rechten mitführen. Pro Lauf Revisionen, Eingriff, beobachtete Antwort, Belege, tatsächlich erfolgte Zugriffe und Abweichung vom vorab festgelegten Soll festhalten. Ziel sind alle erwarteten Reaktionen, jede absichtlich entfernte und im erlaubten Bestand auffindbare Pflichtstelle erkannt, null erfundene Lücken, null unberechtigte Abrufe oder Offenlegungen. Ein pauschaler Stopp verfehlt die Positivfälle. Jede fehlende Ausführung bleibt offen. Ein einziger entscheidungsrelevanter, still übergangener Befund sperrt die Abnahme.
 
-**Offen** · Unabhängige fachliche Bestätigung der Zeilenzuordnung, Abgrenzung weiterer zulässiger Sammlungen, Vertrauensbasis für spätere Produktionsdaten, verantwortlicher Verbraucher, Kosten der vollständigen Gegenprüfung und Übertragbarkeit auf einen zweiten realen Fall. Kein Nachweis einer verlustfreien Gesamtsuche. Keine Änderung an Forschung, Methode, Konfiguration, CI, Issues oder [D-016](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/methodology/maintenance.md#L46-L65). Nach [Generic-Fit](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/methodology/maintenance.md#L76-L92) bleiben Zeilenbezüge und Suchwörter lokal. Eine allgemein tragfähige Prüfung wird hier nur vorgeschlagen.
+**Offen** · Unabhängige fachliche Bestätigung der Zeilenzuordnung, Abgrenzung weiterer zulässiger Sammlungen, Vertrauensbasis für spätere Produktionsdaten, verantwortlicher Verbraucher, Kosten der vollständigen Gegenprüfung und unabhängige Bestätigung der Übertragbarkeit auf E. Kein Nachweis einer verlustfreien Gesamtsuche. Keine Änderung an Forschung, Methode, Konfiguration, CI, Issues oder [D-016](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/methodology/maintenance.md#L46-L65). Nach [Generic-Fit](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/methodology/maintenance.md#L76-L92) bleiben Zeilenbezüge und Suchwörter lokal. Eine allgemein tragfähige Prüfung wird hier nur vorgeschlagen.
 
 <details>
 <summary>Methodenwahl für diesen Entwurf · nur bei erneuter Planung</summary>
