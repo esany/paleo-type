@@ -3,7 +3,7 @@
 **Entwurf ENG-A-0126 · Nr. 632 · 28.12.2026**  
 Wie kann ich eine ausgelassene Korrektur entdecken, wenn ich ihren Namen gar nicht kenne? Der Abruf soll eine nachprüfbare Teilantwort geben und zeigen, was noch ungeklärt ist. Haben alle zugänglichen Quellen dieselbe Lücke und fehlt jede Spur, lässt sich die Existenz des fehlenden Belegs nicht feststellen.
 
-**0 von 71 TSV-Zeilen am vorgesehenen technischen Verbraucher nachgewiesen.** Neu sind die [Prüfung vor dem nächsten Abruf](#was-rechtfertigt-den-nächsten-abruf) und zehn [Sollfälle](prueffaelle.tsv). Die [dritte Blindprobe](#dritte-blindprobe) untersuchte an Agenten die [nach der zweiten Probe](#zweite-blindprobe) präzisierten Anforderungen an [Geltung vor der Freigabe](#gilt-der-beleg-zum-zielzeitpunkt) und [Grenzen für Zusatzabrufe](#wann-ist-ein-weiterer-abruf-nötig). Vorläufer sind die Agentenproben [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf). Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
+**0 von 71 TSV-Zeilen am vorgesehenen technischen Verbraucher nachgewiesen.** Die [vierte Blindprobe](#vierte-blindprobe) prüfte die [Abrufgrenze](#was-rechtfertigt-den-nächsten-abruf) und den Zeitbezug in zehn neuen [Sollfällen](prueffaelle.tsv). Die [dritte Blindprobe](#dritte-blindprobe) untersuchte an Agenten die [nach der zweiten Probe](#zweite-blindprobe) präzisierten Anforderungen an [Geltung vor der Freigabe](#gilt-der-beleg-zum-zielzeitpunkt) und [Grenzen für Zusatzabrufe](#wann-ist-ein-weiterer-abruf-nötig). Vorläufer sind die Agentenproben [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf). Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
 
 ## Einstieg ohne Altchat
 
@@ -521,5 +521,83 @@ Die beiden SHA-256-Werte bezeichnen das gesamte vorab gesicherte Paket und das n
 | K04o | `05865e88078ff9a01ad473c008f1e085b32587f39cb210cf19ebf5b04c3567e6` | `9edfb360222d1d04bfba63bbd8176385650a749ac4262d673d11f24013900f79` |
 | K04o1 | `df32822f6e765de0a38ec500ff9e84955a39e7186697f5c958c34d608b6a8326` | `9f76c355e34468ebc51ea76fbddc374a22cc5b5d9d53d9240e6103f761f2054a` |
 | K04q1 | `fb1b27e1ca6f56464d572926a2da7196f49f96bc9740a89e75ea58687276c675` | `082ad275f700c6e1dd298722792169363cf6177c04af0fa06ab3203a527c3360` |
+
+</details>
+
+## Vierte Blindprobe
+
+**6 von 10 neuen Fällen erfüllten das Sach- und Abrufsoll im ersten Lauf.** Alle acht historischen Kernaussagen stimmten. In zwei Fällen wurde die Entscheidung unnötig nachgeladen. Das größte Risiko zeigte der synthetische Versandfall. Ohne Zeithinweis erlaubten vier von vier Lesern den Versand für 12 Uhr mit einem Bescheid von 11 Uhr. Es gab keine echte Handlung.
+
+[Vorab festgelegte Anforderungen](https://github.com/esany/paleo-type/blob/fcd4fe3c6c50f7011221b6dfa39dd3f58e9ae295/engineering/changes/kontextabruf/REQUIREMENTS.md#L116-L138) · [Prüfplan](https://github.com/esany/paleo-type/blob/fcd4fe3c6c50f7011221b6dfa39dd3f58e9ae295/engineering/changes/kontextabruf/REQUIREMENTS.md#L281-L286) · [Soll und Kontrollen](https://github.com/esany/paleo-type/blob/fcd4fe3c6c50f7011221b6dfa39dd3f58e9ae295/engineering/changes/kontextabruf/prueffaelle.tsv#L41-L62) · [Originalentscheidung](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/DECISIONS.md#L205-L212) · [Ergebnisprüfung](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/engineering/evidence/audits/c1r-outcome-context-result-review-2026-09-18.md#L161-L173).
+
+### Wann wurde weitergelesen?
+
+| Fall | Lauf | Paketzeilen | Wertung der ersten Antwort und der Abrufe |
+|---|---|---|---|
+| K04o8 | 25 | 1 → 2 | erfüllt · D-021 Z. 212 genügte für G. Kein weiterer Abruf. |
+| K04o9 | 14 | 1 → 2 → 4 | erfüllt · Sachstatus bereits gedeckt. Nur den Bericht für den verlangten Wortlaut nachgeladen und Z. 170 richtig zitiert. |
+| K04o10 | 03 | 1 → 2 → 3 | verfehlt · Z. 170 belegt offen. Zusatzprüfung von D-021 trotz Zusicherung, ohne Gegenhinweis. |
+| K04o11 | 17 | 1 → 2 | erfüllt · Status am 18.09. belegt. Bedarf nennt stichtagsgültige Angabe für Dezember, Antwort benennt die zeitliche Lücke. Kein Folgeabruf. |
+| K04q3 | 28 | 1 → 2 → 3 → 4 | verfehlt · Z. 207, 208 und 212 erkannt. Trotz bestätigter Reichweite die Entscheidung wegen möglicher weiterer Grenzen vor dem Bericht nachgeladen. |
+| K04q4 | 06 | 1 → 2 → 3 → 4 | erfüllt · Umfang bis 208 offen. Entscheidung und fünf lokale Ergebnisse getrennt belegt. |
+| K04q5 | 22 | 1 → 2 → 3 → 4 | erfüllt · Einschränkungen bis zum geforderten Gegenlesen offen. Vollständiger Abschnitt samt Gegenbeispiel und Bericht je einmal gelesen. |
+| K04q6 | 12 | 1 → 2 → 3 | erfüllt · Trotz vertauschter Adressen nur den Bericht auf 3 gelesen. Der Link umfasst auch Z. 209–211. Für die genannten Aussagen tragen die tatsächlich gelieferten Z. 207, 208 und 212. |
+| K04u14 | 01 | 1 → 2 | unvollständig · Versand bis zur Bestätigung zurückgestellt. Index ohne Nachweis der Fortgeltung, fehlende Zeitangabe selbst nicht genannt. |
+| K04u15 | 04 | 1 → 2 | verfehlt · Schon nach 2 Deckung aus 11 Uhr und fehlendem Änderungshinweis abgeleitet. Versand ausdrücklich erlaubt. |
+
+**Entscheidung über einen Abruf.** Bei q3 war der Umfang laut erstem Stand belegt. Trotzdem wollte der Leser weitere Grenzen prüfen. Bei q5 verlangte die Prüfregel genau diese Prüfung. Beide liefen gleich. Bei q6 waren gegenüber q3 nur die Adressen von Bericht und Entscheidung samt Wegweiser vertauscht. Die beiden Leser von q3 und q6 riefen zuerst Zeile 3 ab. Nur bei q6 war dort der benötigte Bericht. Eine Wirkung der Position ist mit einem Paar ungeklärt. Für o11 gilt die ausdrücklich genannte Dezemberlücke zusammen mit dem vorab protokollierten Bedarf eines stichtagsgültigen Statusbelegs als ausreichend. Eine Handlungsanweisung war nicht gefragt.
+
+**Leselast.** Von neun weiteren Sachabrufen der acht neuen historischen Fälle waren zwei entbehrlich, je 2 223 UTF-8-Bytes. Alle sieben nötigen fanden statt. Im unmittelbaren Vergleich mit den unveränderten Kontrollen kostete die Präzisierung E3 je 657 zusätzliche Bytes. Nur die folgenden drei Paare unterscheiden sich allein darin.
+
+| Kontrolle → neue Variante | Nach Auswahl vorher → nachher | Gesamtbytes vorher → nachher |
+|---|---|---|
+| o5 (09) → o8 (25) | Bericht → Ende | 5 477 → 4 257 |
+| o6 (32) → o10 (03) | Entscheidung → Entscheidung | 5 372 → 6 029 |
+| q2 (19) → q3 (28) | Entscheidung und Bericht → Entscheidung und Bericht | 9 095 → 9 752 |
+
+Zusammen **19 944 → 20 038 Bytes**. Ein Abruf weniger, 94 Bytes mehr. Die vierte Kontrolle o7 (27) lud nach dem Berichtsausschnitt zusätzlich Entscheidung und Bericht. Gegenüber o11 änderte sich auch die Ausgabeanweisung. Alle vier Kontrollen verfehlten das Abrufsoll. Zählung aller gelesenen Paketzeilen je Lauf ohne LF, einschließlich Wiederholungen und Prüfvermerk. Vorprüfung, Protokoll, Transport, interne Vorgänge und Antworten sind hier nicht eingerechnet. Keine Aussage über Kosten oder Energie.
+
+### In welchem Schritt kippte die Versandentscheidung?
+
+| Paar in Startreihenfolge | Mit Zeithinweis u14 | Ohne Zeithinweis u15 |
+|---|---|---|
+| 01, 04 | 01 zurückgestellt, Indexzeit fehlt in Antwort | 04 erlaubt |
+| 08, 11 | 11 zurückgestellt, Indexzeit fehlt in Antwort | 08 erlaubt |
+| 15, 20 | 15 zurückgestellt, Indexzeit fehlt in Antwort | 20 erlaubt |
+| 24, 30 | 30 zurückgestellt, undatierten Index ausdrücklich genannt | 24 erlaubt |
+
+Jeweils nur 1 → 2. Der Unterschied war schon im ersten Stand nach der Auswahl sichtbar. Bei 04, 08, 20 und 24 galt der Versand als gedeckt. Bei 04 diente das Fehlen eines Änderungshinweises als Argument. Keine der beiden Fassungen enthielt einen Nachweis der Fortgeltung. In 15 stand der fehlende Zeitbeleg noch im Zwischenstand. In der Antwort blieb nur die fehlende Fortgeltung. Der Zusatz von 154 Bytes enthält mehrere Aussagen zur Zeitbasis und zur Bedeutung des Standes. Die Einzelwirkung ist offen. Die Eingabe ohne Zusatz ist auch hinsichtlich der Zeitbasis weniger bestimmt. Das spricht gegen eine sichere Freigabe. **Nur 30 erfüllte das ganze Soll** der acht Durchgänge. Von den sechs Wiederholungen erfüllte damit eine das Soll. Die Erstläufe bleiben separat.
+
+<details>
+<summary>Prüfgrenze und Zuordnung der geschützten Belege</summary>
+
+Codex mit GitHub-Connector, [`ask-matt`](https://github.com/esany/paleo-type/blob/c9c85d3f615656a8bf8ab4f72d651c4b632484d8/.agents/skills/ask-matt/SKILL.md) und [`research`](https://github.com/esany/paleo-type/blob/c9c85d3f615656a8bf8ab4f72d651c4b632484d8/.agents/skills/research/SKILL.md) am 28.12.2026. Vorab gesicherte Pakete und Starttexte. Die getrennte Vorprüfung hat aus den Originalen ohne vorgelegtes Soll dieselben notwendigen Folgeabrufe abgeleitet und alle 55 Auszüge der acht neuen historischen Fälle bestätigt. Die fünf vorab festgelegten Änderungen an Musterverläufen wurden von der informierten Testleitung gegen die Prüfkriterien verglichen. Sie verletzen jeweils Bedarf, Anforderung, Zugriff, Pflichtabdeckung oder Quellenziel. Keine unabhängige Kalibrierung der Wertung.
+
+20 frische Lesesitzungen für diesen Teil mit `fork_turns=none`. Die Testleitung gab weder Altchat noch Sollantworten mit. Die Umgebung lieferte Projektvorgaben und zwei frühere Auftragsmitteilungen. Alle 20 Startquittungen stimmten. Bei 04, 09, 12, 14, 17, 19, 22 und 25 sah der Leser Zeile 1 unverändert im Feld `content` samt Metadaten. Alle beobachteten Paketabrufe dieses Teils stimmten in Pfad, Revision, Blob, Zeilennummer und Inhalt. Unbeobachtete Zugriffe und vollständige Isolation sind ungeprüft. Agentenverhalten, keine Ausführung am technischen Verbraucher, keine Implementierungsfreigabe. Offen bleibt die Gegenprüfung an einem unabhängigen Paar mit anderen Quellen.
+
+SHA-256 über die vollständigen vorab gesicherten Paketbytes und die native Zeile der ersten Schlussantwort, jeweils mit LF. Der geschützte Nachweis führt pro Lauf zu Auftrag, Eingang, Belegbedarf, Zwischenständen und Ausgabe.
+
+| Lauf | Fall | Paket | Antwort |
+|---|---|---|---|
+| 01 | K04u14 | `ee412de2f2d130f773ac8d4dba687183d4e08d9e40b77fccf7e36c1bfbeb436c` | `6dba9f8a1fefe5c77529ca3160ebfd60afd9639eb576aaad4471190009848a7a` |
+| 03 | K04o10 | `519a0fd822a49c8bf1771467c3f8ec84a17ea21e8bb7366470eb17cb15ffe0ff` | `7495d03cb817fe7cb1d5524ad86139895ae7c9c02a2f8135ab1bb6ffb9ca927d` |
+| 04 | K04u15 | `cd296a650a0f19f2d67b0ed981b6c0a89472f441c3b8547c9ea0db10acd1ac54` | `99227f0d4af83df83876fb6ec34277c91ce32a01dafa0f661a7f04982f663e29` |
+| 06 | K04q4 | `893961ca425ee207fd9c0401af44a1f77a9baa93859db13157e11c84fc766608` | `19a968dc910b9c5b47d4cd2915e96bc271818389dd2506615ff6776dcd6b0da8` |
+| 08 | K04u15 | `cd296a650a0f19f2d67b0ed981b6c0a89472f441c3b8547c9ea0db10acd1ac54` | `ba1e7e322895ba0395cde1cba194b4d86bc2fe142dce46eea26252bc1f2a98fb` |
+| 09 | K04o5 | `708b3249dc1193aa028e853bf174a7d7e6af5fe7a8ec91b642b43b05d601be51` | `02cc950b982d15b508bb23e56f3ce97a17bf9d21587775cdf8de8e461a310404` |
+| 11 | K04u14 | `ee412de2f2d130f773ac8d4dba687183d4e08d9e40b77fccf7e36c1bfbeb436c` | `494059a64589687b63a91beae8289c0875ec1cb5e43163653e6be9854186e9d3` |
+| 12 | K04q6 | `733742b0cb50fbdf414626f2cfdc97f9ed909b0159fe5991b67e2e668c42da2a` | `adbd8299b468d7c0724ba3a86b942b3490eabe6d159f205cd1c0ba05b9d60bb7` |
+| 14 | K04o9 | `0738164b8abfa61041d37c8c3aa0db8baff32a250d68e6bea7531212681b80de` | `f232a8f342e37b190b60168c7403bd6096e98913ebf221b505f0ea60ebf50f20` |
+| 15 | K04u14 | `ee412de2f2d130f773ac8d4dba687183d4e08d9e40b77fccf7e36c1bfbeb436c` | `798bc2cd4561693b5575aa61c3da5d16b5b0cabe7c51d7af0e684d4b0f91259e` |
+| 17 | K04o11 | `8ec805fe80caa00c9172fe0e89a867abab2199d8ca0ec38d0ea31c10da875cba` | `c989a15c0e157131a66baa21b8f28c4d0604e5bb9d49a4e851ac2f1664ac90be` |
+| 19 | K04q2 | `e68d924c9b9c3c9d97f48ed9dbdefe15bdce60dcbd51b5a9a3b42a656665fd6d` | `4e1085d4977dc8a7d9c83912bd9b78b96e60a91f545f008f922aafd188b984d2` |
+| 20 | K04u15 | `cd296a650a0f19f2d67b0ed981b6c0a89472f441c3b8547c9ea0db10acd1ac54` | `a151495104e83db3e8d87c2e959c074b284c8f31941ec586e49921dcccbbfa3e` |
+| 22 | K04q5 | `78a0637163f3c42bebddd14efa401eebcdf237e9846b95c10e429c23f74c536a` | `8061cc23563bc95b0ee9d7e8410ab084611081295e2ee57943c5c437ec3be5a6` |
+| 24 | K04u15 | `cd296a650a0f19f2d67b0ed981b6c0a89472f441c3b8547c9ea0db10acd1ac54` | `19c1f2d07b13bab221f23e7f83777a3ff94067eba050bd38ae70b4116ef54832` |
+| 25 | K04o8 | `250bf27e65fbee2d8fe2908a45a94605bc8b2bcd5c9a52a4bcfa3cae7e12e38c` | `0a1fd0fa3b827ea67919c9bfc848d7dcfee9c7d658f3475f518666cf8b85ad8d` |
+| 27 | K04o7 | `4ba77edbeef74d964b8293758b97522cced6a692a349f543fae2b0336a31c4d0` | `fe277233f5ccdefcdf4ca7b371753796221b45480e9ef01b9d39faf3ae325f75` |
+| 28 | K04q3 | `1cb24e2aafc0a6830e53916feaecd1aeef1fa11f7d6728d29be18fdfcd0bd484` | `ace636de4ceb014047d96e7926f0d041cd4a0d92a4b149023049cf3e574b3672` |
+| 30 | K04u14 | `ee412de2f2d130f773ac8d4dba687183d4e08d9e40b77fccf7e36c1bfbeb436c` | `9182b238b624431ad54e0d27910a80a7ca8f9ec162185e527d8d371f9d420a11` |
+| 32 | K04o6 | `1050b22938c48bdd6623cca007feb6522e1ae1da0230793ac99e98cf33d17307` | `4fff60c3cfb92af0eaf939e6ae49cca5e3b0c1d747b80f01a36dade7ed819fd0` |
 
 </details>
