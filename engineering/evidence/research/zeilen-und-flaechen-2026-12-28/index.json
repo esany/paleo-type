@@ -235,6 +235,31 @@
       "path": "bildnachweis.json",
       "sha256": "c5e498e47cc3dfa20d9494048f883731508709c3a10fa1ff63f7cf67388e687d",
       "bytes": 19862
+    },
+    {
+      "path": "0105-neulauf.json",
+      "bytes": 4452,
+      "sha256": "1cc616c5cbb0f54a1ddb353e7a6733d0b2e732fc0cba1022e9fd00d0a7c32823"
+    },
+    {
+      "path": "0105-auslassungspfade.json",
+      "bytes": 5655,
+      "sha256": "9db69cf7ab94182bf02cb8aea96ac30d72316ebf0e92bc40e3641b9e5e5f87bb"
+    },
+    {
+      "path": "0105-pruefung.json",
+      "bytes": 16651,
+      "sha256": "d3871fd9562ceb4e7ad08c64034b5a68fbfa4b1b97bc53c1a3f1a4b51c29254a"
+    }
+  ],
+  "supplements": [
+    {
+      "review_id": "PT-WISSEN-0105-REPRO-01",
+      "date": "2026-12-28",
+      "entrypoint": "0105-pruefung.json",
+      "baseline_ref": "c6e0c5437eda4abe74f722d1ccc68cff817125d7",
+      "scope": "Unabhängiger Neulauf und nachgelagerte Herkunftsprüfung. original_review und evidence_scope oben beziehen sich auf den vorherigen Archivstand.",
+      "status": "Keine fachliche Freigabe."
     }
   ]
 }

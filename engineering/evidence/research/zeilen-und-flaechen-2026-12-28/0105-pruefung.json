@@ -1,0 +1,672 @@
+{
+  "correlation": "PT-WISSEN-0105",
+  "review_id": "PT-WISSEN-0105-REPRO-01",
+  "date": "2026-12-28",
+  "title": "0105 · Unabhängige Reproduktion und gesonderte Prüfung der Eingangsmerkmale",
+  "status": "Technischer Archivbefund",
+  "do_not_use_as_blind_input": true,
+  "acceptance": {
+    "scholarly": false,
+    "product": false,
+    "scope": "Ein bekannter Fall mit historischer Methode. Keine Übernahme als Sollverhalten."
+  },
+  "baseline": {
+    "repo": "esany/paleo-type",
+    "ref": "c6e0c5437eda4abe74f722d1ccc68cff817125d7",
+    "blob": "32fdec41bb505a1011db1951058f84f55936daaa",
+    "path": "engineering/evidence/research/zeilen-und-flaechen-2026-12-28/0105-zuordnung.json",
+    "bytes": 20507,
+    "sha256": "77b4577f992a4c7d662d3eb3616b3cfc1c14d515873f28573deae94c7e338ac3"
+  },
+  "image": {
+    "file_id": "FILE-SSTA-20578-NR632-IMG0105",
+    "source_id": "SSTA-ARCHIVIALE-EDD69AA1",
+    "name": "0105.jpg",
+    "sha256": "17a6469b9af16d84fd749369ca063b9367071253a8407b426c98b0ea99c7453a",
+    "width": 4318,
+    "height": 3885,
+    "mode": "L",
+    "bytes": 1493734,
+    "access": "external-controlled",
+    "verified_in": "independent",
+    "register": {
+      "ref": "edd702a463339e8cb5534a7c9c5f78f8008abd13",
+      "path": "corpus/files.tsv",
+      "blob": "fbfaa515a3ef089e40eaf12ccf5f29503db6c692",
+      "sha256": "22fcd7a30a29f2331fa2a91aee001687e7548806143fd87376c15720561b6896"
+    }
+  },
+  "evidence": [
+    {
+      "path": "0105-neulauf.json",
+      "bytes": 4452,
+      "sha256": "1cc616c5cbb0f54a1ddb353e7a6733d0b2e732fc0cba1022e9fd00d0a7c32823"
+    },
+    {
+      "path": "0105-auslassungspfade.json",
+      "bytes": 5655,
+      "sha256": "9db69cf7ab94182bf02cb8aea96ac30d72316ebf0e92bc40e3641b9e5e5f87bb"
+    }
+  ],
+  "independent": {
+    "source_key": "independent",
+    "before_comparison_key": "precomparison",
+    "short_version_key": "independent_short",
+    "fresh_context": true,
+    "prior_conversation_provided": false,
+    "expected_totals_provided": false,
+    "method": "Unveränderte historische Berechnung am kontrollierten JPEG mit eingebetteten Merkmalen. Ergebnisse und Fingerabdruck vor dem Sollvergleich festgehalten.",
+    "new_implementation": false,
+    "archived_expression": {
+      "key": "0105-zuordnung",
+      "bytes": 6956,
+      "sha256": "2be135deda41dbacfc999f59032419fc3e3e382add72fac1f73084960282310f"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "Pillow": "13.0.0"
+    },
+    "comparison": {
+      "target": "/measurement",
+      "raw": "0105-neulauf.json",
+      "all_values_equal": true,
+      "edges_equal": 3,
+      "matches_equal": 35,
+      "geometry_and_level_equal": 35,
+      "omissions_equal": 35,
+      "unmatched_right_groups": 28,
+      "interpretation": "ungeklärt"
+    },
+    "before_comparison": {
+      "columns": [
+        "id",
+        "image_rank",
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "y",
+        "level",
+        "gap_ranks"
+      ],
+      "encoding": "Ein Array von Arrays, L vor R, je aufsteigender Rang. Kompaktes JSON in UTF-8 ohne Schlussumbruch. level als Zahl, ganze Werte ohne Nachkommastelle.",
+      "bytes": 1806,
+      "sha256": "ca8de2d6f01ca7617b253d556eb61285106f90bcca0f3e8055bd69501550f874",
+      "equals_archive": true
+    },
+    "metric": {
+      "test": "Jeweils genau eine Eingabe auslassen. Treffer genau dann, wenn die einzige Lücke am ursprünglichen Bildrang dieser Eingabe liegt.",
+      "cross_check": "Alle verbliebenen Schlüssel behalten ihren ursprünglichen Bildrang.",
+      "same_verdict": 35,
+      "by_side": {
+        "L": {
+          "assignments": 18,
+          "omissions": 18,
+          "hits": 8,
+          "misses": 10,
+          "correct_ranks": [
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            13,
+            14
+          ]
+        },
+        "R": {
+          "assignments": 17,
+          "omissions": 17,
+          "hits": 6,
+          "misses": 11,
+          "correct_ranks": [
+            1,
+            3,
+            5,
+            7,
+            16,
+            17
+          ]
+        }
+      },
+      "total": {
+        "assignments": 35,
+        "omissions": 35,
+        "hits": 14,
+        "misses": 21,
+        "hit_fraction": 0.4
+      }
+    },
+    "limits": [
+      "Die Quote bewertet künstliche Auslassungen. Fachliche Richtigkeit der Zuordnungen und Erkennung unbekannter Auslassungen bleiben offen.",
+      "Die 28 Gruppen belegen weder Textzeilen noch eine Blattzugehörigkeit.",
+      "Sensitivitätsvarianten sind außerhalb des Prüfumfangs."
+    ]
+  },
+  "provenance": {
+    "source_key": "provenance",
+    "independent_of_original_work": false,
+    "inputs": [
+      {
+        "ref": "03013481d4582c8bf53ef219eef37919966e88fe",
+        "path": "projects/ssta-20578-nr-632/transcription/first-reading/0105L.tsv",
+        "blob": "4bb6aac3dac6465dab00955bbd848016cfee8119",
+        "sha256": "c3ad17a714589313bae6295c8ff8b49eaf4f3ed35ff1d571482f25d412823b56"
+      },
+      {
+        "ref": "03013481d4582c8bf53ef219eef37919966e88fe",
+        "path": "projects/ssta-20578-nr-632/transcription/first-reading/0105R.tsv",
+        "blob": "a63bcf98809e634135738f49663662e342522812",
+        "sha256": "b5dc6b677819878eb53d9a5399d744d9119fe9a03564692e7c0e63605e84783d"
+      }
+    ],
+    "rule": {
+      "key": "0105-buchstaben",
+      "bytes": 318,
+      "sha256": "d2b2b248030fe3334ff68dafe9971b2fb3b281f2a8df4dd0ce89ba0e9d084f6e",
+      "fields": {
+        "id": "line_ref",
+        "order": "reading_order numerisch",
+        "n": "In diplomatic_reading alle Abschnitte von ⟦ bis zum nächsten ⟧ einschließlich beider Zeichen entfernen. Nur Unicode-Buchstaben behalten und UTF-16-Codeeinheiten zählen.",
+        "open": "Das unveränderte Feld diplomatic_reading enthält ⟦ oder …."
+      }
+    },
+    "checks": {
+      "files_verified_by_blob_and_sha256": 2,
+      "rows": 35,
+      "unique_ids": 35,
+      "fields_per_row": 4,
+      "targets": [
+        "eingebettete Merkmale der historischen Berechnung",
+        "/labels im archivierten Versuch"
+      ],
+      "field_matches_per_target": 140,
+      "discrepancies": [],
+      "open_ids": [
+        "0105L-A02",
+        "0105R-A01"
+      ],
+      "counterexample": {
+        "id": "0105R-A01",
+        "before_removing_annotation": 36,
+        "after_removing_annotation": 12,
+        "open": true
+      }
+    },
+    "scope_correction": {
+      "claim": "Die Erzeugungsregeln der eingebetteten TSV-Merkmale fehlen.",
+      "isolated_expression": "Die Einzelvorschrift lädt bereits vorberechnete Eingaben.",
+      "whole_archive": "Die getrennte Zählregel ist vorhanden. Mit den referenzierten TSV sind alle vier Felder für jede Zeile rekonstruiert.",
+      "impact": "Unverändertes numerisches Urteil. Die Eingangsprüfung stammt aus dem ergänzenden Abgleich. Eine unabhängige Prüfung der gesamten Prozesskette bleibt offen."
+    }
+  },
+  "join": {
+    "row_key": "id",
+    "rank_base": 1,
+    "tsv_line": "Physische Zeile einschließlich Kopfzeile, Pfad nach side.",
+    "axis": "0105-neulauf.json /{side}/rows/{image_rank-1}",
+    "control": "0105-neulauf.json /{side}/control/{order-1} enthält [ausgelassener Rang, Liste der Bildlücken].",
+    "path": "0105-auslassungspfade.json /{side}/{order-1} enthält Paare [Bildrang, Rang in der gekürzten Liste]. null bezeichnet eine Lücke. Ab order ist zum gekürzten Rang eins zu addieren, um den ursprünglichen Rang zu erhalten.",
+    "shifted_count": "Anzahl der verbliebenen Schlüssel mit verändertem Bildrang.",
+    "feature_mismatches": "Abweichende Merkmalsnamen gegenüber mindestens einem Vergleichsziel."
+  },
+  "rows": [
+    {
+      "side": "L",
+      "id": "0105L-A01",
+      "order": 1,
+      "n": 20,
+      "open": false,
+      "tsv_line": 2,
+      "image_rank": 1,
+      "gap_rank": 2,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A02",
+      "order": 2,
+      "n": 12,
+      "open": true,
+      "tsv_line": 3,
+      "image_rank": 2,
+      "gap_rank": 1,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A03",
+      "order": 3,
+      "n": 16,
+      "open": false,
+      "tsv_line": 4,
+      "image_rank": 3,
+      "gap_rank": 1,
+      "hit": false,
+      "shifted_count": 2,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A04",
+      "order": 4,
+      "n": 12,
+      "open": false,
+      "tsv_line": 5,
+      "image_rank": 4,
+      "gap_rank": 4,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A05",
+      "order": 5,
+      "n": 17,
+      "open": false,
+      "tsv_line": 6,
+      "image_rank": 5,
+      "gap_rank": 6,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A06",
+      "order": 6,
+      "n": 17,
+      "open": false,
+      "tsv_line": 7,
+      "image_rank": 6,
+      "gap_rank": 6,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A07",
+      "order": 7,
+      "n": 4,
+      "open": false,
+      "tsv_line": 8,
+      "image_rank": 7,
+      "gap_rank": 7,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A08",
+      "order": 8,
+      "n": 14,
+      "open": false,
+      "tsv_line": 9,
+      "image_rank": 8,
+      "gap_rank": 8,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A09",
+      "order": 9,
+      "n": 9,
+      "open": false,
+      "tsv_line": 10,
+      "image_rank": 9,
+      "gap_rank": 9,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A10",
+      "order": 10,
+      "n": 3,
+      "open": false,
+      "tsv_line": 11,
+      "image_rank": 10,
+      "gap_rank": 10,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A11",
+      "order": 11,
+      "n": 13,
+      "open": false,
+      "tsv_line": 12,
+      "image_rank": 11,
+      "gap_rank": 13,
+      "hit": false,
+      "shifted_count": 2,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A12",
+      "order": 12,
+      "n": 12,
+      "open": false,
+      "tsv_line": 13,
+      "image_rank": 12,
+      "gap_rank": 13,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A13",
+      "order": 13,
+      "n": 13,
+      "open": false,
+      "tsv_line": 14,
+      "image_rank": 13,
+      "gap_rank": 13,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A14",
+      "order": 14,
+      "n": 16,
+      "open": false,
+      "tsv_line": 15,
+      "image_rank": 14,
+      "gap_rank": 14,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A15",
+      "order": 15,
+      "n": 16,
+      "open": false,
+      "tsv_line": 16,
+      "image_rank": 15,
+      "gap_rank": 14,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A16",
+      "order": 16,
+      "n": 17,
+      "open": false,
+      "tsv_line": 17,
+      "image_rank": 16,
+      "gap_rank": 14,
+      "hit": false,
+      "shifted_count": 2,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A17",
+      "order": 17,
+      "n": 19,
+      "open": false,
+      "tsv_line": 18,
+      "image_rank": 17,
+      "gap_rank": 14,
+      "hit": false,
+      "shifted_count": 3,
+      "feature_mismatches": []
+    },
+    {
+      "side": "L",
+      "id": "0105L-A18",
+      "order": 18,
+      "n": 17,
+      "open": false,
+      "tsv_line": 19,
+      "image_rank": 18,
+      "gap_rank": 14,
+      "hit": false,
+      "shifted_count": 4,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A01",
+      "order": 1,
+      "n": 12,
+      "open": true,
+      "tsv_line": 2,
+      "image_rank": 1,
+      "gap_rank": 1,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A02",
+      "order": 2,
+      "n": 18,
+      "open": false,
+      "tsv_line": 3,
+      "image_rank": 2,
+      "gap_rank": 3,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A03",
+      "order": 3,
+      "n": 20,
+      "open": false,
+      "tsv_line": 4,
+      "image_rank": 3,
+      "gap_rank": 3,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A04",
+      "order": 4,
+      "n": 20,
+      "open": false,
+      "tsv_line": 5,
+      "image_rank": 4,
+      "gap_rank": 3,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A05",
+      "order": 5,
+      "n": 14,
+      "open": false,
+      "tsv_line": 6,
+      "image_rank": 5,
+      "gap_rank": 5,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A06",
+      "order": 6,
+      "n": 19,
+      "open": false,
+      "tsv_line": 7,
+      "image_rank": 6,
+      "gap_rank": 7,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A07",
+      "order": 7,
+      "n": 18,
+      "open": false,
+      "tsv_line": 8,
+      "image_rank": 7,
+      "gap_rank": 7,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A08",
+      "order": 8,
+      "n": 16,
+      "open": false,
+      "tsv_line": 9,
+      "image_rank": 8,
+      "gap_rank": 7,
+      "hit": false,
+      "shifted_count": 1,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A09",
+      "order": 9,
+      "n": 21,
+      "open": false,
+      "tsv_line": 10,
+      "image_rank": 9,
+      "gap_rank": 7,
+      "hit": false,
+      "shifted_count": 2,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A10",
+      "order": 10,
+      "n": 15,
+      "open": false,
+      "tsv_line": 11,
+      "image_rank": 10,
+      "gap_rank": 14,
+      "hit": false,
+      "shifted_count": 4,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A11",
+      "order": 11,
+      "n": 15,
+      "open": false,
+      "tsv_line": 12,
+      "image_rank": 11,
+      "gap_rank": 14,
+      "hit": false,
+      "shifted_count": 3,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A12",
+      "order": 12,
+      "n": 17,
+      "open": false,
+      "tsv_line": 13,
+      "image_rank": 12,
+      "gap_rank": 14,
+      "hit": false,
+      "shifted_count": 2,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A13",
+      "order": 13,
+      "n": 18,
+      "open": false,
+      "tsv_line": 14,
+      "image_rank": 13,
+      "gap_rank": 11,
+      "hit": false,
+      "shifted_count": 2,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A14",
+      "order": 14,
+      "n": 20,
+      "open": false,
+      "tsv_line": 15,
+      "image_rank": 14,
+      "gap_rank": 11,
+      "hit": false,
+      "shifted_count": 3,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A15",
+      "order": 15,
+      "n": 19,
+      "open": false,
+      "tsv_line": 16,
+      "image_rank": 15,
+      "gap_rank": 11,
+      "hit": false,
+      "shifted_count": 4,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A16",
+      "order": 16,
+      "n": 14,
+      "open": false,
+      "tsv_line": 17,
+      "image_rank": 16,
+      "gap_rank": 16,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    },
+    {
+      "side": "R",
+      "id": "0105R-A17",
+      "order": 17,
+      "n": 19,
+      "open": false,
+      "tsv_line": 18,
+      "image_rank": 17,
+      "gap_rank": 17,
+      "hit": true,
+      "shifted_count": 0,
+      "feature_mismatches": []
+    }
+  ]
+}
