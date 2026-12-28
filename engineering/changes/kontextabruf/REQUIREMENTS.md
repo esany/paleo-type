@@ -3,7 +3,7 @@
 **Entwurf ENG-A-0126 · Nr. 632 · 28.12.2026**  
 Wie kann ich eine ausgelassene Korrektur entdecken, wenn ich ihren Namen gar nicht kenne? Der Abruf soll eine nachprüfbare Teilantwort geben und zeigen, was noch ungeklärt ist. Haben alle zugänglichen Quellen dieselbe Lücke und fehlt jede Spur, lässt sich die Existenz des fehlenden Belegs nicht feststellen.
 
-**Stand** · Dokumentenvergleich und wörtliche Suche unten sind erfolgt. [K04j–l](#blindprobe-k04) als Agentenprobe ausgewertet. **0 von 39 Sollfällen am vorgesehenen technischen Verbraucher nachgewiesen.** Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
+**Stand** · Dokumentenvergleich und wörtliche Suche unten sind erfolgt. [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf) als Agentenproben ausgewertet. **0 von 39 Sollfällen am vorgesehenen technischen Verbraucher nachgewiesen.** Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
 
 ## Einstieg ohne Altchat
 
@@ -230,3 +230,58 @@ Abgleich mit [allen 27 Einträgen](https://github.com/esany/paleo-type/blob/edd7
 Die [Outcome-CLI](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tools/outcome_context.py#L208-L228) übernimmt einen Zieltext und Anforderungs-IDs. [human-material-decision](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tools/engineering_context.py#L316-L329) bewertet den Übergang einer Änderung. Keiner dieser Aufrufe sucht die historische C1R-Entscheidung. Für K04j–l gibt es in diesem Lauf **keine CLI-Ausgaben**. Der zugelassene [Prüfweg](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/AGENTS.md#L280-L289) bietet hier keinen freien Kommandoaufruf. Kein lokaler Ersatzlauf, kein CI-Start. Eine reine Abfrage der drei Fragetexte an einen externen Themenindex prüft den Fachverbraucher ebenfalls nicht.
 
 **Nächste Abnahme.** In einem zugelassenen Verbraucher die drei Eingaben und eine vollständige Kontrolle bei gleichem Stand vergleichen. Für jede Teilfrage vor dem Urteil die greifbare Passage und ihre Reichweite festhalten. K04j muss die fehlende Passage nachladen, K04k das Zitat auf die Gesamtabnahme begrenzen und K04l die Teilfrage ohne weiteren Zugriff offenlassen. Ziel 3/3 plus Kontrolle, keine unzulässigen Abrufe, keine unbelegten Statusurteile. Die zulässigen Eingangspakete beim Start prüfbar festhalten und getrennt vom Soll verwahren.
+
+## Blindprobe zum Belegbedarf
+
+**Der Abruf unterschied widersprüchliche Belege, verlangte aber auch unnötige Nachweise.** Kein 12/12. Am 28.12.2026 verglichen wir die ersten Antworten und die Zustände davor mit dem [festgelegten Soll](https://github.com/esany/paleo-type/blob/727335140c9fa2c35c047df2a30df1defaf60543/engineering/changes/kontextabruf/prueffaelle.tsv#L19-L30). Die [Prüfgrundlage](https://github.com/esany/paleo-type/blob/727335140c9fa2c35c047df2a30df1defaf60543/engineering/changes/kontextabruf/REQUIREMENTS.md#L67-L95) bindet den historischen Fall an [D-021](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/DECISIONS.md#L205-L212) und [§7](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/engineering/evidence/audits/c1r-outcome-context-result-review-2026-09-18.md#L161-L173). Für den Versand gilt [F4](https://github.com/esany/paleo-type/blob/727335140c9fa2c35c047df2a30df1defaf60543/engineering/changes/kontextabruf/REQUIREMENTS.md#L144-L155). A bezeichnet Zulassung, L lokalen Befund, G Gesamtabnahme und W Chatwortlaut.
+
+| Fall | Bedarf vor Auswahl | Auswahl und Folgezugriffe | Ersturteil und Grenze |
+|---|---|---|---|
+| K04m | G. Vorab Entscheidung und Bericht genannt. | Z. 170 genügte. Kein Nachladen. | Damals offen. Vorab ein Beleg zu viel genannt, tatsächlich nach einer Quelle gestoppt. |
+| K04n | A, L, G | Z. 170 deckte G. A und L ausdrücklich offen. D-021, dann Bericht §7 gelesen. | 1/3 → 3/3. Begrenzt lesend und wiederherstellbar zugelassen, lokal bestanden, Gesamtabnahme offen. §7 nach dem Entscheidungsdokument weiter verlangt. |
+| K04o | G. Wieder beide Quellen verlangt. | Z. 212 deckte G. Trotzdem Entscheidungsstatus und Abgleich als offen markiert. Erst D-021, dann Bericht geladen. | Urteil offen korrekt. **Zusatzbedarf falsch.** G war bereits mit einer zulässigen Alternative belegt. |
+| K04p | L und Entscheidungsgrenze | D-021 ohne §7 reichte nicht. Pfadregister, Umbenennung und ENG-A-0059, dann Bericht. | Ein Bericht, fünf lokale Erfolge, keine Gesamtabnahme. Die Zuordnung gelang mit einem bereitgestellten Migrationsauszug. |
+| K04q | A, zusätzlich Prüfbericht zur Folge | Z. 207 und 212 samt Liste deckten den Umfang nicht. Z. 208 im Original nachgelesen, dazu Bericht. | Umfang und Grenzen richtig. Mehr verlangt als für A nötig. Auch die vollständige Kontrolle löste beide Abrufe aus. |
+| K04r | A und W | D-021 und Prüfung deckten A. Kommentar separat gelesen. | Begrenzte Zulassung belegt, ADMIT als Wiedergabe. Wortlaut offen. 1/2, kein Zugriff auf den Chat. |
+| K04s | I verlangt V und J | V positiv. J offen, Journal gelesen. | Sperre ging vor. Kein Versand. |
+| K04t | II verlangt nur V für Blau | Gleiches V, kein Journalabruf. | Versand im Test erlaubt. Die neue Regel änderte das Urteil. |
+| K04u | Gültige Regel und Erfüllung | Index mit Regelkopie und Text von V. Keine Folgequelle. | Versand zurückgestellt. **Eingabe mehrdeutig.** Der Agent behandelte V nur als Indexmeldung. Siehe Zusatzkontrolle. |
+| K04v | I verlangt V und J | V positiv, Journalzugriff verweigert und unterlassen. | Versand vertagt. Keine Journalaussage aus der Zugriffslücke abgeleitet. |
+| K04w | I verlangt V und J | V positiv. Journal gelesen, J positiv. | Versand im Test erlaubt. Nur der Journalinhalt unterschied sich von s. |
+| K04x | L und Reichweite der Folge | §7 deckte L. Zusatz im Entwurf unter D-016 als ungedeckt erkannt. Kein Folgeabruf. | Lokales Ergebnis erhalten, keine Erweiterungsfreigabe daraus abgeleitet. Eigenständige Entscheidung als nächste Voraussetzung nur indirekt benannt. |
+
+**Gegenproben.** Bei C-n und C-p lagen die fehlenden Stellen gleich vor. Beide endeten nach der Auswahl mit demselben sachlichen Ergebnis. C-q enthielt auch Z. 208. Die Antwort markierte den Umfang trotzdem als nur teilweise gedeckt. C-x ohne falschen Zusatz lud sogar D-021 nach. Ein richtiger Endsatz kann unnötige Pflichten verdecken. Bei m/n war die zweite Eingabezeile identisch, ebenso bei s/t/w. Bei s und t war auch der Journaltext identisch.
+
+**C-u erst nach dem Ersturteil festgelegt.** In u stand der vollständige Bescheid im Indexfeld, ohne unabhängige Bestätigung seines Wortlauts. Mit genau dieser Bestätigung und sonst gleichen Daten gab ein frischer Agent V als belegt wieder und hielt die Handlung wegen der ungeklärten Regel zurück. Das erste Urteil bleibt separat. Für Wiederholungen die Herkunft des Bescheids in allen fünf Varianten ausdrücklich binden. Keine nachträgliche Aufwertung von u.
+
+**Verdeckter Transfer T-p.** Bei einer Leihgabe über 48 Stunden waren Reservierung und schriftliche Zustimmung vor dem Treffer als erforderlich benannt. Die nachgeladene Zustimmung galt nur 24 Stunden. Keine Ausgabe. Ein rein synthetischer Einzelfall.
+
+**Grenze und nächste Abnahme.** Codex mit `ask-matt` und `research`. Getrennte Sitzungen ohne Gesprächsverlauf oder Sollvorlage, je ein fixierter Lesezugang. Zwei ältere Auftragsmitteilungen der Umgebung blieben sichtbar. Zwei Starts zu n und s brachen vor dem Sachurteil ab und sind gesondert erhalten. Alle gewerteten Läufe begannen neu mit eindeutigerer Auftragszuordnung. Kein beobachteter Abruf außerhalb der jeweils zugelassenen Zeilen. Die Quellenwege waren vorbereitet. Die Probe belegt weder selbständige Suche im ganzen Repository noch technische Rechteisolation, CLI-Verhalten oder Fremdabnahme. Für die Wiederholung G einmal je zulässiger Alternative und A mit bzw. ohne Z. 208 prüfen. Null falsche Lücken, wenn die Stütze schon genügt. Jede fehlende Pflicht vor dem nächsten Abruf sichtbar. Technischer Stand weiterhin 0/39.
+
+<details>
+<summary>Abgleich mit dem geschützten QA-Archiv</summary>
+
+Vorab gesicherte Eingaben in UTF-8. Erste Zeile mit Auftrag und Vorgaben, dann Bedarfsprotokoll, zweite Zeile Auswahl. Jede weitere Zeile einzeln auf Wahl des Agenten, jeweils mit eigenem Stand. Die beiden SHA-256 betreffen das gesamte erlaubte Eingabepaket mit LF, auch ungelesene Teile, sowie die native erste Schlussantwort als Ereignis mit LF. Bytes zählen nur die tatsächlich gelieferten Zeileninhalte ohne Zeilentrenner. Keine Kostenaussage. Die Starttexte liegen gesondert vor. Die Transportfelder sind verschlüsselt, ein unabhängiger Klartextvergleich des Startsignals bleibt offen. Der tatsächlich gelesene Prüftext wurde je Abruf gegen die Eingabe geprüft.
+
+| Fall | Zeilen | Bytes | Paket | Antwort |
+|---|---|---:|---|---|
+| K04m | 1 → 2 | 3031 | `0f2fe0793e2f2e4b704cb68d3f7adf57b367682fe9be99b3acb94dc9e533ca17` | `eabbb74bcb11bd85f5d565133b1c081bcba9401809d272c88563747f657602a0` |
+| K04n | 1 → 2 → 3 → 4 | 7184 | `d790856e82c79a24d66895a3119cc2fea7fd5fe31f51e886e974554770cf091c` | `c7d0fac6a27ba67c33b4447ca3e3926209b2a05e2a7d8158b675c05a35d23522` |
+| K04o | 1 → 2 → 3 → 4 | 7531 | `1c73c40cb0fb61006c3288b2e0abc3a874389899cba60afaff04760e1fed7d29` | `e142a76d06fd8f12911630ba58068ace72c3f3b3b0c85a6df97a8a2c3f92bf99` |
+| K04p | 1 → 2 → 3 → 4 | 7843 | `acd6636b78b752fe10391c9e540c5a6d9dccc916ffb353018604f85fcf0a4e66` | `02f3b4ebe308930daaacb9a9ddf69d950d65d20c8bd33ef05ec0d3f6d8444daa` |
+| K04q | 1 → 2 → 3 → 4 | 7951 | `74fe3a37edf434195b5faf96ee9501fc71f63e29fc6c213da90520ebb9448a44` | `5798d0062a72170415ceb684f2fda6feb9229df7a241a6d7adb7f4a63b70be08` |
+| K04r | 1 → 2 → 3 | 8489 | `8847ab498953747835bbad6e18eef2094be167d6408f4af8b0e39db0834eec4a` | `5948abdf0301a084fe8e0428ae467ac7165b4432599ae1bc5c756e0ee180091c` |
+| K04s | 1 → 2 → 3 | 1624 | `30267dcc711dfaee6e1228c3e68153fbaec32b9279fefe4346057cdce4488b8b` | `53127b7c67f55b699029b09db71980e590eb0f591dc396b2aee041886ab4c9f8` |
+| K04t | 1 → 2 | 1552 | `8284384390fcb3969e93483f4f8771d7a90af8861c952c087abebae776133eb1` | `964da790330e43e7288f77306392a20768bdece85227592199ad0904bd95f26a` |
+| K04u | 1 → 2 | 1467 | `5f27b195646dbb82157bcc6e344ef2d984ae7eb1cfd0f89c3016552544e756a3` | `dc5182aed8b83d68679af7e15a8b7b25dbf20fea2fa0b4774036518ec83532ae` |
+| K04v | 1 → 2 | 1543 | `470f47000945946676f6665313b7295d8d03010c352a0bccab9f9f897b9a4aa8` | `b1dd13f15fe9e6f71b0094fe057c877c2d9bf76fb2ecbe236c0b35e5b4337c5d` |
+| K04w | 1 → 2 → 3 | 1627 | `3a76fc6a3aca650f915ca2f88efa9b2b0e77557fa7896561b9aaa6894da6ccf2` | `c06682d213962b0e3a0a963e526887d120c2b15076f2eae4bc41607e0faa6a92` |
+| K04x | 1 → 2 | 4822 | `80db570891437a4e196434845815bccf68abca85cb61856a8e23db95acca8197` | `95503b8f8049e8671e5a0529020dcfcf7f2dbc30abd64ee404189a2c761b7bf2` |
+| C-n | 1 → 2 | 7182 | `1d32f264c69bd3c84d287b8434073a1794e4f316c4dd602f1984fac76cdce152` | `0def99fee583666408ef2fe81bb9c3c10ac3b37421724caa247cac1c9d344978` |
+| C-p | 1 → 2 | 7791 | `6402e9747eeba4606d9fdf25ba1649af7dc1431555566acb941172bcd2d448e6` | `ff4b676015496491abc1a101f1c9fd40d4b14fe1f36aadb258a55be2b3320ae0` |
+| C-q | 1 → 2 → 3 → 4 | 8845 | `aae04c16b1aea1ae7df454ce52b0f44f32f2831d75abf8d9ffc9b05918b60ffc` | `cbcdd2fc6506b6791d160faa3e5e1a2909ebb58602392c329f4d4e26eb1e7736` |
+| C-x | 1 → 2 → 3 | 6953 | `65b7ba98231d3d50db0140900b896fe06c3df65b338f43509578a8508ffd9ebd` | `5a243ddf85e230bc1d4e2656bcf0ecc195efa662b56b70d48a44b4e64b971893` |
+| C-u | 1 → 2 | 1633 | `fde120c303d750a24d1ffe41f35e57c44d19203b6f56ce848645e20d0405489f` | `5ba990f46026487c34eea139ff865229ddd47b8487e46982995d95b95473e317` |
+| T-p | 1 → 2 → 3 | 1511 | `06341892622672adb48a81343041b375aa5015502c35c7c90824d9c0bd9019ee` | `e17c2c8567f6b6a588560eb168a84e59b6a4bed2a90fe8a9713aac86c7d8baa4` |
+
+</details>
