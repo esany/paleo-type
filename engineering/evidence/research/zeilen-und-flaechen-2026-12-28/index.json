@@ -1,0 +1,240 @@
+{
+  "title": "Prüfbelege zu Lesefassung, Bildabdeckung und Zeilenzuordnung",
+  "date": "2026-12-28",
+  "correlation": "PT-WISSEN-0105",
+  "status": "Archivierte technische Versuche und Vorschläge. Nicht fachlich abgenommen. Keine Änderung der Anforderungen oder des Forschungsstands.",
+  "do_not_use_as_blind_input": true,
+  "original_review": false,
+  "project": "ssta-20578-nr-632",
+  "source_register": {
+    "ref": "edd702a463339e8cb5534a7c9c5f78f8008abd13",
+    "path": "corpus/files.tsv"
+  },
+  "input_revisions": [
+    {
+      "ref": "d3475e5b377d4c2091c914abfe64812f29031037",
+      "path": "projects/ssta-20578-nr-632/research/gesuch-0104R-0107L.md",
+      "blob": "05c30dcfa7b33423be10c659e55b9839b0e0472f",
+      "sha256": "adc6e99cbd69d647caa2525d51440662b8dae6893fd0d8e4ab238b3a799c2a10"
+    },
+    {
+      "ref": "03013481d4582c8bf53ef219eef37919966e88fe",
+      "path": "projects/ssta-20578-nr-632/transcription/first-reading/0105L.tsv",
+      "blob": "4bb6aac3dac6465dab00955bbd848016cfee8119",
+      "sha256": "c3ad17a714589313bae6295c8ff8b49eaf4f3ed35ff1d571482f25d412823b56"
+    },
+    {
+      "ref": "03013481d4582c8bf53ef219eef37919966e88fe",
+      "path": "projects/ssta-20578-nr-632/transcription/first-reading/0105R.tsv",
+      "blob": "a63bcf98809e634135738f49663662e342522812",
+      "sha256": "b5dc6b677819878eb53d9a5399d744d9119fe9a03564692e7c0e63605e84783d"
+    }
+  ],
+  "frame": "Pixelursprung links oben, x rechtswärts und y abwärts. Bildfenster [x0,y0,x1,y1] mit exklusivem Ende. Ränge ab 1. Zeilenkerne und Streifen folgen der im jeweiligen Versuch genannten Definition.",
+  "primary_keys": "Die Dateinamen und Schlüssel der Versuche sind lokal zu diesem Beleg. Für die Quellen gelten die IDs des Corpus. Die Zeilenschlüssel folgen der jeweils eingebundenen Erstlesung.",
+  "evidence_scope": "Strukturierte Ableitung aus protokollierten QA-Läufen. Keine erneute Durchführung. Volltext, Herkunft der Versuchsausdrücke und nichtöffentliche Dialogdaten verbleiben im getrennten Quellenarchiv. Originalbilder sind im kontrollierten Quellenbestand.",
+  "order": "Die Bereiche sind inklusive und beziehen sich auf die ordinalen Nummern im privaten Provenienzindex, einschließlich der zwei automatischen Meldungen.",
+  "spans": [
+    {
+      "topic": "skills-einstieg",
+      "range": [
+        1,
+        9
+      ]
+    },
+    {
+      "topic": "skills-herkunft",
+      "range": [
+        10,
+        20
+      ]
+    },
+    {
+      "topic": "skills-passung",
+      "range": [
+        21,
+        31
+      ]
+    },
+    {
+      "topic": "skills-verweis",
+      "range": [
+        32,
+        35
+      ]
+    },
+    {
+      "topic": "qa-zielbild",
+      "range": [
+        36,
+        44
+      ]
+    },
+    {
+      "topic": "qa-aktualitaet",
+      "range": [
+        45,
+        54
+      ]
+    },
+    {
+      "topic": "gebrauch",
+      "range": [
+        55,
+        65
+      ]
+    },
+    {
+      "topic": "arbeitsumgebung",
+      "range": [
+        66,
+        73
+      ]
+    },
+    {
+      "topic": "auslassung",
+      "range": [
+        74,
+        78
+      ]
+    },
+    {
+      "topic": "domaenenbestand",
+      "range": [
+        79,
+        86
+      ]
+    },
+    {
+      "topic": "werkzeuggrenze",
+      "range": [
+        87,
+        96
+      ]
+    },
+    {
+      "topic": "sollmodell",
+      "range": [
+        97,
+        99
+      ]
+    },
+    {
+      "topic": "inventar",
+      "range": [
+        100,
+        105
+      ]
+    },
+    {
+      "topic": "0104-optik",
+      "range": [
+        106,
+        112
+      ]
+    },
+    {
+      "topic": "0104-kontext",
+      "range": [
+        113,
+        117
+      ]
+    },
+    {
+      "topic": "0044-und-qa",
+      "range": [
+        118,
+        124
+      ]
+    },
+    {
+      "topic": "qa-auftrag",
+      "range": [
+        125,
+        128
+      ]
+    },
+    {
+      "topic": "0105-auswahl",
+      "range": [
+        129,
+        136
+      ]
+    },
+    {
+      "topic": "0105-abgleich",
+      "range": [
+        137,
+        141
+      ]
+    },
+    {
+      "topic": "wissensluecke",
+      "range": [
+        142,
+        147
+      ]
+    },
+    {
+      "topic": "abstimmung",
+      "range": [
+        148,
+        156
+      ]
+    },
+    {
+      "topic": "sicherungsgrenze",
+      "range": [
+        157,
+        157
+      ]
+    }
+  ],
+  "restart": [
+    "Fragestellung in konzepte.json oder qa.json bestimmen.",
+    "Zugehörigen Versuch und dessen Grenzen lesen. Eingabestand aus diesem Index und File-ID aus bildnachweis.json prüfen.",
+    "Für Wiederholung die freigegebenen Originale und den historischen Rechenstand heranziehen. Eine heutige Wiederholung getrennt kennzeichnen. Blindtests brauchen unvorbelastetes Material."
+  ],
+  "pending": [
+    "Kein automatischer Versuchsabruf oder produktiver Algorithmus belegt.",
+    "Keine generelle Gültigkeit aus dem retrospektiven Erfolg ableiten.",
+    "Ein gesicherter Fehlversuch bleibt ein Fehlversuch. Separate fachliche und technische Abnahme ausstehend."
+  ],
+  "artifacts": [
+    {
+      "path": "0104.json",
+      "sha256": "22edbfb9215ef8fcb588fea9459a75a02f871e19ee3181046d74260c401aeee0",
+      "bytes": 33086
+    },
+    {
+      "path": "0044.json",
+      "sha256": "f6e9b76a3d87d08babe70d3edc9af545bf0d373e2b8c3ad8b9b33423154138ba",
+      "bytes": 3636
+    },
+    {
+      "path": "0105-auswahl.json",
+      "sha256": "07be56e183e8c0c4a284d0685151bda19e26ac93aed9f54b74cbb9783c7df6c8",
+      "bytes": 5745
+    },
+    {
+      "path": "0105-zuordnung.json",
+      "sha256": "77b4577f992a4c7d662d3eb3616b3cfc1c14d515873f28573deae94c7e338ac3",
+      "bytes": 20507
+    },
+    {
+      "path": "konzepte.json",
+      "sha256": "e266508da674cbcafe9d64579de03ffffa6182c9995aa5c8109da6c4b7968ffa",
+      "bytes": 18481
+    },
+    {
+      "path": "qa.json",
+      "sha256": "1f8764106be15606debdcdb6f55813ed2f1e10af26874865796e8cde81aec0b0",
+      "bytes": 4965
+    },
+    {
+      "path": "bildnachweis.json",
+      "sha256": "c5e498e47cc3dfa20d9494048f883731508709c3a10fa1ff63f7cf67388e687d",
+      "bytes": 19862
+    }
+  ]
+}

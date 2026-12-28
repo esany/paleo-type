@@ -1,0 +1,199 @@
+{
+  "scope": "Historische technische Beobachtungen, keine neue Fachprüfung.",
+  "prs": [
+    {
+      "number": 423,
+      "url": "https://github.com/esany/paleo-type/pull/423",
+      "sha": "4c0d7be1c0345596cadd26cb01ef337ac7562ce9",
+      "merged": null,
+      "state": "open"
+    },
+    {
+      "number": 424,
+      "url": "https://github.com/esany/paleo-type/pull/424",
+      "sha": "7e9fc00b33cb6a33332f7a48249d51770c121313",
+      "merged": null,
+      "state": "open"
+    },
+    {
+      "number": 425,
+      "url": "https://github.com/esany/paleo-type/pull/425",
+      "sha": "94be3c6ec93998ef06faa711991fc862ec00aa4c",
+      "merged": null,
+      "state": "open"
+    },
+    {
+      "number": 426,
+      "url": "https://github.com/esany/paleo-type/pull/426",
+      "sha": "1fbdfc278eb36155994f3e704ebb6d66b1350455",
+      "merged": "4f03c7bb53a18090faf81f58095dd7edbfd4460c",
+      "state": "closed"
+    },
+    {
+      "number": 417,
+      "url": "https://github.com/esany/paleo-type/pull/417",
+      "sha": "03013481d4582c8bf53ef219eef37919966e88fe",
+      "merged": null,
+      "state": "open"
+    }
+  ],
+  "methods": {
+    "contexts": [
+      "ChatGPT-Projekt",
+      "Codex-Projekt",
+      "Online-Repository"
+    ],
+    "distinctions": [
+      "Datei vorhanden",
+      "nativ entdeckt",
+      "im Eingabefeld auswählbar",
+      "Quelle verifiziert"
+    ],
+    "local_methods_reported": 27,
+    "selection_sample_only": true,
+    "origin_of_code_review": "im damaligen Verlauf nicht sicher belegt",
+    "ask_matt_route": "setup-matt-pocock-skills",
+    "reference": 424
+  },
+  "freshness": {
+    "pr": 426,
+    "unit": "Lesetexte in Leseansicht gegenüber TSV",
+    "reg_ii_4": {
+      "before": 114,
+      "after": 117,
+      "total": 117,
+      "diff": [
+        "307r-02",
+        "307r-07",
+        "307v-16"
+      ]
+    },
+    "reg_ii_5": {
+      "before": 81,
+      "after": 81,
+      "total": 81
+    },
+    "unchanged_first_reading_files": 10,
+    "tests_reported_after_merge": 283,
+    "independent_comparison": true,
+    "limitation": "Selber Arbeitskontext. Die Übereinstimmung überprüft keine historische Lesung."
+  },
+  "usability": {
+    "trigger": "307v-16",
+    "open": "Benutzbarkeit von der sichtbaren Zeile bis zum Bild, Alternativen und historischen Zusammenhang",
+    "priorities": {
+      "columns": [
+        "Priorität",
+        "Reparatur",
+        "Nutzen für dich"
+      ],
+      "rows": [
+        [
+          "1",
+          "Leseansicht mit Belegen und Prüfstand verbinden",
+          "Selbstständig nachvollziehen und verstehen"
+        ],
+        [
+          "2",
+          "Zeilenformat automatisch prüfen (FN-01)",
+          "Fehlerhafte Forschungsdaten frühzeitig erkennen"
+        ],
+        [
+          "3",
+          "Blindprobe an den tatsächlichen Lesungsstand binden",
+          "Verlässlichkeit der Qualitätsaussagen"
+        ],
+        [
+          "4",
+          "Wiedereinstieg konsistent machen",
+          "Ohne alten Chat zuverlässig weiterarbeiten"
+        ]
+      ]
+    }
+  },
+  "reading_load": {
+    "observed_inventory": {
+      "columns": [
+        "Bestand",
+        "Umfang"
+      ],
+      "rows": [
+        [
+          "Markdown-Dateien",
+          "207"
+        ],
+        [
+          "Markdown-Dateien ohne .agents",
+          "172"
+        ],
+        [
+          "Davon Engineering-Belegdokumente",
+          "88"
+        ],
+        [
+          "Markdown-Inhalt insgesamt",
+          "2,84 MB"
+        ],
+        [
+          "TSV-Dateien",
+          "60"
+        ],
+        [
+          "Fachanforderungen",
+          "135"
+        ]
+      ]
+    },
+    "limits": "Damals erhobene Dateigrößen belegen keine konkreten Kosten oder Zeitersparnisse.",
+    "questions": {
+      "columns": [
+        "Arbeitspaket",
+        "Ergebnis"
+      ],
+      "rows": [
+        [
+          "Kontextökonomie",
+          "Tatsächliche Leselast und Kosten je Aufgabe"
+        ],
+        [
+          "Wissensarchitektur",
+          "Strukturierte Daten, Prosa, Dubletten, fehlende Beziehungen"
+        ],
+        [
+          "Requirements Engineering",
+          "Durchgängige Verbindung vom Intent zum funktionalen Test"
+        ],
+        [
+          "Softwarequalität",
+          "Testabdeckung, Regressionen, Fehlerursachen"
+        ],
+        [
+          "SOTA",
+          "Evidenzbasierter Vergleich geeigneter Verfahren"
+        ],
+        [
+          "Koordination",
+          "Abgrenzung paleo-type, Grundmotor, Zettelkasten"
+        ],
+        [
+          "Wiedereinstieg",
+          "Funktionsprüfung ohne vorherigen Chat"
+        ]
+      ]
+    }
+  },
+  "knowledge_path": [
+    "Bedürfnis",
+    "Anforderung",
+    "Fehlerfall",
+    "Beleg",
+    "Prüffall",
+    "Verbraucher",
+    "Unabhängige Gegenprobe"
+  ],
+  "unverified": [
+    "Automatischer strukturierter Abruf der Versuche",
+    "Überführung in Regressionstests",
+    "Fachliche Abnahme und Vollständigkeit des Textes"
+  ]
+}

@@ -1,0 +1,857 @@
+{
+  "status": "Diskussionsstand, keine beschlossenen Anforderungen und keine Änderung der Forschungsdaten.",
+  "purpose": "Generische interaktive Arbeitsumgebung für Originalbild, Transkription, Lesefassung, Unsicherheit, Provenienz und historische Einordnung.",
+  "orientation": {
+    "columns": [
+      "ID",
+      "Verbindlicher Rahmen"
+    ],
+    "rows": [
+      [
+        "I-01",
+        "Jede Quelle editieren, lesen und im historischen Kontext ihrer Epoche verstehen können"
+      ],
+      [
+        "R-02",
+        "Viele Quellen aus 800 Jahren, vorerst ohne Grenze"
+      ],
+      [
+        "R-03",
+        "Unabhängigkeit von konkreten KI-Modellen"
+      ],
+      [
+        "B-08",
+        "Transdisziplinäre Fachkompetenz"
+      ],
+      [
+        "B-17",
+        "Erkenntnisgewinn durch Querbeziehungen"
+      ],
+      [
+        "REQ-DOM-004",
+        "Generische Methodik, lokale projektspezifische Erkenntnisse"
+      ],
+      [
+        "REQ-ARCH-007",
+        "Forschungsfunktion einer Quelle abhängig vom jeweiligen Projekt"
+      ]
+    ]
+  },
+  "responsibilities": {
+    "columns": [
+      "Ebene",
+      "Generische Gegenstände"
+    ],
+    "rows": [
+      [
+        "METHOD",
+        "Untersuchungsmethoden, Evidenzregeln, fachliche Prüfverfahren"
+      ],
+      [
+        "CORPUS",
+        "Quellen, Dateien, Provenienz, Identitäten, Quellenbeziehungen"
+      ],
+      [
+        "PROJECT",
+        "Forschungsfragen, Quellenverwendung, Untersuchungen, Lesungen, Entscheidungen"
+      ],
+      [
+        "Fachspezifische Erweiterungen",
+        "Paläographie, Diplomatik, Rechtsgeschichte, Metrologie, Onomastik etc."
+      ],
+      [
+        "Abgeleitete Ansichten",
+        "Edition, Lesefassung, Bildvergleich, Register, Chronologie, Prüfansicht"
+      ]
+    ]
+  },
+  "model_keys": {
+    "columns": [
+      "Datensatz",
+      "Primärschlüssel",
+      "Fremdschlüssel"
+    ],
+    "rows": [
+      [
+        "Quelle",
+        "source_id",
+        ""
+      ],
+      [
+        "Datei",
+        "file_id",
+        "source_id"
+      ],
+      [
+        "Quellenverwendung",
+        "use_id",
+        "project_id, source_id"
+      ],
+      [
+        "Quellenstelle",
+        "locus_id",
+        "source_id"
+      ],
+      [
+        "Bildbereich",
+        "region_id",
+        "file_id"
+      ],
+      [
+        "Abbildung",
+        "mapping_id",
+        "region_id, locus_id"
+      ],
+      [
+        "Untersuchung",
+        "inspection_id",
+        "use_id, method_id"
+      ],
+      [
+        "Prüfumfang",
+        "coverage_id",
+        "inspection_id, region_id, phenomenon_type"
+      ],
+      [
+        "Beobachtung",
+        "observation_id",
+        "inspection_id, locus_id"
+      ],
+      [
+        "Lesung",
+        "reading_id",
+        "observation_id, revision_id"
+      ],
+      [
+        "Textspanne",
+        "span_id",
+        "reading_id"
+      ],
+      [
+        "Entitätsnennung",
+        "mention_id",
+        "span_id"
+      ],
+      [
+        "Identifizierung",
+        "identification_id",
+        "mention_id, entity_id"
+      ],
+      [
+        "Aussage",
+        "claim_id",
+        "revision_id"
+      ],
+      [
+        "Belegbeziehung",
+        "evidence_link_id",
+        "claim_id, evidence_id"
+      ],
+      [
+        "Entscheidung",
+        "decision_id",
+        "claim_id, review_id"
+      ]
+    ]
+  },
+  "inventory": {
+    "columns": [
+      "Domäne",
+      "Bereits vorhanden",
+      "Befund"
+    ],
+    "rows": [
+      [
+        "Archivwissenschaft",
+        "Archiv, Bestand, Signatur, Laufzeit, Provenienz, Quellenidentität",
+        "🟢"
+      ],
+      [
+        "Digitale Quellenkritik",
+        "Datei-IDs, Prüfsummen, Digitalisate, PDF-Zuordnungen",
+        "🟢"
+      ],
+      [
+        "Forschungsorganisation",
+        "Projekt, Quellenverwendung, Untersuchungszweck, Evidenzstatus",
+        "🟢"
+      ],
+      [
+        "Kodikologie",
+        "Blattzusammenhänge, Überlagerungen, wiederholte Ansichten, Foliierung",
+        "🟡"
+      ],
+      [
+        "Diplomatik",
+        "Dokumentfunktion, Abschrift, Beglaubigung, Registraturvermerk",
+        "🟡"
+      ],
+      [
+        "Paläographie",
+        "Vergleichszeichen, Buchstabenformen, Lesungsentscheidungen",
+        "🟡"
+      ],
+      [
+        "Transkription",
+        "Zeilenadresse, Lesereihenfolge, diplomatische Lesung, Unsicherheit",
+        "🟢"
+      ],
+      [
+        "Editionswissenschaft",
+        "Varianten, Ergänzungen, Abkürzungen, Entscheidungsapparat",
+        "🟡"
+      ],
+      [
+        "Historische Sprachwissenschaft",
+        "Wortformen, Auflösungen, Bedeutungen, sprachlicher Kontext",
+        "🟡"
+      ],
+      [
+        "Prosopographie",
+        "Personenregister, Namensvarianten, Identifikationshinweise",
+        "🟡"
+      ],
+      [
+        "Historische Geographie",
+        "Ortsregister, historische Namensformen",
+        "🟡"
+      ],
+      [
+        "Chronologie",
+        "Datumsangaben, Ereignisse, zeitliche Einordnung",
+        "🟡"
+      ],
+      [
+        "Rechts- und Verwaltungsgeschichte",
+        "Rechtsakte, Verfahrensabläufe, Dokumentzusammenhänge",
+        "🟡"
+      ],
+      [
+        "Quellenvergleich",
+        "Typisierte Beziehungen zwischen Quellen und Fundstellen",
+        "🟡"
+      ],
+      [
+        "Visuelle Quellenprüfung",
+        "Vollständiges geometrisches Inventar der untersuchten Flächen",
+        "🔴"
+      ],
+      [
+        "Semantische Belegführung",
+        "Durchgängige Verbindung von Bildstelle, Lesung, Entität und historischer Aussage",
+        "🔴"
+      ],
+      [
+        "Prüfvollständigkeit",
+        "Nachweis, welche Fläche auf welches Phänomen untersucht wurde",
+        "🔴"
+      ]
+    ]
+  },
+  "inventory_legend": {
+    "🟢": "strukturiert im damaligen Vergleich",
+    "🟡": "nur teilweise strukturiert oder als Prosa",
+    "🔴": "Lücke im damaligen Vergleich"
+  },
+  "assessment": {
+    "columns": [
+      "Qualitätsziel",
+      "Bewertung"
+    ],
+    "rows": [
+      [
+        "Quellenidentität und Provenienz",
+        "PASS"
+      ],
+      [
+        "Nachvollziehbarkeit der digitalen Ausgangsdateien",
+        "PASS"
+      ],
+      [
+        "Einheitliche Struktur der untersuchten Erstlesungen",
+        "PASS"
+      ],
+      [
+        "Abbildung materieller Quellenzusammenhänge",
+        "PARTIAL"
+      ],
+      [
+        "Transdisziplinäre Kontextualisierung",
+        "PARTIAL"
+      ],
+      [
+        "Durchgängige Beleg- und Entscheidungskette",
+        "PARTIAL"
+      ],
+      [
+        "Nachweis vollständiger visueller Untersuchung",
+        "FAIL"
+      ],
+      [
+        "Erkennbarkeit von KI-Auslassungen",
+        "FAIL"
+      ],
+      [
+        "Interaktive, eigenständig überprüfbare Lesefassung",
+        "FAIL"
+      ]
+    ]
+  },
+  "entity_proposals": [
+    {
+      "name": "source",
+      "fields": [
+        "🟢 `source_id` PK",
+        "`archive`",
+        "`fonds`",
+        "`signature`",
+        "`record_id`",
+        "`title`",
+        "`date_from`",
+        "`date_to`",
+        "`places`",
+        "Evidenzebene"
+      ],
+      "anchor": [
+        99,
+        63,
+        74
+      ]
+    },
+    {
+      "name": "project_source_use",
+      "fields": [
+        "🟢 `use_id` PK",
+        "`project_id` FK",
+        "`source_id` FK",
+        "`research_function`"
+      ],
+      "anchor": [
+        99,
+        80,
+        85
+      ]
+    },
+    {
+      "name": "file",
+      "fields": [
+        "Kürzel",
+        "`file_id` PK",
+        "Repräsentation",
+        "SHA-256, gekürzt"
+      ],
+      "anchor": [
+        99,
+        89,
+        95
+      ]
+    },
+    {
+      "name": "view",
+      "fields": [
+        "`view_id` PK",
+        "`file_id` FK",
+        "Bildhälfte",
+        "Breite Gesamtbild",
+        "Höhe Gesamtbild",
+        "Folio"
+      ],
+      "anchor": [
+        99,
+        103,
+        107
+      ]
+    },
+    {
+      "name": "view_relation",
+      "fields": [
+        "PK",
+        "Subjekt FK",
+        "Relation",
+        "Objekt FK",
+        "Evidenz"
+      ],
+      "anchor": [
+        99,
+        111,
+        116
+      ]
+    },
+    {
+      "name": "region",
+      "fields": [
+        "`region_id` PK",
+        "`view_id` FK",
+        "Lage",
+        "x₁",
+        "y₁",
+        "x₂",
+        "y₂",
+        "Genauigkeit"
+      ],
+      "anchor": [
+        99,
+        122,
+        128
+      ]
+    },
+    {
+      "name": "inspection",
+      "fields": [
+        "`inspection_id` PK",
+        "Gegenstand FK",
+        "Datum",
+        "Untersuchungszweck"
+      ],
+      "anchor": [
+        99,
+        136,
+        141
+      ]
+    },
+    {
+      "name": "observation",
+      "fields": [
+        "`observation_id` PK",
+        "Untersuchung FK",
+        "Bereich FK",
+        "Phänomen",
+        "Befund"
+      ],
+      "anchor": [
+        99,
+        150,
+        155
+      ]
+    },
+    {
+      "name": "reading",
+      "fields": [
+        "`reading_id` PK",
+        "Beobachtung FK",
+        "`line_ref`",
+        "Lesung",
+        "Status",
+        "Blindprüfung"
+      ],
+      "anchor": [
+        99,
+        159,
+        162
+      ]
+    },
+    {
+      "name": "claim",
+      "fields": [
+        "`claim_id` PK",
+        "Gegenstand FK",
+        "Aussage",
+        "Ebene",
+        "Status"
+      ],
+      "anchor": [
+        99,
+        166,
+        172
+      ]
+    },
+    {
+      "name": "evidence",
+      "fields": [
+        "`repository`",
+        "`revision`",
+        "`blob`",
+        "`path`",
+        "`lines`",
+        "`actor`",
+        "`inspection_date`",
+        "`evidence_type`",
+        "`specialist_validated`",
+        "`claim_ids`",
+        "`source`"
+      ],
+      "anchor": [
+        99,
+        176,
+        188
+      ]
+    },
+    {
+      "name": "mention",
+      "fields": [
+        "`mention_id` PK",
+        "Belegstelle FK",
+        "Zeichenbereich `[von,bis)`",
+        "Wortform",
+        "Herkunft"
+      ],
+      "anchor": [
+        99,
+        194,
+        199
+      ]
+    },
+    {
+      "name": "entity",
+      "fields": [
+        "`entity_id` PK",
+        "Typ",
+        "Vorzugsform",
+        "Varianten",
+        "Status"
+      ],
+      "anchor": [
+        99,
+        203,
+        206
+      ]
+    },
+    {
+      "name": "identification",
+      "fields": [
+        "PK",
+        "Nennung FK",
+        "Kandidat FK",
+        "Beziehung",
+        "Status"
+      ],
+      "anchor": [
+        99,
+        210,
+        215
+      ]
+    },
+    {
+      "name": "text_relation",
+      "fields": [
+        "PK",
+        "Ausgang FK",
+        "Relation",
+        "Ziel FK",
+        "Geltung"
+      ],
+      "anchor": [
+        99,
+        219,
+        225
+      ]
+    },
+    {
+      "name": "text_span_part",
+      "fields": [
+        "`span_id` FK",
+        "Reihenfolge",
+        "`line_ref` FK",
+        "Zeichenbereich",
+        "Text"
+      ],
+      "anchor": [
+        99,
+        233,
+        241
+      ]
+    },
+    {
+      "name": "palaeographic_comparison",
+      "fields": [
+        "PK",
+        "Vergleichsanker FK",
+        "Ziel FK",
+        "Merkmal",
+        "Ergebnis"
+      ],
+      "anchor": [
+        99,
+        245,
+        249
+      ]
+    },
+    {
+      "name": "reading_variant",
+      "fields": [
+        "PK",
+        "Ziel FK",
+        "Lesung",
+        "Herkunft",
+        "Status"
+      ],
+      "anchor": [
+        99,
+        253,
+        258
+      ]
+    },
+    {
+      "name": "document",
+      "fields": [
+        "`document_id` PK",
+        "Typ",
+        "Überlieferungsstufe",
+        "Belegbereich"
+      ],
+      "anchor": [
+        99,
+        266,
+        270
+      ]
+    },
+    {
+      "name": "actor_mention",
+      "fields": [
+        "PK",
+        "Rolle",
+        "Beleg FK",
+        "Historische Identität"
+      ],
+      "anchor": [
+        99,
+        274,
+        280
+      ]
+    },
+    {
+      "name": "historical_relation",
+      "fields": [
+        "PK",
+        "Subjekt FK",
+        "Prädikat",
+        "Objekt FK",
+        "Aussageebene"
+      ],
+      "anchor": [
+        99,
+        284,
+        292
+      ]
+    },
+    {
+      "name": "date_assertion",
+      "fields": [
+        "PK",
+        "Datumsform",
+        "Datierungsgegenstand FK",
+        "Beleg",
+        "Status"
+      ],
+      "anchor": [
+        99,
+        296,
+        304
+      ]
+    },
+    {
+      "name": "domain_concept",
+      "fields": [
+        "PK",
+        "Quellenbegriff",
+        "Beleg",
+        "Fachdomäne",
+        "Bedeutungsstatus"
+      ],
+      "anchor": [
+        99,
+        308,
+        314
+      ]
+    },
+    {
+      "name": "coverage",
+      "fields": [
+        "Prüfgegenstand",
+        "Beobachtet",
+        "Transkribiert",
+        "Gegengelesen",
+        "Identifiziert",
+        "Fachlich validiert"
+      ],
+      "anchor": [
+        99,
+        322,
+        329
+      ]
+    }
+  ],
+  "links": [
+    [
+      "source",
+      "file",
+      "view",
+      "region"
+    ],
+    [
+      "project",
+      "project_source_use",
+      "source"
+    ],
+    [
+      "region",
+      "inspection",
+      "observation",
+      "reading"
+    ],
+    [
+      "claim",
+      "evidence",
+      "observation"
+    ],
+    [
+      "reading",
+      "text_span_part",
+      "mention",
+      "identification",
+      "entity"
+    ],
+    [
+      "mention",
+      "text_relation",
+      "mention"
+    ],
+    [
+      "reading",
+      "reading_variant",
+      "palaeographic_comparison"
+    ],
+    [
+      "document",
+      "actor_mention",
+      "historical_relation",
+      "date_assertion"
+    ],
+    [
+      "inspection",
+      "inspection_scope",
+      "surface_assessment",
+      "coverage"
+    ],
+    [
+      "graphic_trace_cluster",
+      "review_candidate"
+    ]
+  ],
+  "link_status": "Pfade als Navigationsvorschläge, keine behaupteten Fremdschlüssel oder gesicherten Identifikationen.",
+  "invariants": [
+    "Digitale Ansicht, Träger, Dokument und Quelle separat identifizieren.",
+    "Geometrisch abgedeckt, sichtbar, gelesen, geprüft und akzeptiert separat führen.",
+    "Keine Erkennung oder keine Transkription beweist keine leere Fläche.",
+    "Übereinstimmende Verfahren können dieselbe Stelle auslassen.",
+    "Prüfstatus muss Phänomen, Fläche, Prüfzeitpunkt und Eingabestand ausweisen.",
+    "Ein nachträglicher Fund begründet keine frühere farbliche Priorisierung von C4.",
+    "Arbeitslesung, historische Behauptung, Beleg und Identifikation haben getrennte Geltung.",
+    "Projektbeispiele und hypothetische IDs sind keine allgemeinen Fachdaten."
+  ],
+  "visual_review": [
+    "Originalbild mit Herleitung bis zum Zeilenschlüssel und zurück",
+    "Offene Spuren und Gegenbefunde getrennt vom Lesetext",
+    "Rang mit Begründung und vollständigem Kontext",
+    "Kontrollflächen auch bei fehlendem Signal"
+  ],
+  "measures": {
+    "columns": [
+      "Qualitätsmerkmal",
+      "Messgröße"
+    ],
+    "rows": [
+      [
+        "Erkennungsleistung",
+        "Anteil tatsächlich übersehener Stellen, die zur Prüfung vorgelegt werden"
+      ],
+      [
+        "Menschlicher Aufwand",
+        "Anteil der Originalfläche, den du selbst kontrollieren musst"
+      ],
+      [
+        "Fehlalarme",
+        "Vorgelegte Ausschnitte ohne relevanten Befund"
+      ],
+      [
+        "Restrisiko",
+        "Übersehene Befunde in unauffälligen Kontrollflächen"
+      ],
+      [
+        "Generalisierbarkeit",
+        "Leistung auf zuvor unbekannten Quellen und Quellengattungen"
+      ]
+    ]
+  },
+  "diagnostic_cases": [
+    {
+      "key": "sicht",
+      "question": "Bestand und Gebrauch",
+      "case_ref": "307v-16",
+      "check": "Automatische Aktualität getrennt von Quellennavigation prüfen.",
+      "inputs": [
+        "426"
+      ],
+      "limit": "Der Abgleich belegt keine selbstständig benutzbare Lesefassung."
+    },
+    {
+      "key": "auslassung",
+      "question": "Übersehene Schrift trotz übereinstimmender Lesungen",
+      "case_ref": "0104R",
+      "check": "Eine nicht erfasste Spur muss als offene Abdeckung darstellbar bleiben.",
+      "inputs": [
+        "0104.json"
+      ],
+      "limit": "Die Fundstelle war bei der Auswertung bekannt."
+    },
+    {
+      "key": "kontext",
+      "question": "Einbezug des vor einer Prüfung verfügbaren Wissens",
+      "case_ref": "0104R",
+      "check": "Rang, Gruppierung und Größe einzeln ausweisen.",
+      "inputs": [
+        "0104.json"
+      ],
+      "limit": "Die Kontextklassifikation war manuell."
+    },
+    {
+      "key": "sechs",
+      "question": "Ausschnittbudget",
+      "case_ref": "0044",
+      "check": "Eine Stelle gilt nur als erfasst, wenn sie in einem Fenster vollständig sichtbar ist.",
+      "inputs": [
+        "0044.json"
+      ],
+      "limit": "In sechs Fenstern keine vollständige Haupttextzeile."
+    },
+    {
+      "key": "adressierung",
+      "question": "Mehrfach berichtete Zeilen",
+      "case_ref": "0105",
+      "check": "Die Eingangstabelle enthält je Fläche eindeutige Zeilen. Vergleiche und spätere Korrekturen dürfen die Zeilenzahl nicht erhöhen.",
+      "inputs": [
+        "0105-auswahl.json"
+      ],
+      "limit": "Früherer Eingabefehler. 27/22 statt 18/17."
+    },
+    {
+      "key": "geometrie",
+      "question": "Automatischer Zeilenvorschlag",
+      "case_ref": "0105",
+      "check": "Die Bildauswertung bestimmt die Zeilenzahl vor dem Abgleich. Bei Auslassung ist die Position der Lücke unabhängig zu prüfen.",
+      "inputs": [
+        "0105-zuordnung.json"
+      ],
+      "limit": "14 richtige von 35 Positionen. Keine Abnahme."
+    },
+    {
+      "key": "rest",
+      "question": "Unzugeordneter Schriftstreifen",
+      "case_ref": "0105",
+      "check": "Spuren ohne line_ref und ohne festgelegte Blattzugehörigkeit sichtbar halten.",
+      "inputs": [
+        "0105-zuordnung.json"
+      ],
+      "limit": "28 Strichgruppen im rückblickenden Versuch. Materialbezug und Lesung offen."
+    },
+    {
+      "key": "transfer",
+      "question": "Übertragbarkeit",
+      "case_ref": "weitere Quellen",
+      "check": "Erkennungsleistung, Aufwand, Fehlalarme und Restrisiko an unabhängigen Fällen prüfen.",
+      "inputs": [],
+      "limit": "Aus diesen Versuchen nicht bestimmt."
+    }
+  ],
+  "status_footnote": "Die früheren Schätzungen beruhen auf unterschiedlich weit entwickelten Ständen. Die Beispiele 0104 und 0105 sind für neue Blindproben vorbelastet."
+}

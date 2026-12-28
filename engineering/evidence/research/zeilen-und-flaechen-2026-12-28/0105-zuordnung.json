@@ -1,0 +1,1155 @@
+{
+  "image": "0105",
+  "size": [
+    4318,
+    3885
+  ],
+  "phase": "retrospective",
+  "transcript": [
+    137,
+    141
+  ],
+  "inputs": [
+    {
+      "ref": "03013481d4582c8bf53ef219eef37919966e88fe",
+      "path": "projects/ssta-20578-nr-632/transcription/first-reading/0105L.tsv",
+      "blob": "4bb6aac3dac6465dab00955bbd848016cfee8119",
+      "sha256": "c3ad17a714589313bae6295c8ff8b49eaf4f3ed35ff1d571482f25d412823b56"
+    },
+    {
+      "ref": "03013481d4582c8bf53ef219eef37919966e88fe",
+      "path": "projects/ssta-20578-nr-632/transcription/first-reading/0105R.tsv",
+      "blob": "a63bcf98809e634135738f49663662e342522812",
+      "sha256": "b5dc6b677819878eb53d9a5399d744d9119fe9a03564692e7c0e63605e84783d"
+    }
+  ],
+  "purpose": "Wie weit trägt eine automatische Zuordnung vorhandener Zeilen und die davon unabhängige Suche nach Restspuren?",
+  "steps": [
+    "Helle Bildflächen und drei Kanten schätzen",
+    "Dunkle Bildpunkte auf schrägen Zeilenachsen gruppieren, Zeilenabstand über Autokorrelation schätzen",
+    "Geordneter Abgleich von beobachteter und relativer Textlänge mit Kosten für Lücken",
+    "Reststreifen beiderseits getrennt suchen",
+    "Je eine TSV-Zeile aus dem Abgleich lassen und geschätzte Position der Lücke vergleichen"
+  ],
+  "parameters": {
+    "paper": [
+      205,
+      0.48
+    ],
+    "ink_below": 115,
+    "edge_padding": 14,
+    "pitch_search": [
+      55,
+      180
+    ],
+    "peak_height_fraction": 0.2,
+    "min_separation_pitch": 0.6,
+    "matching": "Absoluter Logarithmus des Verhältnisses von median-normalisierter Strichbreite zu median-normalisierter Buchstabenanzahl",
+    "gap_cost": 0.45,
+    "margin_stroke_offsets": [
+      8,
+      16,
+      24
+    ],
+    "strip_min_width": 30,
+    "strip_activity_fraction": 0.02,
+    "flag_at_groups": 3
+  },
+  "columns": {
+    "edges": "x = m*y+b, [m,b] für linken Rand, Falz und rechten Rand",
+    "rows": "x1,y1 bis x2,y2 sind geschätzte Kernachsen. y ist der Profilwert der Höhenlage, level die relative Signalstärke, keine Wahrscheinlichkeit.",
+    "match": "[Bildrang, TSV-Rang] ab 1",
+    "control": "[weggelassener TSV-Rang, gefundene Bildränge]",
+    "outside": "gap = Abstandsintervall zur Kante. marks = [y0,y1 exklusiv,x_min,x_max inklusiv]",
+    "labels": "id = line_ref, order = reading_order, n = gezählte Buchstaben nach Entfernen der Markierung, open = unvollständiges Textfragment nach Rechenregel"
+  },
+  "labels": {
+    "L": [
+      {
+        "id": "0105L-A01",
+        "order": 1,
+        "n": 20,
+        "open": false
+      },
+      {
+        "id": "0105L-A02",
+        "order": 2,
+        "n": 12,
+        "open": true
+      },
+      {
+        "id": "0105L-A03",
+        "order": 3,
+        "n": 16,
+        "open": false
+      },
+      {
+        "id": "0105L-A04",
+        "order": 4,
+        "n": 12,
+        "open": false
+      },
+      {
+        "id": "0105L-A05",
+        "order": 5,
+        "n": 17,
+        "open": false
+      },
+      {
+        "id": "0105L-A06",
+        "order": 6,
+        "n": 17,
+        "open": false
+      },
+      {
+        "id": "0105L-A07",
+        "order": 7,
+        "n": 4,
+        "open": false
+      },
+      {
+        "id": "0105L-A08",
+        "order": 8,
+        "n": 14,
+        "open": false
+      },
+      {
+        "id": "0105L-A09",
+        "order": 9,
+        "n": 9,
+        "open": false
+      },
+      {
+        "id": "0105L-A10",
+        "order": 10,
+        "n": 3,
+        "open": false
+      },
+      {
+        "id": "0105L-A11",
+        "order": 11,
+        "n": 13,
+        "open": false
+      },
+      {
+        "id": "0105L-A12",
+        "order": 12,
+        "n": 12,
+        "open": false
+      },
+      {
+        "id": "0105L-A13",
+        "order": 13,
+        "n": 13,
+        "open": false
+      },
+      {
+        "id": "0105L-A14",
+        "order": 14,
+        "n": 16,
+        "open": false
+      },
+      {
+        "id": "0105L-A15",
+        "order": 15,
+        "n": 16,
+        "open": false
+      },
+      {
+        "id": "0105L-A16",
+        "order": 16,
+        "n": 17,
+        "open": false
+      },
+      {
+        "id": "0105L-A17",
+        "order": 17,
+        "n": 19,
+        "open": false
+      },
+      {
+        "id": "0105L-A18",
+        "order": 18,
+        "n": 17,
+        "open": false
+      }
+    ],
+    "R": [
+      {
+        "id": "0105R-A01",
+        "order": 1,
+        "n": 12,
+        "open": true
+      },
+      {
+        "id": "0105R-A02",
+        "order": 2,
+        "n": 18,
+        "open": false
+      },
+      {
+        "id": "0105R-A03",
+        "order": 3,
+        "n": 20,
+        "open": false
+      },
+      {
+        "id": "0105R-A04",
+        "order": 4,
+        "n": 20,
+        "open": false
+      },
+      {
+        "id": "0105R-A05",
+        "order": 5,
+        "n": 14,
+        "open": false
+      },
+      {
+        "id": "0105R-A06",
+        "order": 6,
+        "n": 19,
+        "open": false
+      },
+      {
+        "id": "0105R-A07",
+        "order": 7,
+        "n": 18,
+        "open": false
+      },
+      {
+        "id": "0105R-A08",
+        "order": 8,
+        "n": 16,
+        "open": false
+      },
+      {
+        "id": "0105R-A09",
+        "order": 9,
+        "n": 21,
+        "open": false
+      },
+      {
+        "id": "0105R-A10",
+        "order": 10,
+        "n": 15,
+        "open": false
+      },
+      {
+        "id": "0105R-A11",
+        "order": 11,
+        "n": 15,
+        "open": false
+      },
+      {
+        "id": "0105R-A12",
+        "order": 12,
+        "n": 17,
+        "open": false
+      },
+      {
+        "id": "0105R-A13",
+        "order": 13,
+        "n": 18,
+        "open": false
+      },
+      {
+        "id": "0105R-A14",
+        "order": 14,
+        "n": 20,
+        "open": false
+      },
+      {
+        "id": "0105R-A15",
+        "order": 15,
+        "n": 19,
+        "open": false
+      },
+      {
+        "id": "0105R-A16",
+        "order": 16,
+        "n": 14,
+        "open": false
+      },
+      {
+        "id": "0105R-A17",
+        "order": 17,
+        "n": 19,
+        "open": false
+      }
+    ]
+  },
+  "measurement": {
+    "edges": [
+      [
+        0.01838596491228059,
+        539.5459649122809
+      ],
+      [
+        0.023784615384615362,
+        2108.686769230769
+      ],
+      [
+        0.024115384615385038,
+        3670.579230769229
+      ]
+    ],
+    "L": {
+      "rows": [
+        {
+          "x1": 996,
+          "y1": 1340,
+          "x2": 2108,
+          "y2": 1312,
+          "y": 1325,
+          "level": 0.892
+        },
+        {
+          "x1": 1023,
+          "y1": 1444,
+          "x2": 2137,
+          "y2": 1416,
+          "y": 1430,
+          "level": 0.796
+        },
+        {
+          "x1": 1026,
+          "y1": 1541,
+          "x2": 2140,
+          "y2": 1513,
+          "y": 1527,
+          "level": 0.785
+        },
+        {
+          "x1": 1043,
+          "y1": 1646,
+          "x2": 2112,
+          "y2": 1620,
+          "y": 1633,
+          "level": 0.665
+        },
+        {
+          "x1": 1009,
+          "y1": 1752,
+          "x2": 2143,
+          "y2": 1724,
+          "y": 1738,
+          "level": 0.977
+        },
+        {
+          "x1": 1019,
+          "y1": 1865,
+          "x2": 2147,
+          "y2": 1837,
+          "y": 1851,
+          "level": 0.927
+        },
+        {
+          "x1": 1026,
+          "y1": 1994,
+          "x2": 1407,
+          "y2": 1984,
+          "y": 1980,
+          "level": 0.283
+        },
+        {
+          "x1": 1037,
+          "y1": 2074,
+          "x2": 2136,
+          "y2": 2046,
+          "y": 2060,
+          "level": 0.938
+        },
+        {
+          "x1": 1394,
+          "y1": 2187,
+          "x2": 1889,
+          "y2": 2174,
+          "y": 2182,
+          "level": 0.516
+        },
+        {
+          "x1": 1058,
+          "y1": 2297,
+          "x2": 1316,
+          "y2": 2291,
+          "y": 2284,
+          "level": 0.365
+        },
+        {
+          "x1": 1233,
+          "y1": 2366,
+          "x2": 2159,
+          "y2": 2343,
+          "y": 2357,
+          "level": 0.751
+        },
+        {
+          "x1": 1256,
+          "y1": 2479,
+          "x2": 2162,
+          "y2": 2457,
+          "y": 2471,
+          "level": 0.724
+        },
+        {
+          "x1": 1195,
+          "y1": 2589,
+          "x2": 2165,
+          "y2": 2564,
+          "y": 2579,
+          "level": 0.825
+        },
+        {
+          "x1": 1016,
+          "y1": 2709,
+          "x2": 2167,
+          "y2": 2680,
+          "y": 2695,
+          "level": 0.786
+        },
+        {
+          "x1": 971,
+          "y1": 2811,
+          "x2": 2170,
+          "y2": 2781,
+          "y": 2796,
+          "level": 1
+        },
+        {
+          "x1": 972,
+          "y1": 2912,
+          "x2": 2172,
+          "y2": 2882,
+          "y": 2897,
+          "level": 0.927
+        },
+        {
+          "x1": 959,
+          "y1": 3022,
+          "x2": 2175,
+          "y2": 2991,
+          "y": 3006,
+          "level": 0.949
+        },
+        {
+          "x1": 990,
+          "y1": 3112,
+          "x2": 2154,
+          "y2": 3083,
+          "y": 3097,
+          "level": 0.756
+        }
+      ],
+      "match": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          18,
+          18
+        ]
+      ],
+      "control": [
+        [
+          1,
+          [
+            2
+          ]
+        ],
+        [
+          2,
+          [
+            1
+          ]
+        ],
+        [
+          3,
+          [
+            1
+          ]
+        ],
+        [
+          4,
+          [
+            4
+          ]
+        ],
+        [
+          5,
+          [
+            6
+          ]
+        ],
+        [
+          6,
+          [
+            6
+          ]
+        ],
+        [
+          7,
+          [
+            7
+          ]
+        ],
+        [
+          8,
+          [
+            8
+          ]
+        ],
+        [
+          9,
+          [
+            9
+          ]
+        ],
+        [
+          10,
+          [
+            10
+          ]
+        ],
+        [
+          11,
+          [
+            13
+          ]
+        ],
+        [
+          12,
+          [
+            13
+          ]
+        ],
+        [
+          13,
+          [
+            13
+          ]
+        ],
+        [
+          14,
+          [
+            14
+          ]
+        ],
+        [
+          15,
+          [
+            14
+          ]
+        ],
+        [
+          16,
+          [
+            14
+          ]
+        ],
+        [
+          17,
+          [
+            14
+          ]
+        ],
+        [
+          18,
+          [
+            14
+          ]
+        ]
+      ],
+      "outside": []
+    },
+    "R": {
+      "rows": [
+        {
+          "x1": 2453,
+          "y1": 1306,
+          "x2": 3510,
+          "y2": 1269,
+          "y": 1285,
+          "level": 0.621
+        },
+        {
+          "x1": 2459,
+          "y1": 1416,
+          "x2": 3616,
+          "y2": 1375,
+          "y": 1395,
+          "level": 0.676
+        },
+        {
+          "x1": 2464,
+          "y1": 1527,
+          "x2": 3620,
+          "y2": 1486,
+          "y": 1506,
+          "level": 0.878
+        },
+        {
+          "x1": 2473,
+          "y1": 1638,
+          "x2": 3682,
+          "y2": 1596,
+          "y": 1618,
+          "level": 0.808
+        },
+        {
+          "x1": 2474,
+          "y1": 1749,
+          "x2": 3351,
+          "y2": 1719,
+          "y": 1729,
+          "level": 0.701
+        },
+        {
+          "x1": 2483,
+          "y1": 1865,
+          "x2": 3695,
+          "y2": 1823,
+          "y": 1845,
+          "level": 0.882
+        },
+        {
+          "x1": 2429,
+          "y1": 1982,
+          "x2": 3673,
+          "y2": 1938,
+          "y": 1960,
+          "level": 0.861
+        },
+        {
+          "x1": 2495,
+          "y1": 2090,
+          "x2": 3677,
+          "y2": 2048,
+          "y": 2070,
+          "level": 0.733
+        },
+        {
+          "x1": 2499,
+          "y1": 2204,
+          "x2": 3669,
+          "y2": 2164,
+          "y": 2185,
+          "level": 1
+        },
+        {
+          "x1": 2527,
+          "y1": 2315,
+          "x2": 3612,
+          "y2": 2277,
+          "y": 2296,
+          "level": 0.691
+        },
+        {
+          "x1": 2530,
+          "y1": 2422,
+          "x2": 3702,
+          "y2": 2381,
+          "y": 2404,
+          "level": 0.826
+        },
+        {
+          "x1": 2535,
+          "y1": 2541,
+          "x2": 3700,
+          "y2": 2500,
+          "y": 2523,
+          "level": 0.78
+        },
+        {
+          "x1": 2547,
+          "y1": 2653,
+          "x2": 3700,
+          "y2": 2612,
+          "y": 2635,
+          "level": 0.935
+        },
+        {
+          "x1": 2554,
+          "y1": 2769,
+          "x2": 3692,
+          "y2": 2729,
+          "y": 2751,
+          "level": 0.913
+        },
+        {
+          "x1": 2561,
+          "y1": 2872,
+          "x2": 3722,
+          "y2": 2832,
+          "y": 2855,
+          "level": 0.695
+        },
+        {
+          "x1": 2537,
+          "y1": 2997,
+          "x2": 3589,
+          "y2": 2960,
+          "y": 2979,
+          "level": 0.625
+        },
+        {
+          "x1": 2459,
+          "y1": 3094,
+          "x2": 3728,
+          "y2": 3049,
+          "y": 3073,
+          "level": 0.666
+        }
+      ],
+      "match": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          17,
+          17
+        ]
+      ],
+      "control": [
+        [
+          1,
+          [
+            1
+          ]
+        ],
+        [
+          2,
+          [
+            3
+          ]
+        ],
+        [
+          3,
+          [
+            3
+          ]
+        ],
+        [
+          4,
+          [
+            3
+          ]
+        ],
+        [
+          5,
+          [
+            5
+          ]
+        ],
+        [
+          6,
+          [
+            7
+          ]
+        ],
+        [
+          7,
+          [
+            7
+          ]
+        ],
+        [
+          8,
+          [
+            7
+          ]
+        ],
+        [
+          9,
+          [
+            7
+          ]
+        ],
+        [
+          10,
+          [
+            14
+          ]
+        ],
+        [
+          11,
+          [
+            14
+          ]
+        ],
+        [
+          12,
+          [
+            14
+          ]
+        ],
+        [
+          13,
+          [
+            11
+          ]
+        ],
+        [
+          14,
+          [
+            11
+          ]
+        ],
+        [
+          15,
+          [
+            11
+          ]
+        ],
+        [
+          16,
+          [
+            16
+          ]
+        ],
+        [
+          17,
+          [
+            17
+          ]
+        ]
+      ],
+      "outside": [
+        {
+          "gap": [
+            0,
+            88
+          ],
+          "marks": [
+            [
+              1201,
+              1227,
+              3705,
+              3787
+            ],
+            [
+              1235,
+              1326,
+              3707,
+              3788
+            ],
+            [
+              1359,
+              1412,
+              3709,
+              3791
+            ],
+            [
+              1475,
+              1494,
+              3711,
+              3765
+            ],
+            [
+              1540,
+              1590,
+              3711,
+              3795
+            ],
+            [
+              1596,
+              1697,
+              3720,
+              3797
+            ],
+            [
+              1734,
+              1753,
+              3714,
+              3797
+            ],
+            [
+              1823,
+              1844,
+              3717,
+              3799
+            ],
+            [
+              1852,
+              1888,
+              3719,
+              3796
+            ],
+            [
+              1898,
+              1939,
+              3720,
+              3785
+            ],
+            [
+              1983,
+              2112,
+              3721,
+              3802
+            ],
+            [
+              2159,
+              2192,
+              3725,
+              3795
+            ],
+            [
+              2244,
+              2274,
+              3727,
+              3792
+            ],
+            [
+              2315,
+              2364,
+              3729,
+              3808
+            ],
+            [
+              2392,
+              2442,
+              3730,
+              3816
+            ],
+            [
+              2456,
+              2602,
+              3732,
+              3816
+            ],
+            [
+              2661,
+              2701,
+              3735,
+              3802
+            ],
+            [
+              2727,
+              2775,
+              3738,
+              3824
+            ],
+            [
+              2840,
+              2891,
+              3740,
+              3815
+            ],
+            [
+              2906,
+              2957,
+              3742,
+              3821
+            ],
+            [
+              2980,
+              3008,
+              3749,
+              3801
+            ],
+            [
+              3012,
+              3033,
+              3751,
+              3792
+            ],
+            [
+              3080,
+              3130,
+              3753,
+              3830
+            ],
+            [
+              3191,
+              3209,
+              3756,
+              3792
+            ],
+            [
+              3224,
+              3259,
+              3755,
+              3810
+            ],
+            [
+              3262,
+              3320,
+              3757,
+              3790
+            ],
+            [
+              3334,
+              3352,
+              3757,
+              3799
+            ],
+            [
+              3445,
+              3468,
+              3758,
+              3819
+            ]
+          ],
+          "flag": true
+        },
+        {
+          "gap": [
+            97,
+            141
+          ],
+          "marks": [],
+          "flag": false
+        }
+      ]
+    }
+  },
+  "sensitivity": "L rows after changing setup\n80 18 -0.03 2\n95 18 -0.025 1\n115 18 -0.025 0\n0.015 []\n0.02 []\n0.025 []\n0.03 []\nR rows after changing setup\n80 17 -0.035 1\n95 17 -0.035 1\n115 17 -0.035 0\n0.015 [(0, 91), (96, 142)]\n0.02 [(0, 88), (97, 141)]\n0.025 [(0, 86), (99, 140)]\n0.03 [(0, 84), (100, 140)]\n",
+  "summary": {
+    "proposals": 35,
+    "controls": 35,
+    "correct": {
+      "L": 8,
+      "R": 6,
+      "total": 14
+    },
+    "wrong": 21,
+    "correct_fraction": 0.4,
+    "external_groups": 28,
+    "region_status": "ungeklärt",
+    "line_ref": null,
+    "physical_leaf_id": null,
+    "documentary_unit_id": null
+  },
+  "limits": [
+    "Kein Blindtest. Der Randstreifen war bekannt.",
+    "Keine 28 nachgewiesenen Textzeilen. Keine gesicherte Blattzuordnung.",
+    "Zeilenkerne sind weder vollständige Umrisse noch freigegebene Lesungen.",
+    "14/35 misst die Lokalisierung einer künstlich weggelassenen Zeile, nicht die Genauigkeit aller 35 Verknüpfungen."
+  ]
+}

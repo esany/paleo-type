@@ -1,0 +1,891 @@
+{
+  "storage": "Kontrolliert außerhalb von GitHub, Zugriff nur im freigegebenen Rahmen.",
+  "container": {
+    "name": "paleo-type-0044-0104-0105-bildbelege.zip",
+    "sha256": "6075d6f155a080b4f02f21511639616120392974a03776e10016ecea612cf233",
+    "bytes": 18214149
+  },
+  "sources": {
+    "0044": {
+      "file_id": "FILE-SSTA-20578-NR632-IMG0044",
+      "source_id": "SSTA-ARCHIVIALE-EDD69AA1",
+      "name": "0044.jpg",
+      "sha256": "a58fc959ab5c239ef1522b1cf3c6d031c6a2afe037cb208697ba0735570aeac7",
+      "width": 4310,
+      "height": 3891,
+      "mode": "L"
+    },
+    "0104": {
+      "file_id": "FILE-SSTA-20578-NR632-IMG0104",
+      "source_id": "SSTA-ARCHIVIALE-EDD69AA1",
+      "name": "0104.jpg",
+      "sha256": "07900fa3f71bd5ba006f327fd501babac8002bbe91cc9a026c114b7a16ba9835",
+      "width": 4310,
+      "height": 3891,
+      "mode": "L"
+    },
+    "0105": {
+      "file_id": "FILE-SSTA-20578-NR632-IMG0105",
+      "source_id": "SSTA-ARCHIVIALE-EDD69AA1",
+      "name": "0105.jpg",
+      "sha256": "17a6469b9af16d84fd749369ca063b9367071253a8407b426c98b0ea99c7453a",
+      "width": 4318,
+      "height": 3885,
+      "mode": "L"
+    }
+  },
+  "images": [
+    {
+      "name": "0104-kontext/Fest1.png",
+      "width": 387,
+      "height": 243,
+      "bytes": 58346,
+      "sha256": "6a8d54d4c6b32fa05739a8b34a66d715e4516d1b4c27473cffe4ea359cb8e88f",
+      "xyxy": [
+        2163,
+        3422,
+        2550,
+        3665
+      ]
+    },
+    {
+      "name": "0104-kontext/Fest2.png",
+      "width": 417,
+      "height": 249,
+      "bytes": 64094,
+      "sha256": "588ff6fbb77f8b45ced7bcbf63d9254912518bfe832ba79574d8e5824b8809a8",
+      "xyxy": [
+        2665,
+        931,
+        3082,
+        1180
+      ]
+    },
+    {
+      "name": "0104-kontext/Fest3.png",
+      "width": 395,
+      "height": 231,
+      "bytes": 56628,
+      "sha256": "c7be7283f4ba37355e2965ba1059d101c5defe6b62d2c51b7eecf111c20baad0",
+      "xyxy": [
+        3400,
+        2900,
+        3795,
+        3131
+      ]
+    },
+    {
+      "name": "0104-kontext/Fest4.png",
+      "width": 1161,
+      "height": 397,
+      "bytes": 236878,
+      "sha256": "bf7cfb2327f06128b40d91a5a0eae9b55d6085a41323f14e6ec0f9789f2443a9",
+      "xyxy": [
+        2672,
+        1585,
+        3833,
+        1982
+      ]
+    },
+    {
+      "name": "0104-kontext/Fest5.png",
+      "width": 827,
+      "height": 281,
+      "bytes": 138188,
+      "sha256": "2ea191320e3881c23ea3e0e372187904ff3f94941ef0ae179be89de0fc02e285",
+      "xyxy": [
+        2666,
+        2729,
+        3493,
+        3010
+      ]
+    },
+    {
+      "name": "0104-kontext/Fest6.png",
+      "width": 555,
+      "height": 207,
+      "bytes": 65275,
+      "sha256": "e4de01c363847efe9f898a4c21d823db29cf389b8d385465530bb6abf42830f9",
+      "xyxy": [
+        836,
+        1360,
+        1391,
+        1567
+      ]
+    },
+    {
+      "name": "0104-kontext/Kern.png",
+      "width": 387,
+      "height": 197,
+      "bytes": 48660,
+      "sha256": "b0429388297dd957452dfe3aa329dbed9d7dc194374701d0bc503789376f3aa7",
+      "xyxy": [
+        2163,
+        3445,
+        2550,
+        3642
+      ]
+    },
+    {
+      "name": "0104-kontext/Rang1.png",
+      "width": 579,
+      "height": 341,
+      "bytes": 112063,
+      "sha256": "3ad6eb82ebce157b04e8edbebc51e2c2fb75e11cc591710854850750a77320c5",
+      "xyxy": [
+        2067,
+        3373,
+        2646,
+        3714
+      ]
+    },
+    {
+      "name": "0104-kontext/Rang2.png",
+      "width": 837,
+      "height": 353,
+      "bytes": 174009,
+      "sha256": "675113d3b707bb741d6bafd2b1ab97160eddbd52bbcb50971cb3102c56bb27c3",
+      "xyxy": [
+        2455,
+        879,
+        3292,
+        1232
+      ]
+    },
+    {
+      "name": "0104-kontext/Rang3.png",
+      "width": 725,
+      "height": 317,
+      "bytes": 130709,
+      "sha256": "62ec1445a307e40cc4bfafd254781ced6d61da3117ad98ec541abc973f1ed317",
+      "xyxy": [
+        3235,
+        2857,
+        3960,
+        3174
+      ]
+    },
+    {
+      "name": "0104-kontext/Rang4.png",
+      "width": 1419,
+      "height": 649,
+      "bytes": 447966,
+      "sha256": "3086b6f4278da50a9c77092df0765c2fc2ca7120255611524de9bc7ff961fec0",
+      "xyxy": [
+        2543,
+        1459,
+        3962,
+        2108
+      ]
+    },
+    {
+      "name": "0104-kontext/Rang5.png",
+      "width": 1173,
+      "height": 417,
+      "bytes": 282232,
+      "sha256": "3a3dc917106962d06c18f3e4f0f282577e44a540708735b6ef422d9abfabdebb",
+      "xyxy": [
+        2493,
+        2661,
+        3666,
+        3078
+      ]
+    },
+    {
+      "name": "0104-kontext/Rang6.png",
+      "width": 681,
+      "height": 265,
+      "bytes": 101548,
+      "sha256": "30849c1d89a7e606095cb46763ccfc648bb72fec63e8d89a9d7c3b16750dc532",
+      "xyxy": [
+        773,
+        1331,
+        1454,
+        1596
+      ]
+    },
+    {
+      "name": "0104-kontext/Zeichen.png",
+      "width": 171,
+      "height": 197,
+      "bytes": 24256,
+      "sha256": "1454a3a6b71762b5b8d58217b2163d0512c0cde721733d035db66914eadb6f2f",
+      "xyxy": [
+        2163,
+        3445,
+        2334,
+        3642
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-01.png",
+      "width": 1025,
+      "height": 353,
+      "bytes": 93262,
+      "sha256": "37f81fcee6225f4bca613c2272668adf9a027f1388634bc66e47f5b14c689176",
+      "xyxy": [
+        107,
+        131,
+        1132,
+        484
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-02.png",
+      "width": 649,
+      "height": 195,
+      "bytes": 59238,
+      "sha256": "6f26e342b4565771801d4fa8641a3a77a76c3b6f7d00fb48216ec2abefba9daf",
+      "xyxy": [
+        2133,
+        203,
+        2782,
+        398
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-03.png",
+      "width": 1161,
+      "height": 397,
+      "bytes": 226441,
+      "sha256": "dc2d4a3c4552f7fc92ba6288dd2ac12cf4e2c5f129af527b18f22ca42c4d8217",
+      "xyxy": [
+        2543,
+        1585,
+        3704,
+        1982
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-04.png",
+      "width": 503,
+      "height": 347,
+      "bytes": 52741,
+      "sha256": "6c74b7340ade431d3e5aac119180f23e5809a25a325dd1c05dc70942c6ff34df",
+      "xyxy": [
+        3621,
+        107,
+        4124,
+        454
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-05.png",
+      "width": 589,
+      "height": 199,
+      "bytes": 62382,
+      "sha256": "342024a1878aa213e30efe6bc4819dd20766cb5ba37cbcadaeab707cab707db0",
+      "xyxy": [
+        1417,
+        211,
+        2006,
+        410
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-06.png",
+      "width": 555,
+      "height": 207,
+      "bytes": 62855,
+      "sha256": "7bf135373f5dc656fd4bc0b1020a7ecfe577b8e8aae9495d270ec7bcec554a4c",
+      "xyxy": [
+        773,
+        1361,
+        1328,
+        1568
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-07.png",
+      "width": 679,
+      "height": 169,
+      "bytes": 63661,
+      "sha256": "ce1157c432a1d5d8e836579edecda5289cb75c8f2e1f223948d2ae13659af7cd",
+      "xyxy": [
+        545,
+        925,
+        1224,
+        1094
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-08.png",
+      "width": 387,
+      "height": 243,
+      "bytes": 56434,
+      "sha256": "f17911589ad859b9050dac401e589dffb6273d9892cf978b0c5d0935f9562759",
+      "xyxy": [
+        2259,
+        3421,
+        2646,
+        3664
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-09.png",
+      "width": 345,
+      "height": 183,
+      "bytes": 23510,
+      "sha256": "d226152d65b137b8f38720ba952baf0726826fcf19b26b4ac8c60092f9e5fe78",
+      "xyxy": [
+        3115,
+        357,
+        3460,
+        540
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-10.png",
+      "width": 827,
+      "height": 281,
+      "bytes": 134601,
+      "sha256": "210845809d1aeeb93d32d0d32cc6a041cff502884ab93f216b99acf38e56cb9b",
+      "xyxy": [
+        2565,
+        2729,
+        3392,
+        3010
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-11.png",
+      "width": 391,
+      "height": 174,
+      "bytes": 36999,
+      "sha256": "9333d95b8c84850b6e799938ea4e0b5f965540e514dec82d8ae913b97a3cf28e",
+      "xyxy": [
+        3569,
+        3717,
+        3960,
+        3891
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-12.png",
+      "width": 417,
+      "height": 249,
+      "bytes": 64094,
+      "sha256": "588ff6fbb77f8b45ced7bcbf63d9254912518bfe832ba79574d8e5824b8809a8",
+      "xyxy": [
+        2665,
+        931,
+        3082,
+        1180
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-13.png",
+      "width": 395,
+      "height": 231,
+      "bytes": 56754,
+      "sha256": "a2bd773ba255a3ea663412715ad5f139b4ec1385269c8ef8f64b64457faee681",
+      "xyxy": [
+        3409,
+        2899,
+        3804,
+        3130
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-14.png",
+      "width": 381,
+      "height": 229,
+      "bytes": 53213,
+      "sha256": "11c11bfa874c89854eaaf28c2f4d5c0daeaa738533e50ba42f1a05531b89e17e",
+      "xyxy": [
+        3499,
+        777,
+        3880,
+        1006
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-Kern08.png",
+      "width": 195,
+      "height": 99,
+      "bytes": 17238,
+      "sha256": "97e8466feb9bc2f00266a99ad79aee14e44497fc9dbcfe353d8403159495717b",
+      "xyxy": [
+        2355,
+        3493,
+        2550,
+        3592
+      ]
+    },
+    {
+      "name": "0104-bild/Bild104-Kontext.png",
+      "width": 670,
+      "height": 370,
+      "bytes": 138995,
+      "sha256": "808c721f6b65e962b94c886d62d0b10dda15c1a210cbe3e49621a0007e894f6a",
+      "xyxy": [
+        2080,
+        3370,
+        2750,
+        3740
+      ]
+    },
+    {
+      "name": "0105-zeilen/Randbefund.png",
+      "width": 965,
+      "height": 780,
+      "bytes": 334290,
+      "sha256": "c52b8082e016df61bd3f1e243947382a49afab5eaf7223872ac2da11f052bc95",
+      "xyxy": null
+    },
+    {
+      "name": "0105-zeilen/Zuordnung.png",
+      "width": 1760,
+      "height": 1409,
+      "bytes": 2006645,
+      "sha256": "9f1a1b18d1ad48dc4ce549e3a7740f48b34ef18e33d958aab873ca69eb8ed80c",
+      "xyxy": null
+    },
+    {
+      "name": "0044-blind/Anfang.png",
+      "width": 1000,
+      "height": 390,
+      "bytes": 236493,
+      "sha256": "12f012eebf8c3f9e6785499735a619e45a58c0ec7a6e1e645fdfc3efe61b103e",
+      "xyxy": [
+        1160,
+        1045,
+        2160,
+        1435
+      ]
+    },
+    {
+      "name": "0044-blind/Datumsgruppe.png",
+      "width": 1050,
+      "height": 315,
+      "bytes": 194947,
+      "sha256": "9d0dd9c275606e355f08dc2f1ecd5d765e0c2e264510cc68456c98422d782955",
+      "xyxy": [
+        2760,
+        1565,
+        3810,
+        1880
+      ]
+    },
+    {
+      "name": "0044-blind/Ende.png",
+      "width": 1010,
+      "height": 290,
+      "bytes": 165453,
+      "sha256": "4b72df96021297d8a505f20f7767e5edd14c33c6d61c6e378683ca1304dacb41",
+      "xyxy": [
+        2770,
+        3300,
+        3780,
+        3590
+      ]
+    },
+    {
+      "name": "0044-blind/Finger.png",
+      "width": 260,
+      "height": 420,
+      "bytes": 65086,
+      "sha256": "bc012bfa9c2ed42369af883c9bfc0626736bcf1609eb66fa9be87d82bf2a5659",
+      "xyxy": [
+        3650,
+        2310,
+        3910,
+        2730
+      ]
+    },
+    {
+      "name": "0044-blind/Fuge.png",
+      "width": 270,
+      "height": 450,
+      "bytes": 76356,
+      "sha256": "c8303f0142193f5516c3d3aff76107c1a9ed3cac88c4fae346a02c9c44371518",
+      "xyxy": [
+        1990,
+        3170,
+        2260,
+        3620
+      ]
+    },
+    {
+      "name": "0044-blind/Lmitte.png",
+      "width": 1045,
+      "height": 800,
+      "bytes": 507654,
+      "sha256": "220556f5da327f2e43dcb079fa0c3c90ae07927cf5a050332995241aea6c42a5",
+      "xyxy": [
+        1115,
+        2030,
+        2160,
+        2830
+      ]
+    },
+    {
+      "name": "0044-blind/Loben.png",
+      "width": 1030,
+      "height": 970,
+      "bytes": 608569,
+      "sha256": "41dd57ccab8f211f96af07e4d373f16aaebffcafe0b07788f011a594e10dcc9c",
+      "xyxy": [
+        1120,
+        1070,
+        2150,
+        2040
+      ]
+    },
+    {
+      "name": "0044-blind/Lunten.png",
+      "width": 1040,
+      "height": 820,
+      "bytes": 526691,
+      "sha256": "b88f2061211f88e98146a38b0a6cb1ee02c5f8f545b5326855c2d236b5ac7a54",
+      "xyxy": [
+        1120,
+        2810,
+        2160,
+        3630
+      ]
+    },
+    {
+      "name": "0044-blind/Rand.png",
+      "width": 200,
+      "height": 800,
+      "bytes": 93468,
+      "sha256": "0ee5993fc1018d060b23b79fa10f4e1c509376598a61f86ab0426adfa7f10f2a",
+      "xyxy": [
+        3680,
+        1870,
+        3880,
+        2670
+      ]
+    },
+    {
+      "name": "0044-blind/Rang-1.png",
+      "width": 697,
+      "height": 261,
+      "bytes": 95994,
+      "sha256": "7a30cf7dc93cf40d0b627e488b8544f69a53661089bd587b39977b205676f55d",
+      "xyxy": [
+        2171,
+        3565,
+        2868,
+        3826
+      ]
+    },
+    {
+      "name": "0044-blind/Rang-2.png",
+      "width": 641,
+      "height": 241,
+      "bytes": 91153,
+      "sha256": "816c9860cea70f1f5c46ed408cc3e448ff4c427576073938efe08f4e6440e224",
+      "xyxy": [
+        2829,
+        3355,
+        3470,
+        3596
+      ]
+    },
+    {
+      "name": "0044-blind/Rang-3.png",
+      "width": 829,
+      "height": 317,
+      "bytes": 159215,
+      "sha256": "0dbac6ffc25c4c89db2c54b9068cb7b4f9345c0207af2540a4f5db31ef35329e",
+      "xyxy": [
+        1177,
+        2247,
+        2006,
+        2564
+      ]
+    },
+    {
+      "name": "0044-blind/Rang-4.png",
+      "width": 631,
+      "height": 277,
+      "bytes": 105980,
+      "sha256": "014f896620e1c37d17ac7dd16a0e993240cbdd8b377fa34521ce87f5194ce451",
+      "xyxy": [
+        3165,
+        1585,
+        3796,
+        1862
+      ]
+    },
+    {
+      "name": "0044-blind/Rang-5.png",
+      "width": 513,
+      "height": 223,
+      "bytes": 59711,
+      "sha256": "65b59e852a02ee17560073abcd2c3c8d70d61e022a9ab7d2a503ab675f6efd51",
+      "xyxy": [
+        2235,
+        1235,
+        2748,
+        1458
+      ]
+    },
+    {
+      "name": "0044-blind/Rang-6.png",
+      "width": 959,
+      "height": 321,
+      "bytes": 168495,
+      "sha256": "d14cec3f3389211c6a334740642b5471c4344510e6119c9f56d0a961812b6259",
+      "xyxy": [
+        2627,
+        2659,
+        3586,
+        2980
+      ]
+    },
+    {
+      "name": "0044-blind/Rmitte.png",
+      "width": 1065,
+      "height": 893,
+      "bytes": 546477,
+      "sha256": "fe2e6fe6b9d6eba31f1e25c38352d5d6ad7ece8d9ce5ad8bc02bad2cffee045f",
+      "xyxy": [
+        2780,
+        1925,
+        3845,
+        2818
+      ]
+    },
+    {
+      "name": "0044-blind/Roben.png",
+      "width": 1005,
+      "height": 885,
+      "bytes": 509353,
+      "sha256": "f0f3f1833a33d8572847da05a76380b8835c564fbedf19baf370f5a149b6a648",
+      "xyxy": [
+        2800,
+        1060,
+        3805,
+        1945
+      ]
+    },
+    {
+      "name": "0044-blind/Runten.png",
+      "width": 1080,
+      "height": 825,
+      "bytes": 505809,
+      "sha256": "234f0b3d6fe1a3d840370d725cb98787f9b4818cf5ee3274cb047cde21eb103d",
+      "xyxy": [
+        2790,
+        2795,
+        3870,
+        3620
+      ]
+    },
+    {
+      "name": "0044-blind/Spur.png",
+      "width": 640,
+      "height": 190,
+      "bytes": 76948,
+      "sha256": "84282a5ca0ae216d9a30134d5e4fc1d4762cef38d466b949b34feb3db1b9c164",
+      "xyxy": [
+        1110,
+        2130,
+        1750,
+        2320
+      ]
+    },
+    {
+      "name": "0044-blind/Striche.png",
+      "width": 560,
+      "height": 205,
+      "bytes": 71740,
+      "sha256": "657d34a6a4e42c39a9cdb94b7670864581bdf13f9d2ea0467fd2c116ed136008",
+      "xyxy": [
+        1050,
+        1285,
+        1610,
+        1490
+      ]
+    },
+    {
+      "name": "0105-blind/Gesamtbild.png",
+      "width": 1750,
+      "height": 1574,
+      "bytes": 1422361,
+      "sha256": "56df895d8286c85afff76c3712d7fe0a992ebc3b76be6113c2780e50bcc89cfd",
+      "xyxy": null
+    },
+    {
+      "name": "0105-blind/Links-Anfang.png",
+      "width": 1270,
+      "height": 400,
+      "bytes": 293820,
+      "sha256": "419b1dfab7aa47655f0a9e093d38139b073baaa973b027b94a0fa6f4dc835b72",
+      "xyxy": [
+        940,
+        1160,
+        2210,
+        1560
+      ]
+    },
+    {
+      "name": "0105-blind/Links-Ende.png",
+      "width": 1380,
+      "height": 590,
+      "bytes": 480247,
+      "sha256": "d58eae5769e42d41b44eab92cafb1ac06a9bdd3fe73fbcbeb42443c888b1202f",
+      "xyxy": [
+        840,
+        2680,
+        2220,
+        3270
+      ]
+    },
+    {
+      "name": "0105-blind/Links-Mitte.png",
+      "width": 1260,
+      "height": 860,
+      "bytes": 641988,
+      "sha256": "8ade53c7adeb7fa1e91d68f52a2aff19b4a14012a012bbd0972b1b11ab182df7",
+      "xyxy": [
+        950,
+        1860,
+        2210,
+        2720
+      ]
+    },
+    {
+      "name": "0105-blind/P1.png",
+      "width": 2159,
+      "height": 301,
+      "bytes": 344209,
+      "sha256": "0a524ef320079168f3bf80952294ee487c0726cbb0a23c7b40d3618c5cce0682",
+      "xyxy": [
+        0,
+        835,
+        2159,
+        1136
+      ]
+    },
+    {
+      "name": "0105-blind/P2.png",
+      "width": 2159,
+      "height": 301,
+      "bytes": 332206,
+      "sha256": "9101cc8affac950aea7e5ed7f8868360bcdf2a7e337f8fd06346ae403fa62b5e",
+      "xyxy": [
+        0,
+        3499,
+        2159,
+        3800
+      ]
+    },
+    {
+      "name": "0105-blind/P3.png",
+      "width": 2159,
+      "height": 301,
+      "bytes": 329129,
+      "sha256": "1b6f90fb3e44dc366573e3090488128c720a2631a9cf5279fc4797c4e77f56be",
+      "xyxy": [
+        2159,
+        799,
+        4318,
+        1100
+      ]
+    },
+    {
+      "name": "0105-blind/P4.png",
+      "width": 2159,
+      "height": 301,
+      "bytes": 317037,
+      "sha256": "4b03b7c5f2ef81f78dea12dd318a1cb8a7e27caa07944c31c30579ca2fad450e",
+      "xyxy": [
+        2159,
+        3559,
+        4318,
+        3860
+      ]
+    },
+    {
+      "name": "0105-blind/P5.png",
+      "width": 540,
+      "height": 348,
+      "bytes": 102835,
+      "sha256": "c5c3d91ab84a006b7eafeffc76bffaa1a4165312e028ffab3295f90c17d7b9ee",
+      "xyxy": [
+        42,
+        2815,
+        582,
+        3163
+      ]
+    },
+    {
+      "name": "0105-blind/P6.png",
+      "width": 2159,
+      "height": 301,
+      "bytes": 290407,
+      "sha256": "1b1e7007cc1800cebaa313aef29dd80e93d4eee1f32c8272ac64f46ff81171e1",
+      "xyxy": [
+        2159,
+        3199,
+        4318,
+        3500
+      ]
+    },
+    {
+      "name": "0105-blind/Pruefflaechen.png",
+      "width": 1540,
+      "height": 1386,
+      "bytes": 1814941,
+      "sha256": "32833089274df8d2f678ce43b7f6d51fb2104b2fedd9765750fe0704d3a25c65",
+      "xyxy": null
+    },
+    {
+      "name": "0105-blind/Rand.png",
+      "width": 360,
+      "height": 2460,
+      "bytes": 494297,
+      "sha256": "cd342391634c8d9df3e837c058234d6e4dcda30902437fdb1a8194782873dac0",
+      "xyxy": [
+        3550,
+        1110,
+        3910,
+        3570
+      ]
+    },
+    {
+      "name": "0105-blind/Randdetail.png",
+      "width": 490,
+      "height": 550,
+      "bytes": 161601,
+      "sha256": "a72720ec48458ba6efdecafebe7a7a76c941c38d9efc6c7fcd24fbdd80c4868a",
+      "xyxy": [
+        3420,
+        2060,
+        3910,
+        2610
+      ]
+    },
+    {
+      "name": "0105-blind/Rechts-Anfang.png",
+      "width": 1465,
+      "height": 370,
+      "bytes": 299716,
+      "sha256": "9d3c39bf3da3bbe62fdf35b615f52e74c3bf0e9815819b2289b84c10d110bc70",
+      "xyxy": [
+        2370,
+        1150,
+        3835,
+        1520
+      ]
+    },
+    {
+      "name": "0105-blind/Rechts-Ende.png",
+      "width": 1490,
+      "height": 700,
+      "bytes": 525348,
+      "sha256": "52b9a191b7b769d35ed01c71128099c7a974b60efaf64ff4a767ced64b443424",
+      "xyxy": [
+        2390,
+        2800,
+        3880,
+        3500
+      ]
+    }
+  ],
+  "legend": "xyxy bezeichnet den historischen Ausschnitt in Originalpixeln. Übersichten und grafische Ableitungen haben hier keine einfache Ausschnittsgeometrie."
+}

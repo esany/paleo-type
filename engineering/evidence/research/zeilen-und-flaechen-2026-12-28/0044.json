@@ -1,0 +1,235 @@
+{
+  "image": "0044",
+  "phase": "blind_geometry",
+  "transcript": [
+    118,
+    124
+  ],
+  "selection": {
+    "range": [
+      20,
+      60
+    ],
+    "seed": "07900fa3",
+    "seed_from": "0104 sha256[0:8]",
+    "rule": "20 + int(seed,16) mod 41",
+    "actual": 44,
+    "band": "längste Folge mit Anteil der Grauwerte >= 128 von mindestens einem Drittel",
+    "method_from": "0104 Bildanalyse mit geometrischer Gruppierung, ohne manuelle Kontextklassen",
+    "reselection": false
+  },
+  "measurement": {
+    "width": 4310,
+    "height": 3891,
+    "groups": 99,
+    "separated": 24,
+    "band": [
+      792,
+      3749
+    ],
+    "inband": 19,
+    "best": [
+      {
+        "kind": "hit",
+        "score": 45.7094,
+        "core": [
+          2425,
+          3675,
+          2772,
+          3754
+        ],
+        "crop": [
+          2171,
+          3565,
+          2868,
+          3826
+        ]
+      },
+      {
+        "kind": "hit",
+        "score": 23.71816,
+        "core": [
+          2949,
+          3457,
+          3248,
+          3520
+        ],
+        "crop": [
+          2829,
+          3355,
+          3470,
+          3596
+        ]
+      },
+      {
+        "kind": "hit",
+        "score": 22.33494,
+        "core": [
+          1273,
+          2361,
+          1736,
+          2448
+        ],
+        "crop": [
+          1177,
+          2247,
+          2006,
+          2564
+        ]
+      },
+      {
+        "kind": "hit",
+        "score": 21.31533,
+        "core": [
+          3377,
+          1689,
+          3700,
+          1756
+        ],
+        "crop": [
+          3165,
+          1585,
+          3796,
+          1862
+        ]
+      },
+      {
+        "kind": "hit",
+        "score": 20.54204,
+        "core": [
+          2331,
+          1307,
+          2652,
+          1386
+        ],
+        "crop": [
+          2235,
+          1235,
+          2748,
+          1458
+        ]
+      },
+      {
+        "kind": "hit",
+        "score": 20.06355,
+        "core": [
+          2889,
+          2775,
+          3312,
+          2864
+        ],
+        "crop": [
+          2627,
+          2659,
+          3586,
+          2980
+        ]
+      }
+    ]
+  },
+  "union_px2_and_percent": [
+    1195007,
+    7.125772426224835
+  ],
+  "clear_handwriting": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "complete_main_lines": 0,
+  "assessment": "FAIL",
+  "missed_or_cut": [
+    "linke Markierung",
+    "Schriftüberlagerung und Randstriche",
+    "Zeichen am rechten Blattrand",
+    "Datumsgruppe"
+  ],
+  "post_check": {
+    "Loben": [
+      1120,
+      1070,
+      2150,
+      2040
+    ],
+    "Lmitte": [
+      1115,
+      2030,
+      2160,
+      2830
+    ],
+    "Lunten": [
+      1120,
+      2810,
+      2160,
+      3630
+    ],
+    "Roben": [
+      2800,
+      1060,
+      3805,
+      1945
+    ],
+    "Rmitte": [
+      2780,
+      1925,
+      3845,
+      2818
+    ],
+    "Runten": [
+      2790,
+      2795,
+      3870,
+      3620
+    ],
+    "Rand": [
+      3680,
+      1870,
+      3880,
+      2670
+    ],
+    "Striche": [
+      1050,
+      1285,
+      1610,
+      1490
+    ],
+    "Spur": [
+      1110,
+      2130,
+      1750,
+      2320
+    ],
+    "Ende": [
+      2770,
+      3300,
+      3780,
+      3590
+    ],
+    "Finger": [
+      3650,
+      2310,
+      3910,
+      2730
+    ],
+    "Fuge": [
+      1990,
+      3170,
+      2260,
+      3620
+    ],
+    "Anfang": [
+      1160,
+      1045,
+      2160,
+      1435
+    ],
+    "Datumsgruppe": [
+      2760,
+      1565,
+      3810,
+      1880
+    ]
+  },
+  "limit": "19 Kandidaten im Band gezählt. Überliefert ist die Auswahl der sechs Treffer, keine vollständige Liste aller 19 Geometrien."
+}
