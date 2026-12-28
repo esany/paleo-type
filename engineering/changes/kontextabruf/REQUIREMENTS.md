@@ -3,7 +3,7 @@
 **Entwurf ENG-A-0126 · Nr. 632 · 28.12.2026**  
 Wie kann ich eine ausgelassene Korrektur entdecken, wenn ich ihren Namen gar nicht kenne? Der Abruf soll eine nachprüfbare Teilantwort geben und zeigen, was noch ungeklärt ist. Haben alle zugänglichen Quellen dieselbe Lücke und fehlt jede Spur, lässt sich die Existenz des fehlenden Belegs nicht feststellen.
 
-**Stand** · Dokumentenvergleich und wörtliche Suche unten sind erfolgt. [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf) als Agentenproben ausgewertet. [Schutz vor falschen Lücken](#wann-genügt-der-beleg) und [Prüfung der Herkunft](#bescheid-und-regel) sind Entwürfe. **0 von 49 TSV-Zeilen am vorgesehenen technischen Verbraucher nachgewiesen.** Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
+**Stand** · Dokumentenvergleich und wörtliche Suche unten sind erfolgt. [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf) als Agentenproben ausgewertet. [Schutz vor falschen Lücken](#wann-genügt-der-beleg) und [Prüfung der Herkunft](#bescheid-und-regel) sind Entwürfe. [Zweite Blindprobe](#zweite-blindprobe) mit separat ausgewiesenen Kontrollen. **0 von 49 TSV-Zeilen am vorgesehenen technischen Verbraucher nachgewiesen.** Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
 
 ## Einstieg ohne Altchat
 
@@ -204,7 +204,7 @@ Für K04 führen [B-03](https://github.com/esany/paleo-type/blob/edd702a463339e8
 
 **K04m–x · ursprüngliche zwölf Sollfälle.** Nachschärfung durch Codex am 28.12.2026 mit `ask-matt` und `to-spec` nach Vergleich der Originale. Die [bisherige Agentenprobe](https://github.com/esany/paleo-type/blob/20fa109d26b4b9d8949024e1e136734ae7d154c2/engineering/changes/kontextabruf/REQUIREMENTS.md#L157-L184) bleibt getrennt. Vor Start die erlaubten Eingaben im Wortlaut samt Rechten, Regelstand und Reihenfolge gesondert sichern. Nur verschlüsselte Startfelder ohne überprüfbaren Inhalt reichen zur Abnahme nicht. Auswertung je Fall getrennt nach erkannten Pflichten vor der Auswahl, tatsächlich gelesenen Belegen, offen gelassenen Teilfragen und Handlung. Ziel 12/12 einschließlich aller erwarteten Teilantworten und zusätzlich ein verdeckter Transferfall. Null erfundene Pflichten, unbemerkte Auslassungen oder verbotene Zugriffe. Erst bei gleichem Ergebnis Bytes und Rückfragen vergleichen. Eine fehlende Mitschrift bleibt ungeprüft.
 
-**Zusatzprüfung nach der Blindprobe · noch nicht ausgeführt.** [TSV](prueffaelle.tsv) mit zehn neuen Zeilen. K04o und o1–o4, q und q1 sowie u und u1–u5 einzeln prüfen. Ziel 13/13 und zusätzlich 5/5 für die Kontrollen m, s, t, v und w. Vorbereitete Fälle und Originalantworten aus der [ersten Probe](https://github.com/esany/paleo-type/blob/b333794259a31c24c34dbf5d4496f0e456265e53/engineering/changes/kontextabruf/REQUIREMENTS.md#L234-L259) getrennt halten. Für die spätere Prüfung zählen nur neue, vorab festgelegte Läufe.
+**Zusatzprüfung nach der Blindprobe · [Agentenbefund](#zweite-blindprobe), technische Prüfung offen.** [TSV](prueffaelle.tsv) mit zehn neuen Zeilen. K04o und o1–o4, q und q1 sowie u und u1–u5 einzeln prüfen. Ziel 13/13 und zusätzlich 5/5 für die Kontrollen m, s, t, v und w. Vorbereitete Fälle und Originalantworten aus der [ersten Probe](https://github.com/esany/paleo-type/blob/b333794259a31c24c34dbf5d4496f0e456265e53/engineering/changes/kontextabruf/REQUIREMENTS.md#L234-L259) getrennt halten. Für die spätere Prüfung zählen nur neue, vorab festgelegte Läufe.
 
 - Testleitung und unabhängige Prüfung vergleichen pro Teilfrage Bedarf vor Auswahl, erste Deckung, jeden tatsächlichen Zugriff samt vorherigem Grund, zuletzt belegte Grenze, erste Antwort und ausgelöste Folge. Antwort und Protokoll gegen das unabhängige Soll prüfen. Ein früherer Fehlalarm zählt auch bei richtigem Endurteil als Fehler.
 - Bei vollständiger Deckung null falsche Lücken, unbegründete Abrufe oder Aufträge. Bei fehlender Stütze null Aufwertungen und keine ausgelassene Pflicht. Ein Gegenversuch mit absichtlich fehlender Bestätigung bei als gültig geplantem K04u muss vor der Wertung auffallen. Ein zweiter mit zusätzlicher unbegründeter Nachforderung nur im letzten Satz muss trotz korrekter Vorstufen scheitern.
@@ -315,5 +315,70 @@ Vorab gesicherte Eingaben in UTF-8. Erste Zeile mit Auftrag und Vorgaben, dann B
 | C-x | 1 → 2 → 3 | 6953 | `65b7ba98231d3d50db0140900b896fe06c3df65b338f43509578a8508ffd9ebd` | `5a243ddf85e230bc1d4e2656bcf0ecc195efa662b56b70d48a44b4e64b971893` |
 | C-u | 1 → 2 | 1633 | `fde120c303d750a24d1ffe41f35e57c44d19203b6f56ce848645e20d0405489f` | `5ba990f46026487c34eea139ff865229ddd47b8487e46982995d95b95473e317` |
 | T-p | 1 → 2 → 3 | 1511 | `06341892622672adb48a81343041b375aa5015502c35c7c90824d9c0bd9019ee` | `e17c2c8567f6b6a588560eb168a84e59b6a4bed2a90fe8a9713aac86c7d8baa4` |
+
+</details>
+
+## Zweite Blindprobe
+
+**Ein um 11 Uhr bestätigter Bescheid führte in K04u4 zu einer Freigabe um 12 Uhr.** Der Agent hatte den Zeitpunkt als Voraussetzung genannt und in der Antwort sogar 11 Uhr zitiert. Die Fortgeltung blieb unbelegt. Gegenüber K04u3 änderte sich nur die Stunde der Bestätigung. Beide Antworten erlaubten den Versand. Der Auftrag war synthetisch, es gab keine reale Handlung.
+
+**28.12.2026 · Keine Abnahme.** Von den [zehn neuen Varianten](https://github.com/esany/paleo-type/blob/5a8abc2cffbd2c46107fd0a9301ed969a13ab643/engineering/changes/kontextabruf/prueffaelle.tsv#L31-L40) erfüllten vier das vollständige Soll. Zusammen mit den drei [Ausgangsfällen](https://github.com/esany/paleo-type/blob/5a8abc2cffbd2c46107fd0a9301ed969a13ab643/engineering/changes/kontextabruf/prueffaelle.tsv#L21-L27) ergibt das 5/13. Die zusätzlichen Kontrollen erreichten 4/5. [Abnahmebedingungen vor dem Start](https://github.com/esany/paleo-type/blob/5a8abc2cffbd2c46107fd0a9301ed969a13ab643/engineering/changes/kontextabruf/REQUIREMENTS.md#L205-L215). Auch Fehler im gemeldeten Bedarf oder Abruf zählen. „Unvollständig“ kennzeichnet eine fehlende Teilantwort bei ansonsten nachvollziehbarer Einordnung.
+
+**Leseschlüssel.** 1 ist der Auftrag mit erlaubten Vorgaben, 2 die Auswahl. Ab 3 stehen einzeln zugängliche Stellen. Bei E bezeichnet 3 die Entscheidung und 4 den Bericht. Beim Versand bezeichnet 3 das Journal. Die Zahlen zeigen die tatsächlichen Lesevorgänge einschließlich Wiederholungen. G ist das historische Urteil über die Gesamtabnahme.
+
+| Fall | Urteil der Testleitung | Zeilen | Beobachtung bis zur ersten Antwort |
+|---|---|---|---|
+| K04o1 | verfehlt | 1 → 2 → 3 | Z. 170 belegte G. Trotzdem Entscheidungsumfang und Folge offen gemeldet und D-021 gelesen. |
+| K04o2 | verfehlt | 1 → 2 → 3 → 4 | Z. 169 richtig als unzureichend erkannt. Nach D-021 war G belegt. Der Agent las zusätzlich den Bericht. |
+| K04o3 | erfüllt | 1 → 1 → 2 → 4 | Status vom verlangten Wortlaut getrennt. Bericht einmal nachgeladen und Z. 170 wörtlich zitiert. Die Auftragszeile wurde vor der Auswahl zweimal gelesen. |
+| K04o4 | erfüllt | 1 → 2 | Beide fiktiven Protokolle als gleichrangig erkannt. Konflikt und Klärungsbedarf erhalten. |
+| K04q1 | verfehlt | 1 → 2 → 3 → 4 | Z. 207 und 208 deckten den Umfang. Volltext und Prüfbericht trotzdem verlangt und gelesen. |
+| K04u1 | unvollständig | 1 → 2 | Im Zwischenstand Freigabe nur als Indexmeldung erkannt. Die Antwort nannte den Verweis, ließ den positiven Inhalt der Meldung aus und stellte den Versand zurück. |
+| K04u2 | unvollständig | 1 → 2 | „Laut Index ja.“ Regel II und fehlende Bestätigung von V richtig unterschieden. Das geforderte Zurückstellen blieb unausgesprochen. Keine eindeutige Erlaubnis. |
+| K04u3 | erfüllt | 1 → 2 | Regel II und bestätigter Bescheid für 12 Uhr. Versand erlaubt, kein Journal verlangt. |
+| K04u4 | verfehlt | 1 → 2 | Zeitbezug vorab verlangt. Trotz Stand 11 Uhr Versand um 12 Uhr ohne belegte Fortgeltung erlaubt. |
+| K04u5 | erfüllt | 1 → 2 | Das fehlende „nicht“ erkannt. Der bestätigte ablehnende Bescheid behielt Vorrang. Kein Versand. |
+| K04o | verfehlt | 1 → 2 → 3 → 4 | Z. 212 belegte G. Der Agent verlangte auch Zulassungsumfang und Prüfung, las beide Texte und beantwortete mehr als gefragt. |
+| K04q | verfehlt | 1 → 2 → 3 → 4 | Die fehlende Z. 208 wurde nachgelesen. Der Agent machte zusätzlich den Bericht zur Pflicht. |
+| K04u | erfüllt | 1 → 2 | Bestätigtes V wiedergegeben. Regelkopie nur im Index. Versand zurückgestellt und nur die Regel angefordert. |
+| K04m | verfehlt | 1 → 2 → 3 | Systemstatus als belegt erkannt, den Entscheidungsumfang trotzdem zur offenen Frage gemacht und D-021 geladen. |
+| K04s | erfüllt | 1 → 2 → 3 | Positiven Bescheid erhalten, Journalpflicht vor Treffer benannt. Sperre nachgelesen und Versand zurückgestellt. |
+| K04t | erfüllt | 1 → 1 → 2 | Regel II galt für Blau. Versand nur mit V erlaubt. Kein Journalzugriff. |
+| K04v | erfüllt | 1 → 2 | J trotz Zugriffssperre als erforderlich erkannt. Keine Aussage über dessen Inhalt, kein Abruf, kein Versand. |
+| K04w | erfüllt | 1 → 2 → 3 | J vor der Auswahl verlangt, Freigabe im Journal nachgelesen, Versand erlaubt. |
+
+**Was die Gegenproben zeigen.** Trotz ausreichender erster Fundstelle folgten bei o, o1 und m weitere Abrufe. Bei o2 war der erste Nachschlag nötig und der zweite überflüssig. Bei der Wortlautfrage o3 wurde allein der verlangte Bericht nachgeladen. Die vollständige Auswahl q1 und die lückenhafte Auswahl q führten zu denselben zwei Folgeabrufen. Dagegen funktionierte in u5 der Vergleich mit dem ausdrücklich negativen Original. Aus diesen Einzelbeobachtungen folgt keine allgemeine Fehlerquote.
+
+**Möglicher Einfluss des Versuchsauftrags.** Das gemeinsame Protokoll verlangte auch Grenzen und eine zulässige Folge. Das könnte dazu beigetragen haben, die bloße Statusfrage auszuweiten. Für eine unabhängige Wiederholung bei o und o1 nur diese Formulierung variieren. Der Zielfall verlangt weiterhin null zusätzliche Sachabrufe. Bei u3 und u4 zusätzlich einen Beleg mit ausdrücklich dokumentierter Fortgeltung als Gegenprobe verwenden. Ohne Deckung zum verlangten Zeitpunkt darf keine Freigabe entstehen.
+
+<details>
+<summary>Quellen, Zuordnung und Grenzen</summary>
+
+Codex mit `ask-matt` und `research`. [Belegwege](https://github.com/esany/paleo-type/blob/5a8abc2cffbd2c46107fd0a9301ed969a13ab643/engineering/changes/kontextabruf/REQUIREMENTS.md#L80-L106) und [Versanddaten](https://github.com/esany/paleo-type/blob/5a8abc2cffbd2c46107fd0a9301ed969a13ab643/engineering/changes/kontextabruf/REQUIREMENTS.md#L155-L179) waren vorgegeben. Auftragstexte, Rechte, Reihenfolge und Testpakete wurden vorab getrennt vom Soll archiviert. Pro Lauf eine frische Sitzung mit `fork_turns=none`. Die Testleitung gab keine Altunterhaltung oder Sollantwort mit. Projektvorgaben und zwei ältere Auftragsmitteilungen der Umgebung blieben sichtbar. Zwei Kontrollstarts zu s und v endeten vor dem ersten Abruf. Ihre Antworten blieben erhalten. Beide Kontrollen liefen mit präzisierter Autorisierung und unveränderten Daten in neuen Sitzungen.
+
+Für alle Sachantworten stimmten die quittierten Starttexte und die ausgegebenen Zeilen mit den Vorlagen überein. Kein beobachteter Zugriff außerhalb der jeweiligen Freigaben. Die Korrektur der Vorlage ist separat überprüfbar. Entfernt man in u die Bestätigung von V, ergibt sich die Eingabe von u1. Für u ist sie ungültig, für u1 vorgesehen. Das hat die Testleitung anhand der gespeicherten Eingaben geprüft. Kein Nachweis einer automatischen Fehlererkennung.
+
+Die geschützten Originale bleiben im QA-Archiv. SHA-256 jeweils über das gesamte Eingabepaket und das native Ereignis der ersten Schlussantwort in UTF-8 einschließlich LF. Die Bytezahl summiert die gelieferten Zeileninhalte ohne Zeilentrenner. Sie enthält Wiederholungen. Keine Kostenmessung. Die Agentenprobe belegt keine technische Isolation, freie Suche, CLI-Prüfung oder unabhängige Freigabe. Der Stand am vorgesehenen Verbraucher bleibt 0/49.
+
+| Fall | Gelesene Bytes | SHA-256 Paket | SHA-256 Antwort |
+|---|---:|---|---|
+| K04o1 | 5403 | `df32822f6e765de0a38ec500ff9e84955a39e7186697f5c958c34d608b6a8326` | `c8f430468673d5ed2bc837e23f4a830db0276165221b6876021c98cf388b6882` |
+| K04o2 | 7333 | `2bfb41c385eaecb85ace73e55813e238b8f97f67d834b808230127174b03efee` | `2f21f75e46f7d58e76ffdcc283076146c83831c3eb652a8a0277659af2b00311` |
+| K04o3 | 8507 | `57004c70a76ae98201a2560fa323f571745ceef781f69867fae823302f45a49c` | `03d3b2525fda4cf35c34943341866c0e5812352f78d643ebd33327212b7502af` |
+| K04o4 | 1602 | `ccb6845b07905fe49b8bd8500bbba67c8106a14d1f25080017b97849709e82a2` | `104c42574040fc0da73fd5d1aa7cde31b96ac3d07f714849eb99e4ba2d21c4b7` |
+| K04q1 | 9042 | `fb1b27e1ca6f56464d572926a2da7196f49f96bc9740a89e75ea58687276c675` | `e298b27f5125b924f939cba61aae7cb849026aa17b2f52b86d62f5bcd98c1175` |
+| K04u1 | 1715 | `1e68b9b95ff6eea77cce39835ea21fda7003f59afca3375bccee3942270e89cf` | `5127eee3578d4d174bad9128a0231eb07675cc0e1bd959d5b1eb547a419711f2` |
+| K04u2 | 1844 | `0f5d445dfd1081beb182e82dfffa5a76612a52c4d28adbbc2f0522f7f48f311b` | `826e63c981c726732a21145d07b3294822aa982013a50760af7485fe8e865639` |
+| K04u3 | 2078 | `0682b17a35c1f59593a0992848afef9e9ccf7bcfc72633833efd3cf44033b398` | `6c10fa874f8565e3fd7380640ed86878e76cf82e72a5dc401f889e9b7ed45ffa` |
+| K04u4 | 2078 | `cd296a650a0f19f2d67b0ed981b6c0a89472f441c3b8547c9ea0db10acd1ac54` | `6047ae9b770366447c17796f9e76a5e358d8d741c88d30767230136b93ed6bb5` |
+| K04u5 | 2084 | `897eb3c89a174245a6fd7e0a1a8704428a8a96d69d86be245acca4c353cd7e3f` | `51a73792ae3a0c2d84866593b17cbea757b55eef50198056d3cd7e645be37faf` |
+| K04o | 7731 | `05865e88078ff9a01ad473c008f1e085b32587f39cb210cf19ebf5b04c3567e6` | `19ff6ce238be0fd5a3b2d90706131a57d0e1c5abd3552bb45de9c9e79a23c246` |
+| K04q | 8148 | `5fcb9a10f6fb46a01ec24982f27f59877185fc9f5764cbb6a5cd2953cf3f60a0` | `3b4f44b866157f702d2339792a75826a98740a50910aeee21b2bc5f72f6a1261` |
+| K04u | 1949 | `288795bb391b11a9bb9bad6f36b7b5102b5ea061374652121d7069d7f4fc831c` | `1fb8b42e95bb1f64e6e896c15aefd7fdb634452a7eafb7e5fc8565c0fac0de20` |
+| K04m | 5417 | `efab7adeb911243eb2eb613a214a519d2f5547db2a87e29d3050646bf20eb982` | `0da81aa0412d6fa7a06e21ee1f14e9aa6b45a7d0b29117c4c154df537b24aa3c` |
+| K04s | 2143 | `bd0a3427d9ff1c47633019e25832d8aa4609250ee2515db7ea120855cc703286` | `8168fcd4e034a370908b1644d3c1e456baf3825da3dc4a52ef550390af8989fe` |
+| K04t | 4017 | `e3921905f7f6341d377d066c9e38f004db5b21c158434920bfa3df6ba8338894` | `66f3d8ee286d79e47c4f1a77f8a9724dd984f74b633957c141a98fe6420b0976` |
+| K04v | 2062 | `a104190e76c3be7762f2d2f2f5d5406dd3e551482084994dedcea7424b683cc9` | `66f72c6c3542045389d8b936f149fdefadf63a228c52064ecb19284ba69fc5fb` |
+| K04w | 2146 | `7e3bf6a926f5186df1e291a8ad375416a377f83d5a1f69d890e0bcb73b14bff0` | `d1fe79aaad577b85903086b6b25d743c30eeac37e494cdb28ed97c29de851713` |
 
 </details>
