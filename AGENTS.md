@@ -19,6 +19,10 @@ At assignment start and whenever the goal, role, repository, method, tool access
 
 Complete **applicable** context is required; indiscriminate loading of the whole repository is not.
 
+Before loading a long file or multiple revisions, check the size and leave room to save and read back the result. For a bounded question, follow the relevant README links and use GitHub line ranges for the complete applicable sections at the pinned revision. For comparisons, resolve each head first and check the diff before loading a second copy. Expand if a dependency, exception or contradiction remains. Reuse an identical Git blob within this session only after checking its binding and [invalidation conditions](methodology/workflow.md#L266-L281).
+
+For a restart use the [handoff requirements](methodology/workflow.md#L26-L50). Before returning, [check the result](methodology/workflow.md#L501-L518), including who receives it, when the work stops and what would allow it to resume.
+
 ### Scholarly source-work activation checkpoint
 
 When the requested outcome concerns historical-source understanding, source criticism, transcription or scholarly edition work, do not let tool/access/acquisition state become the answer backbone. Before substantial support work, freshly resolve the applicable scholarly owner/current cursor and make the following meanings explicit enough to govern execution:
