@@ -22,12 +22,22 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
 
 
 def evidence_links(line: str):
-    """Match standalone links in the comparison, skipping inline comments and code."""
+    """Accept only flat prose, simple code spans and standalone evidence links."""
+    # Fail closed on other markup, including nested image labels and HTML.
     token = re.compile(
-        r"<!--.*?(?:-->|$)|(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)"
-        r"|(?<!\S)\[([^\[\]]+)\]\(([^()\s]+)\)"
+        r"`[^`]+`|(?<!\S)\[([^\[\]<>\\]+)\]\(([^()\s<>\\]+)\)"
+        r"|[^`\[\]<>!\\|]+"
     )
-    return [(m[2], m[3]) for m in token.finditer(line) if m[2] is not None]
+    links = []
+    pos = 0
+    while pos < len(line):
+        match = token.match(line, pos)
+        if not match:
+            return []
+        if match[1] is not None:
+            links.append((match[1], match[2]))
+        pos = match.end()
+    return links
 
 
 def physical_rows(text: str):
@@ -117,7 +127,7 @@ class G4008PropagationTests(unittest.TestCase):
                 link = f"[{label}](leaf.tsv#L19)"
                 self.assertEqual(evidence_links("see " + link), [(label, "leaf.tsv#L19")])
                 for inactive in ("\\" + link, "!" + link, f"`{link}`",
-                                 f"`` {link} ``", f"<!-- {link} -->"):
+                                 f"`` {link} ``", f"<!-- {link} -->", f"![ {link} ](x.png)"):
                     self.assertEqual(evidence_links("see " + inactive), [])
 
     def test_comparison_reaches_both_witnesses(self):
@@ -126,8 +136,11 @@ class G4008PropagationTests(unittest.TestCase):
         for pair, regions in zip(self.expected, [("decree_h", "prose_3"), ("decree_i", "prose_1")]):
             for project, span, region in zip([self.reg4, self.project], pair, regions):
                 with self.subTest(span=span):
-                    links = [link for line in section if f"`{span}`" in line
-                             for link in evidence_links(line)]
+                    bullets = [line for line in section if f"`{span}`" in line]
+                    self.assertEqual(len(bullets), 1)
+                    self.assertTrue(bullets[0].startswith(
+                        "- Reg. Ii 4 " if project == self.reg4 else "- Reg. Ii 5 "))
+                    links = evidence_links(bullets[0])
                     self.assertEqual(len(links), 1)
                     folio = span.split("-")[0]
                     path = project / "transcription/first-reading" / f"{folio}.tsv"
@@ -213,17 +226,22 @@ class KnauReadingTests(unittest.TestCase):
         self.assertEqual(reg4, [f"308r-{i:02d}" for i in range(11, 19)])
         self.assertEqual(reg5, [f"62r-L{i:02d}" for i in range(12, 19)])
 
-        def check_ranges(line):
+        def comparison_cell(line):
             cells = line.split("|")
+            self.assertEqual(len(cells), 7)
+            self.assertEqual((cells[0], cells[-1]), ("", ""))
             for column, refs in ((2, reg4), (3, reg5)):
                 self.assertEqual(cells[column].strip(), f"`{refs[0]}`–`{refs[-1]}`")
+            return cells[5]
 
-        check_ranges(pair[0])
+        note = comparison_cell(pair[0])
         for before, after in (("308r-18", "308r-17"), ("62r-L18", "62r-L17")):
             # Leave the individual link intact while shortening the comparison range.
             with self.subTest(end=before), self.assertRaises(AssertionError):
-                check_ranges(pair[0].replace(f"`{before}`", f"`{after}`", 1))
-        targets = [url for label, url in evidence_links(pair[0]) if label == "62r-L18"]
+                comparison_cell(pair[0].replace(f"`{before}`", f"`{after}`", 1))
+        with self.assertRaises(AssertionError):
+            comparison_cell(pair[0].replace("[62r-L18]", "|[62r-L18]", 1))
+        targets = [url for label, url in evidence_links(note) if label == "62r-L18"]
         self.assertEqual(len(targets), 1)
         target = re.fullmatch(r"([^#]+)#L(\d+)", targets[0])
         self.assertIsNotNone(target)
