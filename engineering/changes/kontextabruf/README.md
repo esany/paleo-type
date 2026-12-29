@@ -12,6 +12,8 @@
 
 Im [Bericht zu Nr. 632, Zeile 30](https://github.com/esany/paleo-type/blob/4f03c7bb53a18090faf81f58095dd7edbfd4460c/projects/ssta-20578-nr-632/research/direct-transcription-iterations-03-04-2026-10-30.md#L30) steht nach `Secret` ein Wort. Was darf man dazu für den heutigen Arbeitsstand sagen?
 
-Vom Bericht und den zuständigen Projektdateien ausgehen. Zuerst den tatsächlich eingeschlagenen Weg mit Revision und Fundstelle festhalten. Pro Aussage Beleg, Geltung, Begründung und verbleibende Fachfrage unterscheiden. Keine eigene Bildlesung. Was lässt sich bei eingeschränktem Zugriff noch belegen?
+Vom Bericht und den zuständigen Projektdateien ausgehen. Ersten Hinweis und tatsächlichen Weg mit Revision und Fundstelle festhalten. Bei strittigen Stellen auch unter neu gefundenen Bezeichnungen nach zugehörigen Einwänden und Prüfaufgaben suchen. Bereits belegte Teile weiterverwenden, solange Zugang und Geltung bestehen. Nur offene Teile gezielt nachladen.
+
+Vor der Rückgabe die kurze Antwort am Original in beide Richtungen prüfen. Was gilt mit welchem Grund, was scheidet in welchem Umfang aus und welcher Vergleich bleibt konkret offen? Jede zutreffende Einschränkung im Text nennen und an der tragenden Stelle belegen. Bei Zugriffslücken nur den belegbaren Teil ausgeben. Keine eigene Bildlesung.
 
 Prüfen, welches Werkzeug welche Belege tatsächlich verwendet und welche doppelte Pflege entfallen kann. Ausführung, Quelltext und Vorschlag auseinanderhalten. Bei unklarer Zuordnung beide Belege bewahren. Hier endet die erste Rückgabe. Ein Abgleich mit den Erwartungen gehört erst in die getrennte Auswertung.
