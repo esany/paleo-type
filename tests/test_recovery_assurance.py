@@ -26,9 +26,9 @@ class G4008PropagationTests(unittest.TestCase):
     project = REPO / "projects" / "ega-reg-ii-5-knau"
 
     def setUp(self) -> None:
-        owner = (REPO / "projects" / "ega-reg-ii-4-bd-ii" / "research"
-                 / "knau-fol306v-309r-controlled-collation.md")
-        rows = [line.split("|") for line in owner.read_text(encoding="utf-8").splitlines()
+        self.reg4 = REPO / "projects" / "ega-reg-ii-4-bd-ii"
+        self.owner = self.reg4 / "research/knau-fol306v-309r-controlled-collation.md"
+        rows = [line.split("|") for line in self.owner.read_text(encoding="utf-8").splitlines()
                 if line.startswith("| G4-008 |")]
         self.assertEqual(len(rows), 1, "Expected one G4-008 comparison row")
 
@@ -49,7 +49,7 @@ class G4008PropagationTests(unittest.TestCase):
             ("308r-L19–L25", "62r-L19–L25"), ("308v-L01–L06", "62v-L01–L07")
         ], "If comparison and consumers change together, reassess #166")
         self.assertNotIn("resegmentation", rows[0][4])
-        control = [line.split("|")[4] for line in owner.read_text(encoding="utf-8").splitlines()
+        control = [line.split("|")[4] for line in self.owner.read_text(encoding="utf-8").splitlines()
                    if line.startswith("| G4-006 |")]
         self.assertEqual(len(control), 1)
         self.assertIn("resegmentation", control[0])
@@ -74,6 +74,42 @@ class G4008PropagationTests(unittest.TestCase):
         self.assertEqual(status.count(heading), 1)
         section = status.split(heading, 1)[1].strip().split("\n\n", 1)[0]
         self.check_pairs(section, "STATUS.md")
+
+    def check_target(self, link, project, span, region, rows):
+        folio, first, last = re.fullmatch(r"(\d+[rv])-L(\d+)–L(\d+)", span).groups()
+        start, stop = int(first), int(last)
+        prefix = "-" if project == self.reg4 else "-L"
+        refs = [f"{folio}{prefix}{n:02d}" for n in range(start, stop + 1)]
+        label, link = link
+        self.assertEqual(label.strip("`"), f"{refs[0]}–{prefix[1:]}{last}")
+        path, fragment = link.split("#")
+        expected = project / "transcription/first-reading" / f"{folio}.tsv"
+        self.assertEqual((self.owner.parent / path).resolve(), expected.resolve())
+        lo, hi = map(int, re.fullmatch(r"L(\d+)-L(\d+)", fragment).groups())
+        # TSV starts with a header. Every physical row in this region must be linked.
+        actual = [(i, row["line_ref"]) for i, row in enumerate(rows, 2)
+                  if row["region"] == region]
+        self.assertEqual(actual, list(zip(range(lo, hi + 1), refs)))
+        self.assertEqual(hi - lo + 1, len(refs))
+
+    def test_comparison_reaches_both_witnesses(self):
+        text = self.owner.read_text(encoding="utf-8").split("### 2026-09-13 #166", 1)[1]
+        section = text.split("\n### ", 1)[0].splitlines()
+        for pair, regions in zip(self.expected, [("decree_h", "prose_3"), ("decree_i", "prose_1")]):
+            for project, span, region in zip([self.reg4, self.project], pair, regions):
+                with self.subTest(span=span):
+                    links = [link for line in section if f"`{span}`" in line
+                             for link in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", line)]
+                    self.assertEqual(len(links), 1)
+                    folio = span.split("-")[0]
+                    rows = read_tsv(project / "transcription/first-reading" / f"{folio}.tsv")
+                    self.check_target(links[0], project, span, region, rows)
+                    # A displaced inner row survives a check of the two ends alone.
+                    changed = [dict(row) for row in rows]
+                    block = [row for row in changed if row["region"] == region]
+                    block[1]["line_ref"] = block[0]["line_ref"]
+                    with self.assertRaises(AssertionError):
+                        self.check_target(links[0], project, span, region, changed)
 
     def test_invalid_range_suffix_is_not_ignored(self) -> None:
         self.check_pairs(self.notes, "source-uses.tsv")
