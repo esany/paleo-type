@@ -112,6 +112,13 @@ class KnauReadingTests(unittest.TestCase):
                 for line in lines:
                     self.assertNotRegex(line, r"currently[^.]*Zulage\?")
 
+        closing = [row["line_ref"] for row in read_tsv(base / "transcription/first-reading/309r.tsv")]
+        boundary = f"`{closing[0]}`–`{closing[-1]}`"
+        for path in (comparison, base / "STATUS.md"):
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(boundary, text)
+            self.assertNotIn("`309r-L05`", text)
+
     def test_one_correction_does_not_promote_its_neighbour(self):
         base = REPO / "projects" / "ega-reg-ii-5-knau"
         rows = read_tsv(base / "transcription/first-reading/62r.tsv")

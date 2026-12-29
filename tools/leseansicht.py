@@ -4,7 +4,7 @@ import argparse
 import csv
 import hashlib
 import io
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from difflib import unified_diff
 from pathlib import Path
 
@@ -18,6 +18,7 @@ class View:
     intro: str
     line_format: str | None
     crosswalk: Path | None = None
+    folio_notes: dict[str, str] = field(default_factory=dict)
 
 
 REG_II_4 = View(
@@ -47,6 +48,10 @@ Die Zeilennummer führt zur Transkription mit Begründung. **Beobachtet** gibt d
 Die Schreibweise bleibt erhalten. `⟦unclear⟧` markiert unklare Schrift, `⟦illegible⟧` unleserliche Stellen und `⟦deletion: …⟧` gestrichenen Text. Änderungen erfolgen in den [Transkriptionen](../README.md). Diese Ansicht wird daraus erzeugt.
 """,
     None,
+    folio_notes={"62r": """Was sollen die Bauern dem Pfarrer jährlich geben? In den Zeilen 12 bis 18 steht eine Regelung für den Fall, dass Land an Bauern überlassen wird. Zwei Stellen zeigen, wie weit sich der Wortlaut lesen lässt.
+
+- **Zeile 12** · Die Schreibweise des Namens nach „wolff von“ bleibt [auch nach dem Vergleich von sechs Stellen offen](../../research/internal-comparanda-relecture-61v-63r.md#L94-L128).
+- **Zeile 18** · Das Wort nach „zu“ ist gestrichen (`deletion`). [Der Vergleich der Buchstaben](../../research/internal-comparanda-relecture-61v-63r.md#L381-L404) stützt die vorläufige Lesung „Knawe“. Die Streichung bleibt sichtbar."""},
 )
 
 
@@ -102,6 +107,8 @@ def render(root: Path, view: View) -> str:
             lines = reading_table(folio, ordered)
         else:
             lines = [view.line_format.format_map(row) for _, row in ordered]
+        if folio in view.folio_notes:
+            lines = [view.folio_notes[folio], "", *lines]
         sections.append("\n".join([heading, "", *lines]))
 
     if blobs:

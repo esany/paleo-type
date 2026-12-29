@@ -105,10 +105,10 @@ The independent Reg. Ii 5 first reading shows that historical `C99-011` was too 
 Accordingly:
 
 - the shared closing decree is narrowed to Reg. Ii 4 `308v-23`–`308v-25` ↔ Reg. Ii 5 `63r-L01`–`63r-L03`;
-- Reg. Ii 4 `309r-01`–`309r-L05` and Reg. Ii 5 `63r-L04`–`63r-L11` are treated as divergent ending material with **no secure current correspondence**;
+- Reg. Ii 4 `309r-01`–`309r-05` and Reg. Ii 5 `63r-L04`–`63r-L11` are treated as divergent ending material with **no secure current correspondence**;
 - the old phrase “next place heading” remains only as historical #99 audit history and is superseded for current scholarship by this correction.
 
-This is a comparison-boundary correction, not a normalization of the unresolved Reg. Ii 5 heading and not a claim about genetic priority.
+This correction concerns the comparison boundary. The later working reading of the heading in Reg. Ii 5 (see G4-012) leaves that boundary unchanged. No genetic priority is inferred.
 
 ### Externally prompted reading tests
 

@@ -33,6 +33,11 @@ Die Schreibweise bleibt erhalten. `⟦unclear⟧` markiert unklare Schrift, `⟦
 
 ## fol. 62r
 
+Was sollen die Bauern dem Pfarrer jährlich geben? In den Zeilen 12 bis 18 steht eine Regelung für den Fall, dass Land an Bauern überlassen wird. Zwei Stellen zeigen, wie weit sich der Wortlaut lesen lässt.
+
+- **Zeile 12** · Die Schreibweise des Namens nach „wolff von“ bleibt [auch nach dem Vergleich von sechs Stellen offen](../../research/internal-comparanda-relecture-61v-63r.md#L94-L128).
+- **Zeile 18** · Das Wort nach „zu“ ist gestrichen (`deletion`). [Der Vergleich der Buchstaben](../../research/internal-comparanda-relecture-61v-63r.md#L381-L404) stützt die vorläufige Lesung „Knawe“. Die Streichung bleibt sichtbar.
+
 | Zeile | Diplomatische Lesung | Stand | Alternativenfeld |
 |---|---|---|---|
 | [62r-L01](../first-reading/62r.tsv#L2) | Vnnd ⟦unclear⟧lich fur den armen aus dem ob⟦unclear⟧ | Offen |  |
