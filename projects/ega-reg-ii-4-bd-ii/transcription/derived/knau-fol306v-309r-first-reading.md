@@ -4,7 +4,7 @@ Landesarchiv Thüringen – Hauptstaatsarchiv Weimar, Ernestinisches Gesamtarchi
 
 Die Zeilennummer führt zur [Transkription](../README.md), aus der diese Ansicht entsteht. **Beobachtet** gibt den erfassten Befund wieder. Eine **Arbeitslesung** bleibt vorläufig. **Offen** kann schon eine einzelne Stelle betreffen. Auch ein flüssig lesbarer Name kann mehrere Schreibweisen zulassen. Der senkrechte Strich trennt Alternativen. Ein leeres Feld bedeutet keine Gewissheit.
 
-Die Schreibung bleibt erhalten. `⟦unclear⟧` kennzeichnet unklare Schrift. Hinweise zu Kürzungen und Eingriffen stehen in der verlinkten Zeile. Beim Vergleich mit einer zweiten Handschrift gilt jede Lesung nur für ihren eigenen Textzeugen.
+Die Schreibung bleibt erhalten. `⟦unclear⟧` kennzeichnet unklare Schrift. Fragezeichen unter dem Lesestatus betreffen Spuren in der Handschrift. Ob ein Eintrag gestrichen wurde, kann offen sein, auch wenn man das Wort lesen kann. Weitere Hinweise stehen in der verlinkten Zeile. Beim Vergleich mit einer zweiten Handschrift gilt jede Lesung nur für ihren eigenen Textzeugen.
 
 Dateistände der Transkriptionen (Git-Blobs)
 - `306v.tsv` — `d73cf39d016d4ad47e9ada3709911f0debb4f563`
@@ -36,18 +36,22 @@ Dateistände der Transkriptionen (Git-Blobs)
 | [306v-16](../first-reading/306v.tsv#L17) | Gotshauß zů knaw | Arbeitslesung | Gotshauß\|Gotshaus; knaw\|knau |
 | [306v-17](../first-reading/306v.tsv#L18) | It̄ x(?) anderthalb hufzinß vom ⟦unclear⟧ | Offen | x?; hufzinß\|huf zinß |
 | [306v-18](../first-reading/306v.tsv#L19) | huffgeldts, | Arbeitslesung | huffgeldts\|hüffgeldts\|hufgeldts |
-| [306v-19](../first-reading/306v.tsv#L20) | wachs | Arbeitslesung | wachß\|wachs |
+| [306v-19](../first-reading/306v.tsv#L20) | wachs | Arbeitslesung<br>Streichung oder Zierstrich? | wachß\|wachs |
 | [306v-20](../first-reading/306v.tsv#L21) | meßing wagen ⟦unclear⟧, ß zůir(?) | Offen | meßing wagen ... ß zůir\|meßing wagen ... ß zwir |
 | [306v-21](../first-reading/306v.tsv#L22) | silbern verguldt kelich | Arbeitslesung | silbern\|silbernn; verguldt\|vergüldt |
 
 ## fol. 307r / image 668
+
+**Wie weit hilft der Vergleich?** In Zeile 7 geht es um den letzten Buchstaben. Der [Vergleich vom 6. September](https://github.com/esany/paleo-type/blob/0b7dd175047632f94643b2bb40ff2ec23cf9cfd4/projects/ega-reg-ii-4-bd-ii/research/knau-fol306v-309r-g3-adjudication.tsv#L18) spricht für einen einzelnen Schlussbogen wie bei „knawen“. Das „m“ in „dem“ ist breiter und hat mehrere Striche. Beide [Vergleichswörter stehen auf der Rückseite](../first-reading/307v.tsv#L21-L22). Die zweite Lesemöglichkeit bleibt in der Tabelle sichtbar.
+
+Auf der Rückseite war in [Zeile 16 zunächst p oder b unsicher](https://github.com/esany/paleo-type/blob/cb06de080d4df0c79ac0cde358b07947277684c1/projects/ega-reg-ii-4-bd-ii/transcription/first-reading/307v.tsv#L17). Die Schlinge unter der Zeile spricht laut [Nachprüfung](https://github.com/esany/paleo-type/blob/0b7dd175047632f94643b2bb40ff2ec23cf9cfd4/projects/ega-reg-ii-4-bd-ii/research/knau-fol306v-309r-g3-adjudication.tsv#L25) für ein p wie hier in Zeile 7, 11 und 15. Das hilft beim Anfang. Für den [übrigen Namen](#fol-307v--image-669) reicht der Befund nicht.
 
 | Zeile | Diplomatische Lesung | Stand | Alternativenfeld |
 |---|---|---|---|
 | [307r-01](../first-reading/307r.tsv#L2) | Kirchhauß zů Laßa | Beobachtet |  |
 | [307r-02](../first-reading/307r.tsv#L3) | It̄ Greffendorff | Arbeitslesung | Greffendorff\|Greffendorf |
 | [307r-03](../first-reading/307r.tsv#L4) | It̄ ⟦unclear⟧ der pfarrer | Offen |  |
-| [307r-04](../first-reading/307r.tsv#L5) | ahn außstehenden geldt, ⟦unclear⟧ alle | Arbeitslesung | außstehenden\|außstehnden |
+| [307r-04](../first-reading/307r.tsv#L5) | ahn außstehenden geldt, ⟦unclear⟧ alle | Arbeitslesung<br>Streichung oder Markierung des Eintrags? | außstehenden\|außstehnden |
 | [307r-05](../first-reading/307r.tsv#L6) | ⟦unclear⟧ | Offen |  |
 | [307r-06](../first-reading/307r.tsv#L7) | silbernn kelich | Arbeitslesung | silbernn\|silbern |
 | [307r-07](../first-reading/307r.tsv#L8) | Kirchhauß zů paren, | Arbeitslesung | paren\|parem |
@@ -156,7 +160,7 @@ Dateistände der Transkriptionen (Git-Blobs)
 | Zeile | Diplomatische Lesung | Stand | Alternativenfeld |
 |---|---|---|---|
 | [309r-01](../first-reading/309r.tsv#L2) | ⟦unclear⟧ Greffendorff | Offen | Greffendorff\|Greffendorf |
-| [309r-02](../first-reading/309r.tsv#L3) | ⟦unclear⟧ wolff | Offen |  |
+| [309r-02](../first-reading/309r.tsv#L3) | ⟦unclear⟧ wolff | Offen<br>Überschreibung oder starke Überlagerung? |  |
 | [309r-03](../first-reading/309r.tsv#L4) | ⟦unclear⟧ hat, | Offen |  |
 | [309r-04](../first-reading/309r.tsv#L5) | mit ⟦unclear⟧ | Offen |  |
 | [309r-05](../first-reading/309r.tsv#L6) | Anno ⟦unclear/non-text flourish⟧ | Offen |  |

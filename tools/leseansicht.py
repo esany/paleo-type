@@ -30,10 +30,13 @@ Landesarchiv Thüringen – Hauptstaatsarchiv Weimar, Ernestinisches Gesamtarchi
 
 Die Zeilennummer führt zur [Transkription](../README.md), aus der diese Ansicht entsteht. **Beobachtet** gibt den erfassten Befund wieder. Eine **Arbeitslesung** bleibt vorläufig. **Offen** kann schon eine einzelne Stelle betreffen. Auch ein flüssig lesbarer Name kann mehrere Schreibweisen zulassen. Der senkrechte Strich trennt Alternativen. Ein leeres Feld bedeutet keine Gewissheit.
 
-Die Schreibung bleibt erhalten. `⟦unclear⟧` kennzeichnet unklare Schrift. Hinweise zu Kürzungen und Eingriffen stehen in der verlinkten Zeile. Beim Vergleich mit einer zweiten Handschrift gilt jede Lesung nur für ihren eigenen Textzeugen.
+Die Schreibung bleibt erhalten. `⟦unclear⟧` kennzeichnet unklare Schrift. Fragezeichen unter dem Lesestatus betreffen Spuren in der Handschrift. Ob ein Eintrag gestrichen wurde, kann offen sein, auch wenn man das Wort lesen kann. Weitere Hinweise stehen in der verlinkten Zeile. Beim Vergleich mit einer zweiten Handschrift gilt jede Lesung nur für ihren eigenen Textzeugen.
 """,
     None,
     Path("corpus/source-data/THHSTAW-EGA-REG-II-4-BD-II-STAT-VIS-00000089/crosswalk.tsv"),
+    folio_notes={"307r": """**Wie weit hilft der Vergleich?** In Zeile 7 geht es um den letzten Buchstaben. Der [Vergleich vom 6. September](https://github.com/esany/paleo-type/blob/0b7dd175047632f94643b2bb40ff2ec23cf9cfd4/projects/ega-reg-ii-4-bd-ii/research/knau-fol306v-309r-g3-adjudication.tsv#L18) spricht für einen einzelnen Schlussbogen wie bei „knawen“. Das „m“ in „dem“ ist breiter und hat mehrere Striche. Beide [Vergleichswörter stehen auf der Rückseite](../first-reading/307v.tsv#L21-L22). Die zweite Lesemöglichkeit bleibt in der Tabelle sichtbar.
+
+Auf der Rückseite war in [Zeile 16 zunächst p oder b unsicher](https://github.com/esany/paleo-type/blob/cb06de080d4df0c79ac0cde358b07947277684c1/projects/ega-reg-ii-4-bd-ii/transcription/first-reading/307v.tsv#L17). Die Schlinge unter der Zeile spricht laut [Nachprüfung](https://github.com/esany/paleo-type/blob/0b7dd175047632f94643b2bb40ff2ec23cf9cfd4/projects/ega-reg-ii-4-bd-ii/research/knau-fol306v-309r-g3-adjudication.tsv#L25) für ein p wie hier in Zeile 7, 11 und 15. Das hilft beim Anfang. Für den [übrigen Namen](#fol-307v--image-669) reicht der Befund nicht."""},
 )
 REG_II_5 = View(
     Path("projects/ega-reg-ii-5-knau/transcription/derived/61v-63r-first-reading.md"),
@@ -60,6 +63,13 @@ STATUS = {
 }
 
 
+EINGRIFFE = {
+    "possible_deletion_or_entry_flourish": "Streichung oder Zierstrich?",
+    "possible_cancellation_or_entry_mark": "Streichung oder Markierung des Eintrags?",
+    "overwriting_or_heavy_overlap": "Überschreibung oder starke Überlagerung?",
+}
+
+
 def table_cell(text: str) -> str:
     return text.replace("\\", "\\\\").replace("|", "\\|")
 
@@ -70,6 +80,10 @@ def reading_table(folio: str, ordered) -> list[str]:
         ref = row["line_ref"]
         reading = table_cell(row["diplomatic_reading"])
         status = STATUS[row["research_status"]]
+        # Der Befund gehört weder in den Wortlaut noch in die Lesungsvarianten.
+        for mark in row.get("source_phenomena", "").split("|"):
+            if mark in EINGRIFFE:
+                status += "<br>" + EINGRIFFE[mark]
         alternatives = table_cell(row["alternatives"])
         link = f"[{ref}](../first-reading/{folio}.tsv#L{number})"
         lines.append(f"| {link} | {reading} | {status} | {alternatives} |")

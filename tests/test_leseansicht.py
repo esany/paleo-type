@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from leseansicht import REG_II_4, REG_II_5, difference, render
+from leseansicht import REG_II_4, REG_II_5, difference, reading_table, render
 
 
 class LeseansichtTests(unittest.TestCase):
@@ -41,6 +41,35 @@ class LeseansichtTests(unittest.TestCase):
                         f"1\t308r-01\tA\t{status}\tA|{other}\n", encoding="utf-8")
                     self.assertIn(f"| [308r-01](../first-reading/308r.tsv#L2) | A | {label} "
                                   f"| A\\|{other} |", render(root, view))
+
+    def test_spur_und_wortlaut_bleiben_getrennt(self):
+        row = dict(line_ref="A", diplomatic_reading="wachs", research_status="working",
+                   alternatives="wachß|wachs")
+        for mark, hint in (
+            ("unclear_span", ""),
+            ("possible_deletion_or_entry_flourish", "<br>Streichung oder Zierstrich?"),
+            ("possible_cancellation_or_entry_mark", "<br>Streichung oder Markierung des Eintrags?"),
+            ("overwriting_or_heavy_overlap", "<br>Überschreibung oder starke Überlagerung?"),
+        ):
+            with self.subTest(mark=mark):
+                row["source_phenomena"] = "main_entry|" + mark
+                self.assertEqual(reading_table("306v", [(20, row)])[-1],
+                                 "| [A](../first-reading/306v.tsv#L20) | wachs | "
+                                 f"Arbeitslesung{hint} | wachß\\|wachs |")
+
+    def test_vergleich_uebertraegt_nur_den_belegten_anfang(self):
+        lines = (ROOT / REG_II_4.path).read_text(encoding="utf-8").splitlines()
+        for ref, hint in (("306v-19", "Streichung oder Zierstrich?"),
+                          ("307r-04", "Streichung oder Markierung des Eintrags?")):
+            matches = [line for line in lines if line.startswith(f"| [{ref}]")]
+            self.assertEqual(len(matches), 1)
+            self.assertIn(f"| Arbeitslesung<br>{hint} |", matches[0])
+        target, = (line for line in lines if line.startswith("| [307v-16]"))
+        self.assertIn("(../first-reading/307v.tsv#L17)", target)
+        self.assertIn("⟦unclear: p…⟧", target)
+        self.assertIn("| Offen |", target)
+        self.assertNotIn("paren", target)
+        self.assertNotIn("parem", target)
 
     def test_reg_ii_5_ist_aktuell(self):
         diff = difference(ROOT / REG_II_5.path, render(ROOT, REG_II_5))
