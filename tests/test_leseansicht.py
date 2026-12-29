@@ -16,6 +16,32 @@ class LeseansichtTests(unittest.TestCase):
         if diff:
             self.fail(diff)
 
+    def test_reg_ii_4_zeigt_auch_bei_glattem_text_die_restalternative(self):
+        view = (ROOT / REG_II_4.path).read_text(encoding="utf-8")
+        self.assertIn("## fol. 307r / image 668", view)
+        self.assertIn("| [307r-07](../first-reading/307r.tsv#L8) | Kirchhauß zů paren, "
+                      "| Arbeitslesung | paren\\|parem |", view)
+        self.assertEqual(117, sum(line.startswith("| [") for line in view.splitlines()))
+
+    def test_reg_ii_4_reagiert_auf_stand_und_alternative_im_lesetext(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            view = replace(REG_II_4, path=Path("derived/test.md"), folios=("308r",),
+                           crosswalk=Path("bilder.tsv"))
+            (root / view.crosswalk).write_text("archival_folio\texport_image\n308r\t670\n",
+                                                encoding="utf-8")
+            source = root / "first-reading/308r.tsv"
+            source.parent.mkdir()
+            for status, other, label in (("working", "B", "Arbeitslesung"),
+                                         ("unresolved", "B", "Offen"),
+                                         ("working", "C", "Arbeitslesung")):
+                with self.subTest(status=status, other=other):
+                    source.write_text(
+                        "reading_order\tline_ref\tdiplomatic_reading\tresearch_status\talternatives\n"
+                        f"1\t308r-01\tA\t{status}\tA|{other}\n", encoding="utf-8")
+                    self.assertIn(f"| [308r-01](../first-reading/308r.tsv#L2) | A | {label} "
+                                  f"| A\\|{other} |", render(root, view))
+
     def test_reg_ii_5_ist_aktuell(self):
         diff = difference(ROOT / REG_II_5.path, render(ROOT, REG_II_5))
         if diff:

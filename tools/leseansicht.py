@@ -24,16 +24,15 @@ class View:
 REG_II_4 = View(
     Path("projects/ega-reg-ii-4-bd-ii/transcription/derived/knau-fol306v-309r-first-reading.md"),
     ("306v", "307r", "307v", "308r", "308v", "309r"),
-    (
-        "# Derived diplomatic witness view — Reg. Ii 4 Knau, fol. 306v–309r\n"
-        "\n"
-        "> **Derived / non-canonical presentation.** Do not edit as transcription truth. The "
-        "canonical changing first-reading data are the six folio-local TSV files under "
-        "`transcription/first-reading/`; Project state remains in `STATUS.md`. This view is "
-        "generated deterministically by traversing the folio files in source order and emitting "
-        "only `line_ref` + `diplomatic_reading` in `reading_order`.\n"
-    ),
-    "**{line_ref}**  {diplomatic_reading}",
+    """# Knau · Reg. Ii 4, Band II
+
+Landesarchiv Thüringen – Hauptstaatsarchiv Weimar, Ernestinisches Gesamtarchiv, **Reg. Ii 4, Bd. II, Bl. 306v–309r** · [Projektstand](../../STATUS.md) · [Quellennachweis](../../source-uses.tsv)
+
+Die Zeilennummer führt zur [Transkription](../README.md), aus der diese Ansicht entsteht. **Beobachtet** gibt den erfassten Befund wieder. Eine **Arbeitslesung** bleibt vorläufig. **Offen** kann schon eine einzelne Stelle betreffen. Auch ein flüssig lesbarer Name kann mehrere Schreibweisen zulassen. Der senkrechte Strich trennt Alternativen. Ein leeres Feld bedeutet keine Gewissheit.
+
+Die Schreibung bleibt erhalten. `⟦unclear⟧` kennzeichnet unklare Schrift. Hinweise zu Kürzungen und Eingriffen stehen in der verlinkten Zeile. Beim Vergleich mit einer zweiten Handschrift gilt jede Lesung nur für ihren eigenen Textzeugen.
+""",
+    None,
     Path("corpus/source-data/THHSTAW-EGA-REG-II-4-BD-II-STAT-VIS-00000089/crosswalk.tsv"),
 )
 REG_II_5 = View(
@@ -112,7 +111,7 @@ def render(root: Path, view: View) -> str:
         sections.append("\n".join([heading, "", *lines]))
 
     if blobs:
-        sections.insert(0, "\n".join(["Source blobs used for this generation:", *blobs]))
+        sections.insert(0, "\n".join(["Dateistände der Transkriptionen (Git-Blobs)", *blobs]))
     return view.intro + "\n" + "\n\n".join(sections) + "\n"
 
 
