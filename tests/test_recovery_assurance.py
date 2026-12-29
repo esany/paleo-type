@@ -112,6 +112,26 @@ class KnauReadingTests(unittest.TestCase):
                 for line in lines:
                     self.assertNotRegex(line, r"currently[^.]*Zulage\?")
 
+    def test_one_correction_does_not_promote_its_neighbour(self):
+        base = REPO / "projects" / "ega-reg-ii-5-knau"
+        rows = read_tsv(base / "transcription/first-reading/62r.tsv")
+        for ref, status, token in (
+            ("62r-L12", "unresolved", "⟦unclear: grevendorff?⟧"),
+            ("62r-L18", "working", "⟦deletion: Knawe⟧"),
+        ):
+            matches = [row for row in rows if row["line_ref"] == ref]
+            self.assertEqual(len(matches), 1)
+            self.assertEqual(matches[0]["research_status"], status)
+            self.assertIn(token, matches[0]["diplomatic_reading"])
+        comparison = (REPO / "projects/ega-reg-ii-4-bd-ii/research"
+                      / "knau-fol306v-309r-controlled-collation.md")
+        lines = comparison.read_text(encoding="utf-8").splitlines()
+        pair = [line for line in lines if line.startswith("| G4-007 |")]
+        self.assertEqual(len(pair), 1)
+        self.assertIn("2026-09-08", pair[0])
+        self.assertIn("62r.tsv#L19", pair[0])
+        self.assertNotIn("deleted word at `62r-L18` remain unresolved", pair[0])
+
     def test_later_working_readings_reach_the_reader(self):
         base = REPO / "projects" / "ega-reg-ii-5-knau"
         rows = read_tsv(base / "transcription/first-reading/63r.tsv")
@@ -123,8 +143,9 @@ class KnauReadingTests(unittest.TestCase):
                 self.assertEqual(len(source), 1)
                 self.assertEqual(source[0]["research_status"], "working")
                 self.assertEqual(source[0]["diplomatic_reading"], text)
-                prefix = f"- `{ref}` "
-                self.assertEqual([line for line in view if line.startswith(prefix)], [prefix + text])
+                matches = [line for line in view if line.startswith(f"| [{ref}](")]
+                self.assertEqual(len(matches), 1)
+                self.assertIn(f"| {text} | Arbeitslesung |", matches[0])
 
 
 class HistoricalRecoveryAssuranceTests(unittest.TestCase):
