@@ -81,7 +81,7 @@ The current revalidation therefore compares **independently owned canonical witn
 | G4-009 | `308v-07`–`308v-17` | `62v-L08`–`62v-L19` | agreement + variant | Shared Wolff/pfarrer decree. Current Reg. Ii 5 preserves large unresolved spans; old #99 lexical descriptions not present in the current Reg. Ii 5 diplomatic owner are not promoted merely because they fit the parallel witness. |
 | G4-010 | `308v-18`–`308v-22` | `62v-L20`–`62v-L25` | agreement + variant | Shared lower decree ending with the independently legible Reg. Ii 5 `gebrauchen lassen`. Parallel wording suggests tests but supplies no automatic completion of the remaining Reg. Ii 5 spans. |
 | G4-011 | `308v-23`–`308v-25` | `63r-L01`–`63r-L03` | agreement + variant | The short closing householder/pfarrrecht decree corresponds at unit level. Reg. Ii 4 remains less resolved; Reg. Ii 5 written `acht pfennig` is not copied back into Reg. Ii 4. |
-| G4-012 | `309r-01`–`309r-05` | `63r-L04`–`63r-L11` | no secure correspondence established + structural divergence | Reg. Ii 4 has a heavily obscured/overwritten closing block with surviving `Greffendorff`, `wolff`, `hat`, `mit ...`, and `Anno`-like material. Reg. Ii 5 instead has a separate display heading `⟦unclear heading: Zulage?⟧` followed by a Knawe/pfarrer provision naming `Visitatores`, `Burgel`, `zehen gulden`, `agustini`, `pfingsten` and an `xlvij` sign sequence. No line/unit equivalence is forced between these materially different endings. |
+| G4-012 | `309r-01`–`309r-05` | `63r-L04`–`63r-L11` | no secure correspondence established + structural divergence | Reg. Ii 4 has a heavily obscured/overwritten closing block with surviving `Greffendorff`, `wolff`, `hat`, `mit ...`, and `Anno`-like material. The 2026-09-08 comparison recorded a separate Reg. Ii 5 display heading `⟦unclear heading: Zulage?⟧` followed by a Knawe/pfarrer provision naming `Visitatores`, `Burgel`, `zehen gulden`, `agustini`, `pfingsten` and an `xlvij` sign sequence. For the later working readings of L04 and L10 see [#123](../../ega-reg-ii-5-knau/STATUS.md#L94) and the [witness text](../../ega-reg-ii-5-knau/transcription/first-reading/63r.tsv#L5-L11). No line/unit equivalence is forced between these materially different endings. |
 
 ### 2026-09-13 #166 G4-008 paragraph-boundary refinement
 
@@ -100,7 +100,7 @@ This refinement does not import Reg. Ii 4 wording into Reg. Ii 5, change either 
 
 ### Correction of the historical #99 boundary description
 
-The independent Reg. Ii 5 first reading shows that historical `C99-011` was too coarse at the lower boundary. **Reg. Ii 5 `63r-L04` is not a demonstrated next-place heading.** It is a separate display heading, currently read only as `⟦unclear heading: Zulage?⟧`, and `63r-L05`–`63r-L11` continue with text explicitly concerning the pfarrer at Knawe.
+The independent Reg. Ii 5 first reading shows that historical `C99-011` was too coarse at the lower boundary. **Reg. Ii 5 `63r-L04` is not a demonstrated next-place heading.** It is a separate display heading, recorded on 2026-09-08 as `⟦unclear heading: Zulage?⟧` (see the later working reading linked in G4-012), and `63r-L05`–`63r-L11` continue with text explicitly concerning the pfarrer at Knawe.
 
 Accordingly:
 
@@ -119,7 +119,7 @@ Result:
 - Reg. Ii 5 surname-like spelling remains unresolved; Reg. Ii 4 `Greffendorff` is not imported;
 - the dense Reg. Ii 5 62v clause remains unresolved except for internally justified target-supported islands; #166 uses its secure functional frame without promoting unresolved lexical bodies;
 - no Reg. Ii 4 wording resolves Reg. Ii 5 cancellations, accounting signs or remaining 62r prose spans without adequate Reg. Ii 5 graphical support;
-- Reg. Ii 5 `agustini`, `pfingsten`, `xlvij` and the `Zulage?` heading are not converted into normalized dates/year/section identity by the comparison;
+- the Reg. Ii 5 forms cited in the 2026-09-08 comparison (`agustini`, `pfingsten`, `xlvij` and the `Zulage?` heading) are not converted into normalized dates/year/section identity by the comparison;
 - no current Reg. Ii 5 diplomatic row requires a comparison-driven change.
 
 ## Current controlled-collation consequences
@@ -127,7 +127,7 @@ Result:
 1. The witnesses show **selective/condensed textual correspondence with a substantial shared decree sequence**, demonstrated omissions and different physical segmentation elsewhere in the locus.
 2. Reg. Ii 5 omits as separate units substantial Reg. Ii 4 church-account/inventory and decree material near the beginning/middle of the locus.
 3. At G4-008, the two witnesses now support **two aligned adjacent decree pairs**, not one resegmented cross-folio unit; the earlier boundary-level `resegmentation` classification is superseded.
-4. The current independent Reg. Ii 5 representation also reveals a lower-boundary divergence that historical #99 did not adequately describe: the Reg. Ii 5 `Zulage?`/Knawe provision has no secure current counterpart in the obscured Reg. Ii 4 309r closing block.
+4. The current independent Reg. Ii 5 representation also reveals a lower-boundary divergence that historical #99 did not adequately describe: the Reg. Ii 5 provision at `63r-L04`–`63r-L11` has no secure current counterpart in the obscured Reg. Ii 4 309r closing block.
 5. Similarity does not establish verbatim copying, same hand, same date, direction of dependence or chronological priority.
 6. Physical line equivalence is unsafe; paragraph/decree-level mapping is appropriate where the transmissions support it, and `resegmentation` remains warranted only where the witnesses actually differ structurally (for example G4-006).
 7. No witness's unresolved diplomatic text is filled from the other witness without target-graph evidence.

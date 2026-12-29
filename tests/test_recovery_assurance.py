@@ -97,6 +97,20 @@ class G4008PropagationTests(unittest.TestCase):
 class KnauReadingTests(unittest.TestCase):
     """#123 updated the witness. The earlier G4 comparison is a different question."""
 
+    def test_dated_comparison_points_to_later_readings(self):
+        base = REPO / "projects" / "ega-reg-ii-4-bd-ii"
+        comparison = base / "research/knau-fol306v-309r-controlled-collation.md"
+        link = "ega-reg-ii-5-knau/transcription/first-reading/63r.tsv#L5-L11"
+        for path, marker in [(base / "STATUS.md", "The lower-boundary correction"),
+                             (comparison, "| G4-012 |")]:
+            with self.subTest(path=path):
+                lines = path.read_text(encoding="utf-8").splitlines()
+                selected = [line for line in lines if line.startswith(marker)]
+                self.assertEqual(len(selected), 1)
+                self.assertIn("2026-09-08", selected[0])
+                self.assertIn(link, selected[0])
+                self.assertFalse(any("currently" in line and "Zulage?" in line for line in lines))
+
     def test_later_working_readings_reach_the_reader(self):
         base = REPO / "projects" / "ega-reg-ii-5-knau"
         rows = read_tsv(base / "transcription/first-reading/63r.tsv")
