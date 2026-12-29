@@ -1,0 +1,5 @@
+interface:
+  display_name: "Methodenwahl für paleo-type"
+  short_description: "Auftrag und verfügbare Methoden abgleichen"
+policy:
+  allow_implicit_invocation: true

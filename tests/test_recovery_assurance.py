@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import csv
+import io
+import re
 import unittest
 from pathlib import Path
 
@@ -17,6 +19,254 @@ SOURCE_PROJECT_OWNER_ADMISSION = (
 def read_tsv(path: Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def evidence_links(line: str):
+    """Accept only flat prose, simple code spans and standalone evidence links."""
+    # Fail closed on other markup, including nested image labels and HTML.
+    token = re.compile(
+        r"`[^`]+`|(?<!\S)\[([^\[\]<>\\]+)\]\(([^()\s<>\\]+)\)"
+        r"|[^`\[\]<>!\\|]+"
+    )
+    links = []
+    pos = 0
+    while pos < len(line):
+        match = token.match(line, pos)
+        if not match:
+            return []
+        if match[1] is not None:
+            links.append((match[1], match[2]))
+        pos = match.end()
+    return links
+
+
+def physical_rows(text: str):
+    """Count every physical line before skipping blank rows."""
+    reader = csv.reader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+    header = next(reader)
+    for number, fields in enumerate(reader, 2):
+        if fields:
+            yield number, dict(zip(header, fields, strict=True))
+
+
+class G4008PropagationTests(unittest.TestCase):
+    """Compare reported addresses, without treating a transcription as an image check."""
+
+    project = REPO / "projects" / "ega-reg-ii-5-knau"
+
+    def setUp(self) -> None:
+        self.reg4 = REPO / "projects" / "ega-reg-ii-4-bd-ii"
+        self.owner = self.reg4 / "research/knau-fol306v-309r-controlled-collation.md"
+        rows = [line.split("|") for line in self.owner.read_text(encoding="utf-8").splitlines()
+                if line.startswith("| G4-008 |")]
+        self.assertEqual(len(rows), 1, "Expected one G4-008 comparison row")
+
+        def addresses(cell):
+            parts = cell.replace("`", "").split(" **and** ")
+            self.assertEqual(len(parts), 2, "Reassess the two-pair scope of #166")
+            result = []
+            for part in parts:
+                match = re.fullmatch(r"(\d+[rv])-L(\d+)–\1-L(\d+)", part.strip())
+                self.assertIsNotNone(match, part)
+                folio, first, last = match.groups()
+                self.assertLessEqual(int(first), int(last))
+                result.append(f"{folio}-L{first}–L{last}")
+            return result
+
+        self.expected = list(zip(addresses(rows[0][2]), addresses(rows[0][3])))
+        self.assertEqual(self.expected, [
+            ("308r-L19–L25", "62r-L19–L25"), ("308v-L01–L06", "62v-L01–L07")
+        ], "If comparison and consumers change together, reassess #166")
+        self.assertNotIn("resegmentation", rows[0][4])
+        control = [line.split("|")[4] for line in self.owner.read_text(encoding="utf-8").splitlines()
+                   if line.startswith("| G4-006 |")]
+        self.assertEqual(len(control), 1)
+        self.assertIn("resegmentation", control[0])
+        uses = [row for row in read_tsv(self.project / "source-uses.tsv")
+                if row["use_id"] == "USE-REGII4-00000089-TEXTUAL-COMPARISON"]
+        self.assertEqual(len(uses), 1)
+        self.notes = uses[0]["notes"]
+
+    def check_pairs(self, text: str, consumer: str) -> None:
+        pairs = re.findall(
+            r"Reg\. Ii 4 (\d+[rv]-L\d+–L\d+)(?: \(decree_\w+\))? ↔ "
+            r"Reg\. Ii 5 (\d+[rv]-L\d+–L\d+)(?= and Reg\. Ii 4 |[.;](?:\s|$)|$)", text.replace("`", "")
+        )
+        self.assertEqual(text.count("↔"), len(pairs), f"Unparsed pairing in {consumer}")
+        self.assertEqual(self.expected, pairs, f"G4-008 mismatch in {consumer}")
+
+    def test_consumers_follow_comparison(self) -> None:
+        self.assertIn("G4-008", self.notes)
+        self.check_pairs(self.notes, "source-uses.tsv")
+        status = (self.project / "STATUS.md").read_text(encoding="utf-8")
+        heading = "#166 refined G4-008 after source-side inspection:"
+        self.assertEqual(status.count(heading), 1)
+        section = status.split(heading, 1)[1].strip().split("\n\n", 1)[0]
+        self.check_pairs(section, "STATUS.md")
+
+    def check_target(self, link, project, span, region, text):
+        folio, first, last = re.fullmatch(r"(\d+[rv])-L(\d+)–L(\d+)", span).groups()
+        start, stop = int(first), int(last)
+        prefix = "-" if project == self.reg4 else "-L"
+        refs = [f"{folio}{prefix}{n:02d}" for n in range(start, stop + 1)]
+        label, link = link
+        self.assertEqual(label.strip("`"), f"{refs[0]}–{prefix[1:]}{last}")
+        path, fragment = link.split("#")
+        expected = project / "transcription/first-reading" / f"{folio}.tsv"
+        self.assertEqual((self.owner.parent / path).resolve(), expected.resolve())
+        lo, hi = map(int, re.fullmatch(r"L(\d+)-L(\d+)", fragment).groups())
+        # TSV starts with a header. Every physical row in this region must be linked.
+        actual = [(i, row["line_ref"]) for i, row in physical_rows(text)
+                  if row["region"] == region]
+        self.assertEqual(actual, list(zip(range(lo, hi + 1), refs)))
+        self.assertEqual(hi - lo + 1, len(refs))
+
+    def test_inactive_evidence_links(self):
+        for label in ("62r-L18", "`62v-L01–L07`", "308r-19–25"):
+            with self.subTest(label=label):
+                link = f"[{label}](leaf.tsv#L19)"
+                self.assertEqual(evidence_links("see " + link), [(label, "leaf.tsv#L19")])
+                for inactive in ("\\" + link, "!" + link, f"`{link}`",
+                                 f"`` {link} ``", f"<!-- {link} -->", f"![ {link} ](x.png)"):
+                    self.assertEqual(evidence_links("see " + inactive), [])
+
+    def test_comparison_reaches_both_witnesses(self):
+        text = self.owner.read_text(encoding="utf-8").split("### 2026-09-13 #166", 1)[1]
+        section = text.split("\n### ", 1)[0].splitlines()
+        for pair, regions in zip(self.expected, [("decree_h", "prose_3"), ("decree_i", "prose_1")]):
+            for project, span, region in zip([self.reg4, self.project], pair, regions):
+                with self.subTest(span=span):
+                    bullets = [line for line in section if f"`{span}`" in line]
+                    self.assertEqual(len(bullets), 1)
+                    self.assertTrue(bullets[0].startswith(
+                        "- Reg. Ii 4 " if project == self.reg4 else "- Reg. Ii 5 "))
+                    links = evidence_links(bullets[0])
+                    self.assertEqual(len(links), 1)
+                    folio = span.split("-")[0]
+                    path = project / "transcription/first-reading" / f"{folio}.tsv"
+                    data = path.read_text(encoding="utf-8")
+                    self.check_target(links[0], project, span, region, data)
+                    block = [(i, row["line_ref"]) for i, row in physical_rows(data)
+                             if row["region"] == region]
+                    # The end addresses alone miss a duplicated inner row.
+                    changed = data.replace(f"\t{block[1][1]}\t", f"\t{block[0][1]}\t", 1)
+                    with self.assertRaises(AssertionError):
+                        self.check_target(links[0], project, span, region, changed)
+                    # An empty line shifts the GitHub target without changing any record.
+                    for position, _ in block:
+                        lines = data.split("\n")
+                        lines.insert(position - 1, "")
+                        with self.subTest(blank_before=position), self.assertRaises(AssertionError):
+                            self.check_target(links[0], project, span, region, "\n".join(lines))
+
+    def test_invalid_range_suffix_is_not_ignored(self) -> None:
+        self.check_pairs(self.notes, "source-uses.tsv")
+        address = self.expected[1][1]
+        malformed = self.notes.replace(address, address + "–L08")
+        with self.assertRaisesRegex(AssertionError, "Unparsed pairing"):
+            self.check_pairs(malformed, "isolated control")
+
+    def test_changed_endpoint_with_unchanged_summary_is_detected(self) -> None:
+        self.check_pairs(self.notes, "source-uses.tsv")
+        address = self.expected[1][1]
+        self.assertEqual(self.notes.count(address), 1)
+        start, end = address.rsplit("L", 1)
+        changed = self.notes.replace(address, f"{start}L{int(end) + 1:02d}")
+        self.assertIn("two aligned adjacent decree pairs", changed)
+        self.assertIn("former boundary-level `resegmentation` label is superseded", changed)
+        with self.assertRaisesRegex(AssertionError, "G4-008 mismatch"):
+            self.check_pairs(changed, "isolated control")
+
+
+class KnauReadingTests(unittest.TestCase):
+    """#123 updated the witness. The earlier G4 comparison is a different question."""
+
+    def test_dated_comparison_points_to_later_readings(self):
+        base = REPO / "projects" / "ega-reg-ii-4-bd-ii"
+        comparison = base / "research/knau-fol306v-309r-controlled-collation.md"
+        link = "ega-reg-ii-5-knau/transcription/first-reading/63r.tsv#L5-L11"
+        for path, marker in [(base / "STATUS.md", "The lower-boundary correction"),
+                             (comparison, "| G4-012 |")]:
+            with self.subTest(path=path):
+                lines = path.read_text(encoding="utf-8").splitlines()
+                selected = [line for line in lines if line.startswith(marker)]
+                self.assertEqual(len(selected), 1)
+                self.assertIn("2026-09-08", selected[0])
+                self.assertIn(link, selected[0])
+                for line in lines:
+                    self.assertNotRegex(line, r"currently[^.]*Zulage\?")
+
+        closing = [row["line_ref"] for row in read_tsv(base / "transcription/first-reading/309r.tsv")]
+        boundary = f"`{closing[0]}`–`{closing[-1]}`"
+        for path in (comparison, base / "STATUS.md"):
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(boundary, text)
+            self.assertNotIn("`309r-L05`", text)
+
+    def test_one_correction_does_not_promote_its_neighbour(self):
+        base = REPO / "projects" / "ega-reg-ii-5-knau"
+        rows = read_tsv(base / "transcription/first-reading/62r.tsv")
+        for ref, status, token in (
+            ("62r-L12", "unresolved", "⟦unclear: grevendorff?⟧"),
+            ("62r-L18", "working", "⟦deletion: Knawe⟧"),
+        ):
+            matches = [row for row in rows if row["line_ref"] == ref]
+            self.assertEqual(len(matches), 1)
+            self.assertEqual(matches[0]["research_status"], status)
+            self.assertIn(token, matches[0]["diplomatic_reading"])
+        comparison = (REPO / "projects/ega-reg-ii-4-bd-ii/research"
+                      / "knau-fol306v-309r-controlled-collation.md")
+        lines = comparison.read_text(encoding="utf-8").splitlines()
+        pair = [line for line in lines if line.startswith("| G4-007 |")]
+        self.assertEqual(len(pair), 1)
+        self.assertIn("2026-09-08", pair[0])
+        witness = REPO / "projects/ega-reg-ii-4-bd-ii/transcription/first-reading/308r.tsv"
+        reg4 = [row["line_ref"] for row in read_tsv(witness) if row["region"] == "decree_g"]
+        reg5 = [row["line_ref"] for row in rows if row["region"] == "prose_2"]
+        self.assertEqual(reg4, [f"308r-{i:02d}" for i in range(11, 19)])
+        self.assertEqual(reg5, [f"62r-L{i:02d}" for i in range(12, 19)])
+
+        def comparison_cell(line):
+            cells = line.split("|")
+            self.assertEqual(len(cells), 7)
+            self.assertEqual((cells[0], cells[-1]), ("", ""))
+            for column, refs in ((2, reg4), (3, reg5)):
+                self.assertEqual(cells[column].strip(), f"`{refs[0]}`–`{refs[-1]}`")
+            return cells[5]
+
+        note = comparison_cell(pair[0])
+        for before, after in (("308r-18", "308r-17"), ("62r-L18", "62r-L17")):
+            # Leave the individual link intact while shortening the comparison range.
+            with self.subTest(end=before), self.assertRaises(AssertionError):
+                comparison_cell(pair[0].replace(f"`{before}`", f"`{after}`", 1))
+        with self.assertRaises(AssertionError):
+            comparison_cell(pair[0].replace("[62r-L18]", "|[62r-L18]", 1))
+        targets = [url for label, url in evidence_links(note) if label == "62r-L18"]
+        self.assertEqual(len(targets), 1)
+        target = re.fullmatch(r"([^#]+)#L(\d+)", targets[0])
+        self.assertIsNotNone(target)
+        path, number = target.groups()
+        self.assertEqual((comparison.parent / path).resolve(),
+                         (base / "transcription/first-reading/62r.tsv").resolve())
+        source = (comparison.parent / path).read_text(encoding="utf-8")
+        self.assertEqual([i for i, row in physical_rows(source) if row["line_ref"] == "62r-L18"],
+                         [int(number)])
+        self.assertNotIn("deleted word at `62r-L18` remain unresolved", pair[0])
+
+    def test_later_working_readings_reach_the_reader(self):
+        base = REPO / "projects" / "ega-reg-ii-5-knau"
+        rows = read_tsv(base / "transcription/first-reading/63r.tsv")
+        view = (base / "transcription/derived/61v-63r-first-reading.md").read_text(
+            encoding="utf-8").splitlines()
+        for ref, text in [("63r-L04", "Zulage"), ("63r-L10", "agustini / des xxxij Jhars damit")]:
+            with self.subTest(ref=ref):
+                source = [r for r in rows if r["line_ref"] == ref]
+                self.assertEqual(len(source), 1)
+                self.assertEqual(source[0]["research_status"], "working")
+                self.assertEqual(source[0]["diplomatic_reading"], text)
+                matches = [line for line in view if line.startswith(f"| [{ref}](")]
+                self.assertEqual(len(matches), 1)
+                self.assertIn(f"| {text} | Arbeitslesung |", matches[0])
 
 
 class HistoricalRecoveryAssuranceTests(unittest.TestCase):

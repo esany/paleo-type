@@ -143,4 +143,5 @@ Wenn du eingreifen musstest, weil die Arbeit in die falsche Richtung lief, setze
 | Deine wörtlichen Aussagen (O-Töne) | [`docs/o-toene.md`](docs/o-toene.md) |
 | Aufträge | offene Issues mit `an:chatgpt` / `an:claude` |
 | Offene Entscheidungen für dich | offene Issues mit `an:mensch` |
+| Methoden bei Arbeitsbeginn oder Wechsel auswählen | [Eignung prüfen](.agents/skills/methodenwahl/SKILL.md) · Die Auswahl startet keine Pocock-Methode. |
 | Optional aufgerufene Methoden für Softwarearbeit | [Pocock-Skills mit Beispiel und Grenzen](.agents/README.md) |
