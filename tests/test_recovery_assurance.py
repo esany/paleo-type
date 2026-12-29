@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import io
 import re
 import unittest
 from pathlib import Path
@@ -18,6 +19,13 @@ SOURCE_PROJECT_OWNER_ADMISSION = (
 def read_tsv(path: Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def physical_rows(text: str):
+    """Keep the original file positions even when DictReader skips blank lines."""
+    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+    for row in reader:
+        yield reader.line_num, row
 
 
 class G4008PropagationTests(unittest.TestCase):
@@ -75,7 +83,7 @@ class G4008PropagationTests(unittest.TestCase):
         section = status.split(heading, 1)[1].strip().split("\n\n", 1)[0]
         self.check_pairs(section, "STATUS.md")
 
-    def check_target(self, link, project, span, region, rows):
+    def check_target(self, link, project, span, region, text):
         folio, first, last = re.fullmatch(r"(\d+[rv])-L(\d+)–L(\d+)", span).groups()
         start, stop = int(first), int(last)
         prefix = "-" if project == self.reg4 else "-L"
@@ -87,7 +95,7 @@ class G4008PropagationTests(unittest.TestCase):
         self.assertEqual((self.owner.parent / path).resolve(), expected.resolve())
         lo, hi = map(int, re.fullmatch(r"L(\d+)-L(\d+)", fragment).groups())
         # TSV starts with a header. Every physical row in this region must be linked.
-        actual = [(i, row["line_ref"]) for i, row in enumerate(rows, 2)
+        actual = [(i, row["line_ref"]) for i, row in physical_rows(text)
                   if row["region"] == region]
         self.assertEqual(actual, list(zip(range(lo, hi + 1), refs)))
         self.assertEqual(hi - lo + 1, len(refs))
@@ -102,14 +110,20 @@ class G4008PropagationTests(unittest.TestCase):
                              for link in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", line)]
                     self.assertEqual(len(links), 1)
                     folio = span.split("-")[0]
-                    rows = read_tsv(project / "transcription/first-reading" / f"{folio}.tsv")
-                    self.check_target(links[0], project, span, region, rows)
-                    # A displaced inner row survives a check of the two ends alone.
-                    changed = [dict(row) for row in rows]
-                    block = [row for row in changed if row["region"] == region]
-                    block[1]["line_ref"] = block[0]["line_ref"]
+                    path = project / "transcription/first-reading" / f"{folio}.tsv"
+                    data = path.read_text(encoding="utf-8")
+                    self.check_target(links[0], project, span, region, data)
+                    block = [(i, row["line_ref"]) for i, row in physical_rows(data)
+                             if row["region"] == region]
+                    # The end addresses alone miss a duplicated inner row.
+                    changed = data.replace(f"\t{block[1][1]}\t", f"\t{block[0][1]}\t", 1)
                     with self.assertRaises(AssertionError):
                         self.check_target(links[0], project, span, region, changed)
+                    # An empty line shifts the GitHub target without changing any record.
+                    lines = data.split("\n")
+                    lines.insert(block[2][0] - 1, "")
+                    with self.assertRaises(AssertionError):
+                        self.check_target(links[0], project, span, region, "\n".join(lines))
 
     def test_invalid_range_suffix_is_not_ignored(self) -> None:
         self.check_pairs(self.notes, "source-uses.tsv")
@@ -182,7 +196,8 @@ class KnauReadingTests(unittest.TestCase):
         path, number = target.groups()
         self.assertEqual((comparison.parent / path).resolve(),
                          (base / "transcription/first-reading/62r.tsv").resolve())
-        self.assertEqual([i for i, row in enumerate(rows, 2) if row["line_ref"] == "62r-L18"],
+        source = (comparison.parent / path).read_text(encoding="utf-8")
+        self.assertEqual([i for i, row in physical_rows(source) if row["line_ref"] == "62r-L18"],
                          [int(number)])
         self.assertNotIn("deleted word at `62r-L18` remain unresolved", pair[0])
 
