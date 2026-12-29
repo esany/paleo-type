@@ -92,16 +92,25 @@ export function skillReader(epoch, gitBlob) {
                           path === prefix + "methodenwahl/SKILL.md";
         const request = async () => {
           guard(binding);
-          const file = await fetchFull({ repository_full_name: repo, ref: commit, path });
+          let file;
+          try {
+            file = await fetchFull({ repository_full_name: repo, ref: commit, path });
+          } catch (error) {
+            // A denied read invalidates cached answers in this access context too.
+            close();
+            throw error;
+          }
           guard(binding);
-          if (file.sha !== sha || file.encoding !== "utf-8" ||
+          if (!file || file.sha !== sha || file.encoding !== "utf-8" ||
               ![undefined, false].includes(file.git_lfs_pointer) ||
               file.display_url !== "https://github.com/" + repo + "/blob/" + commit + "/" + path ||
               typeof file.content !== "string" || file.truncated ||
               file.content.startsWith("version https://git-lfs.github.com/spec/") ||
               encodeURIComponent(file.content).replace(/%../g, "x").length !== size ||
-              gitBlob(file.content) !== sha)
+              gitBlob(file.content) !== sha) {
+            close();
             throw Error("unverified file: " + path);
+          }
           return file.content;
         };
         // A mandatory read does not replace another caller's pending response.

@@ -54,14 +54,21 @@ assert.ok(same.reused && same.commit === "b".repeat(40));
 assert.equal((await next(rule, fetchFull)).content, files.get(rule) + "\n");
 assert.equal(calls, 7);
 await assert.rejects(next("AGENTS.md", fetchFull), /outside/);
-await assert.rejects(next(doc, () => { throw Error("blocked"); }, { fresh: true }), /blocked/);
+const denied = skillReader(() => epoch, blob);
+const previouslyAllowed = denied.bind(snapshot());
+await previouslyAllowed(doc, fetchFull);
+await assert.rejects(previouslyAllowed(rule, () => { throw Error("blocked"); }), /blocked/);
+await assert.rejects(previouslyAllowed(doc, fetchFull), /expired/);
+assert.throws(() => denied.bind(snapshot()), /expired reader/);
 for (const bad of [{ sha: "f".repeat(40) }, { display_url: "other" }, { git_lfs_pointer: true },
                    { git_lfs_pointer: null }, { truncated: true },
                    { content: "X" + files.get(doc).slice(1) }, { encoding: "base64" }]) {
   const response = async args => ({ ...await fetchFull(args), ...bad });
-  await assert.rejects(next(doc, response), /unverified file/);
+  const isolated = skillReader(() => epoch, blob).bind(snapshot("b"));
+  await assert.rejects(isolated(doc, response), /unverified file/);
+  await assert.rejects(isolated(rule, fetchFull), /expired/);
 }
-assert.equal((await next(doc, fetchFull)).reused, false);
+assert.equal((await next(doc, fetchFull)).reused, true);
 const pending = next(rule, fetchFull, { fresh: true });
 bind(snapshot());
 await assert.rejects(pending, /expired/);
