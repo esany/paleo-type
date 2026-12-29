@@ -21,6 +21,11 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
+def evidence_links(line: str):
+    """Match the standalone inline links used in the two comparison passages."""
+    return re.findall(r"(?<!\S)\[([^\[\]]+)\]\(([^()\s]+)\)", line)
+
+
 def physical_rows(text: str):
     """Count every physical line before skipping blank rows."""
     reader = csv.reader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
@@ -102,6 +107,14 @@ class G4008PropagationTests(unittest.TestCase):
         self.assertEqual(actual, list(zip(range(lo, hi + 1), refs)))
         self.assertEqual(hi - lo + 1, len(refs))
 
+    def test_inactive_evidence_links(self):
+        for label in ("62r-L18", "`62v-L01–L07`", "308r-19–25"):
+            with self.subTest(label=label):
+                link = f"[{label}](leaf.tsv#L19)"
+                self.assertEqual(evidence_links("see " + link), [(label, "leaf.tsv#L19")])
+                for inactive in ("\\" + link, "!" + link, f"`{link}`"):
+                    self.assertEqual(evidence_links("see " + inactive), [])
+
     def test_comparison_reaches_both_witnesses(self):
         text = self.owner.read_text(encoding="utf-8").split("### 2026-09-13 #166", 1)[1]
         section = text.split("\n### ", 1)[0].splitlines()
@@ -109,7 +122,7 @@ class G4008PropagationTests(unittest.TestCase):
             for project, span, region in zip([self.reg4, self.project], pair, regions):
                 with self.subTest(span=span):
                     links = [link for line in section if f"`{span}`" in line
-                             for link in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", line)]
+                             for link in evidence_links(line)]
                     self.assertEqual(len(links), 1)
                     folio = span.split("-")[0]
                     path = project / "transcription/first-reading" / f"{folio}.tsv"
@@ -194,7 +207,9 @@ class KnauReadingTests(unittest.TestCase):
         block = [row["line_ref"] for row in read_tsv(witness) if row["region"] == "decree_g"]
         self.assertTrue(block)
         self.assertEqual(endpoints, [block[0], block[-1]])
-        target = re.search(r"\[62r-L18\]\(([^)]+)#L(\d+)\)", pair[0])
+        targets = [url for label, url in evidence_links(pair[0]) if label == "62r-L18"]
+        self.assertEqual(len(targets), 1)
+        target = re.fullmatch(r"([^#]+)#L(\d+)", targets[0])
         self.assertIsNotNone(target)
         path, number = target.groups()
         self.assertEqual((comparison.parent / path).resolve(),
