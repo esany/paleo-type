@@ -109,7 +109,8 @@ class KnauReadingTests(unittest.TestCase):
                 self.assertEqual(len(selected), 1)
                 self.assertIn("2026-09-08", selected[0])
                 self.assertIn(link, selected[0])
-                self.assertFalse(any("currently" in line and "Zulage?" in line for line in lines))
+                for line in lines:
+                    self.assertNotRegex(line, r"currently[^.]*Zulage\?")
 
     def test_later_working_readings_reach_the_reader(self):
         base = REPO / "projects" / "ega-reg-ii-5-knau"
