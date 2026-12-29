@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import re
 import unittest
 from pathlib import Path
 
@@ -17,6 +18,65 @@ SOURCE_PROJECT_OWNER_ADMISSION = (
 def read_tsv(path: Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
+
+
+class G4008PropagationTests(unittest.TestCase):
+    """Compare reported addresses, without treating a transcription as an image check."""
+
+    project = REPO / "projects" / "ega-reg-ii-5-knau"
+
+    def setUp(self) -> None:
+        owner = (REPO / "projects" / "ega-reg-ii-4-bd-ii" / "research"
+                 / "knau-fol306v-309r-controlled-collation.md")
+        rows = [line.split("|") for line in owner.read_text(encoding="utf-8").splitlines()
+                if line.startswith("| G4-008 |")]
+        self.assertEqual(len(rows), 1, "Expected one G4-008 comparison row")
+
+        def addresses(cell):
+            parts = cell.replace("`", "").split(" **and** ")
+            self.assertEqual(len(parts), 2, "Reassess the two-pair scope of #166")
+            result = []
+            for part in parts:
+                match = re.fullmatch(r"(\d+[rv])-L(\d+)–\1-L(\d+)", part.strip())
+                self.assertIsNotNone(match, part)
+                folio, first, last = match.groups()
+                self.assertLessEqual(int(first), int(last))
+                result.append(f"{folio}-L{first}–L{last}")
+            return result
+
+        self.expected = list(zip(addresses(rows[0][2]), addresses(rows[0][3])))
+        uses = [row for row in read_tsv(self.project / "source-uses.tsv")
+                if row["use_id"] == "USE-REGII4-00000089-TEXTUAL-COMPARISON"]
+        self.assertEqual(len(uses), 1)
+        self.notes = uses[0]["notes"]
+
+    def check_pairs(self, text: str, consumer: str) -> None:
+        pairs = re.findall(
+            r"Reg\. Ii 4 (\d+[rv]-L\d+–L\d+)(?: \(decree_\w+\))? ↔ "
+            r"Reg\. Ii 5 (\d+[rv]-L\d+–L\d+)", text.replace("`", "")
+        )
+        self.assertEqual(text.count("↔"), len(pairs), f"Unparsed pairing in {consumer}")
+        self.assertEqual(self.expected, pairs, f"G4-008 mismatch in {consumer}")
+
+    def test_consumers_follow_comparison(self) -> None:
+        self.assertIn("G4-008", self.notes)
+        self.check_pairs(self.notes, "source-uses.tsv")
+        status = (self.project / "STATUS.md").read_text(encoding="utf-8")
+        heading = "#166 refined G4-008 after source-side inspection:"
+        self.assertEqual(status.count(heading), 1)
+        section = status.split(heading, 1)[1].strip().split("\n\n", 1)[0]
+        self.check_pairs(section, "STATUS.md")
+
+    def test_changed_endpoint_with_unchanged_summary_is_detected(self) -> None:
+        self.check_pairs(self.notes, "source-uses.tsv")
+        address = self.expected[1][1]
+        self.assertEqual(self.notes.count(address), 1)
+        start, end = address.rsplit("L", 1)
+        changed = self.notes.replace(address, f"{start}L{int(end) + 1:02d}")
+        self.assertIn("two aligned adjacent decree pairs", changed)
+        self.assertIn("former boundary-level `resegmentation` label is superseded", changed)
+        with self.assertRaisesRegex(AssertionError, "G4-008 mismatch"):
+            self.check_pairs(changed, "isolated control")
 
 
 class HistoricalRecoveryAssuranceTests(unittest.TestCase):
