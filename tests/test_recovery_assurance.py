@@ -22,8 +22,12 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
 
 
 def evidence_links(line: str):
-    """Match the standalone inline links used in the two comparison passages."""
-    return re.findall(r"(?<!\S)\[([^\[\]]+)\]\(([^()\s]+)\)", line)
+    """Match standalone links in the comparison, skipping inline comments and code."""
+    token = re.compile(
+        r"<!--.*?(?:-->|$)|(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)"
+        r"|(?<!\S)\[([^\[\]]+)\]\(([^()\s]+)\)"
+    )
+    return [(m[2], m[3]) for m in token.finditer(line) if m[2] is not None]
 
 
 def physical_rows(text: str):
@@ -112,7 +116,8 @@ class G4008PropagationTests(unittest.TestCase):
             with self.subTest(label=label):
                 link = f"[{label}](leaf.tsv#L19)"
                 self.assertEqual(evidence_links("see " + link), [(label, "leaf.tsv#L19")])
-                for inactive in ("\\" + link, "!" + link, f"`{link}`"):
+                for inactive in ("\\" + link, "!" + link, f"`{link}`",
+                                 f"`` {link} ``", f"<!-- {link} -->"):
                     self.assertEqual(evidence_links("see " + inactive), [])
 
     def test_comparison_reaches_both_witnesses(self):
@@ -202,11 +207,22 @@ class KnauReadingTests(unittest.TestCase):
         pair = [line for line in lines if line.startswith("| G4-007 |")]
         self.assertEqual(len(pair), 1)
         self.assertIn("2026-09-08", pair[0])
-        endpoints = re.findall(r"`([^`]+)`", pair[0].split("|")[2])
         witness = REPO / "projects/ega-reg-ii-4-bd-ii/transcription/first-reading/308r.tsv"
-        block = [row["line_ref"] for row in read_tsv(witness) if row["region"] == "decree_g"]
-        self.assertTrue(block)
-        self.assertEqual(endpoints, [block[0], block[-1]])
+        reg4 = [row["line_ref"] for row in read_tsv(witness) if row["region"] == "decree_g"]
+        reg5 = [row["line_ref"] for row in rows if row["region"] == "prose_2"]
+        self.assertEqual(reg4, [f"308r-{i:02d}" for i in range(11, 19)])
+        self.assertEqual(reg5, [f"62r-L{i:02d}" for i in range(12, 19)])
+
+        def check_ranges(line):
+            cells = line.split("|")
+            for column, refs in ((2, reg4), (3, reg5)):
+                self.assertEqual(cells[column].strip(), f"`{refs[0]}`–`{refs[-1]}`")
+
+        check_ranges(pair[0])
+        for before, after in (("308r-18", "308r-17"), ("62r-L18", "62r-L17")):
+            # Leave the individual link intact while shortening the comparison range.
+            with self.subTest(end=before), self.assertRaises(AssertionError):
+                check_ranges(pair[0].replace(f"`{before}`", f"`{after}`", 1))
         targets = [url for label, url in evidence_links(pair[0]) if label == "62r-L18"]
         self.assertEqual(len(targets), 1)
         target = re.fullmatch(r"([^#]+)#L(\d+)", targets[0])
