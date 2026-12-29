@@ -94,6 +94,13 @@ class PocockSkillsTest(unittest.TestCase):
                 self.assertTrue(linked(source, target))
         self.assertFalse(linked(guide, guide.parent / "missing/SKILL.md"))
 
+    def test_claude_uses_the_same_project_skills_and_rules(self):
+        bridge = ROOT / ".claude/skills"
+        self.assertTrue(bridge.is_symlink())
+        self.assertEqual(bridge.readlink().as_posix(), "../.agents/skills")
+        self.assertEqual(bridge.resolve(strict=True), (AGENTS / "skills").resolve(strict=True))
+        self.assertEqual((ROOT / "CLAUDE.md").read_text(encoding="utf-8").strip(), "@AGENTS.md")
+
     def test_local_routes_are_separate(self):
         root = AGENTS / "skills"
         names = {r["path"].split("/")[0] for r in inventory()}

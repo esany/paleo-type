@@ -34,6 +34,22 @@ Beispiel für einen ausdrücklich begrenzten Aufruf im Chat
 
 Wenn der Host den Skill nicht anbietet, die verlinkte SKILL.md über GitHub lesen. Diese Installation ist eine projektspezifische Adaption. Die Texte sind teilweise gekürzt und für die vorhandenen Zuständigkeiten neu gefasst. Setup prüft nur, Wizard begleitet manuelle Schritte im Gespräch. Shell-Vorlagen, Zugangsdaten, lokales Git, automatische Delegation und fremde Ablagestrukturen entfallen. Kein automatisches Update. Bei einem Upgrade Manifest und Methoden gegen den verlinkten Commit vergleichen und die Anpassungen erneut prüfen.
 
+## GitHub-Abrufe bei der Methodenwahl
+
+[Leser](../tools/skill_reads.mjs) und [Gegenproben](../tests/skill_reads.mjs) präzisieren die [Verbraucherprobe](https://github.com/esany/paleo-type/tree/536fdde0caabe1c5a265640b66bc813d155d193d). Nur aus einer unabhängig geprüften Fassung in einen zugelassenen Host einbinden. Niemals Code des Prüfgegenstands zur eigenen Freigabe ausführen. Bis zur Einbindung über den autorisierten Connector dieselben Prüfungen von Hand vornehmen.
+
+1. Für diesen Auftrag die Pflichtlektüre und aktuelle Zugriffsrechte klären. Der Host liefert `epoch()` mit demselben Symbol nur innerhalb einer gültigen Berechtigung für Auftrag, Rolle, Host und Generation. Bei Entzug sofort ungültig machen, bei Wechsel ein neues Symbol ausgeben. `gitBlob(text)` liefert synchron die Git-Blob-ID der vollständigen UTF-8-Bytes. Der Host besitzt beide Funktionen.
+2. Einmal `const {bind, close} = skillReader(epoch, gitBlob)` anlegen. Pro frisch bestätigtem Stand den vollständigen GitHub-Baum `git/trees/<commit>?recursive=1` prüfen. Einen bereits für die Pflichtprüfung geladenen gültigen Baum am selben Commit mitverwenden. Vor einer neuen Revision immer neu binden. Bei Fehler oder Zugriffsverlust den Leser schließen.
+3. `const read = bind({repo, commit, result, inventory})` erhält die vollständige Baumantwort und die am Stand bestätigte [Solltabelle](pocock.tsv) mit `sha` und `content`. Die 27 Methoden müssen mit dem Katalog übereinstimmen. Hinzu kommen `methodenwahl` und `savesax`. Abweichungen vor einer Verwendung klären.
+4. `await read(path, fetchFull)` nur bei Bedarf. Der Adapter liefert die strukturierte Antwort von `fetch_file` ohne Zeilenbegrenzung. Gleichzeitige optionale Abrufe teilen sich einen Aufruf. Pflichtlektüre mit `{fresh: true}`, Auswahlhilfe und Router stets frisch. Der Abruf erteilt keine Aufruferlaubnis. Bei Übergabe, Rollen- oder Rechtewechsel `close()` aufrufen. Keine Wiederverwendung von Live-Entscheidungen.
+5. Für Vergleiche je Stand die Pflicht-, Baum- und Dateiabrufe getrennt zählen, einschließlich Fehlversuchen. Nutzbytes, Belege und Entscheidungen abgleichen. Ein zusätzlicher Vollbaum kann die Einsparung weniger Anleitungen aufheben. Ergebnisse gehören zur [Wirkungsprüfung](../engineering/evidence/audits/bug-intent-root-cause-wirknetz-plan-fit-audit-2026-10-07.md#abnahme-des-arbeitswegs).
+
+## Zielhosts
+
+Codex liest `.agents/skills`. Claude Code erreicht dieselben Dateien über [den relativen Verweis](../.claude/skills) und die Regeln über [CLAUDE.md](../CLAUDE.md). Bei einem gleichnamigen eingebauten Befehl die Herkunft prüfen. Pro Projektpfad Namen, Pfade, Rechte und Ladefehler mit dem aktiven Katalog vergleichen. Die Sichtbarkeit im Katalog belegt noch keine Anwendung.
+
+## Methoden
+
 | Skill | Einsatz |
 |---|---|
 | [ask-matt](skills/ask-matt/SKILL.md) | Find the right skill or workflow |
