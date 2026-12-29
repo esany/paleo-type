@@ -28,6 +28,21 @@ Beispiel für einen ausdrücklich begrenzten Aufruf im Chat
 
 Wenn der Host den Skill nicht anbietet, die verlinkte SKILL.md über GitHub lesen. Diese Installation ist eine projektspezifische Adaption. Die Texte sind teilweise gekürzt und für die vorhandenen Zuständigkeiten neu gefasst. Setup prüft nur, Wizard begleitet manuelle Schritte im Gespräch. Shell-Vorlagen, Zugangsdaten, lokales Git, automatische Delegation und fremde Ablagestrukturen entfallen. Kein automatisches Update. Bei einem Upgrade Manifest und Methoden gegen den verlinkten Commit vergleichen und die Anpassungen erneut prüfen.
 
+## GitHub-Abrufe bei der Methodenwahl
+
+[Connector-Leser](../tools/skill_reads.mjs) · [Gegenproben](../tests/skill_reads.mjs). Ohne geprüfte Hosteinbindung dieselben Schritte manuell anwenden. Keinen Code aus dem Prüfgegenstand laden und ausführen.
+
+| Schritt | Bindung und Grenze |
+|---|---|
+| Auswahl | Pflichtlektüre frisch lesen, Host und Auftrag prüfen. Soll aus der Tabelle unten und den projektlokalen Ergänzungen (einschließlich `savesax`). Bei Abweichung betroffene Methode klären. |
+| Bestand | Pro Auftrag und Zugriffskontext einmal `bind = skillReader()`. Je bestätigter Revision einen vollständigen Baum über `git/trees/<commit>?recursive=1` abrufen. `read = bind({repo, commit, result, expected})` erhält die Antwort und die Sollnamen. |
+| Bedarf | Nur einschlägige Anleitungen, Richtlinien und benötigte Hilfen mit `await read(path, fetchFull)` laden. `fetchFull` liefert die strukturierte GitHub-Antwort von `fetch_file` ohne Zeilenbegrenzung. Gleiche laufende Abrufe teilen. Pflichtabrufe mit `{fresh: true}`, Router immer frisch. |
+| Wechsel | Bei jeder Revision erneut binden. Bei Rechte-, Rollen-, Host- oder Auftragswechsel und Übergabe Leser verwerfen. Ein Treffer liefert nur Dateitext. Auswahl, Freigaben, Live-Daten und Nachweise separat prüfen. |
+
+**Messprobe** · Je zweimal [Ausgangsstand](https://github.com/esany/paleo-type/tree/4826c0c256253a6496da0d5bbd68f50d8d73a728) und [Folgestand](https://github.com/esany/paleo-type/tree/2ada7f5915c26243550af3053abbcb2ed3f2e63b). Unter `skills/` jeweils `tdd/SKILL.md`, `tdd/agents/openai.yaml`, `savesax/agents/openai.yaml` lesen. Nur die TDD-Anleitung ändert sich. Soll bei gleicher Pfad-, Commit- und Blobzuordnung **3 + 0 + 1 + 0** Dateiabrufe statt 12. Baum und Pflichtlektüre getrennt zählen. Jede ausgelassene Änderung widerlegt den Gewinn.
+
+## Methoden
+
 | Skill | Einsatz |
 |---|---|
 | [ask-matt](skills/ask-matt/SKILL.md) | Find the right skill or workflow |

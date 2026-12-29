@@ -1,7 +1,7 @@
 """S0 (#353): label-only evidence freeze and honest derived measures."""
 import os
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from tools import metrics
 
@@ -75,19 +75,49 @@ class EvidenceFreezeTests(unittest.TestCase):
         ]
         self.assertEqual(metrics.rescue_counts(items), {"Issues": 0, "Pull Requests": 0})
 
-    def test_no_api_means_not_verified_not_zero(self):
-        with patch.dict(os.environ, {"GITHUB_REPOSITORY": "", "GITHUB_TOKEN": ""}):
-            counts, note = metrics.live_rescue_counts()
-        self.assertIsNone(counts)
-        self.assertIn("Keine authentifizierte GitHub-API", note)
+    def test_one_history_read_per_report_and_no_cross_event_reuse(self):
+        labels = [{"name": "Technik"}, {"name": metrics.RESCUE_LABEL}]
+        rows = [
+            {"state": "open", "labels": labels},
+            {"state": "closed", "labels": labels},
+            {"state": "open", "pull_request": {}, "labels": labels},
+        ]
         with (
             patch.object(metrics, "tracked_text_sizes", return_value=({"engineering": 12, "projects": 6}, 0)),
-            patch.object(metrics, "live_issue_counts", return_value=({"Forschung": 0, "Technik": 0, "Verfahren": 0, "Unklassifiziert": 0}, "Test")),
-            patch.object(metrics, "live_rescue_counts", return_value=(None, note)),
+            patch.object(metrics, "fetch_issues", side_effect=[(rows, "ok"), ([], "ok")]) as fetch,
+        ):
+            first = metrics.report(None)
+            self.assertEqual(fetch.call_args_list, [call("all")])
+            self.assertIn("- Technik: 1", first)
+            self.assertIn("- Gesamt: 3", first)
+            self.assertIn("- Technik: 0", metrics.report(None))
+            self.assertEqual(fetch.call_args_list, [call("all"), call("all")])
+
+    def test_long_history_preserves_independent_open_measurement(self):
+        with patch.object(metrics, "fetch_issues", side_effect=[
+            (None, metrics.PAGE_LIMIT), ([{"labels": []}], "ok")
+        ]) as fetch:
+            opened, _, rescues, reason = metrics.live_counts()
+        self.assertEqual(fetch.call_args_list, [call("all"), call("open")])
+        self.assertEqual(opened["Unklassifiziert"], 1)
+        self.assertIsNone(rescues)
+        self.assertEqual(reason, metrics.PAGE_LIMIT)
+
+    def test_unknown_state_is_not_a_closed_issue(self):
+        with patch.object(metrics, "fetch_issues", return_value=([{"labels": []}], "ok")):
+            opened, note, _, _ = metrics.live_counts()
+        self.assertIsNone(opened)
+        self.assertIn("Status", note)
+
+    def test_no_api_means_not_verified_not_zero(self):
+        with (
+            patch.dict(os.environ, {"GITHUB_REPOSITORY": "", "GITHUB_TOKEN": ""}),
+            patch.object(metrics, "tracked_text_sizes", return_value=({"engineering": 12, "projects": 6}, 0)),
         ):
             text = metrics.report(None)
+        self.assertIn("Keine authentifizierte GitHub-API", text)
         self.assertIn("Rettungseingriffe", text)
-        self.assertIn("Nicht geprüft", text)
+        self.assertEqual(text.count("Nicht geprüft:"), 2)
         self.assertNotIn("Gesamt: 0", text)
 
 

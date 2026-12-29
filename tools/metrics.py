@@ -16,6 +16,7 @@ PREFIX = "engineering/evidence/"
 LABEL = "verfahren-ausnahme"
 RESCUE_LABEL = "rettung-eigentümer"
 CATEGORIES = ("Forschung", "Technik", "Verfahren")
+PAGE_LIMIT = "Unvollständig: Nach 2000 Einträgen ist das Seitenende nicht belegt."
 
 
 class GuardFailure(ValueError):
@@ -108,23 +109,31 @@ def fetch_issues(state: str) -> tuple[list[dict] | None, str]:
             items.extend(batch)
             if len(batch) < 100:
                 return items, "vollständig"
-        return None, "Unvollständig: mehr als 2000 Einträge."
+        return None, PAGE_LIMIT
     except (OSError, ValueError, KeyError) as exc:
         return None, f"GitHub-API-Abfrage fehlgeschlagen: {exc}"
 
 
-def live_issue_counts() -> tuple[dict[str, int] | None, str]:
-    items, note = fetch_issues("open")
-    if items is None:
-        return None, note
-    return issue_counts(items), "Nur eindeutige Bereich-Labels zählen; S0 ordnet fehlende Labels nicht selbst zu."
-
-
-def live_rescue_counts() -> tuple[dict[str, int] | None, str]:
+def live_counts() -> tuple[dict[str, int] | None, str, dict[str, int] | None, str]:
+    """One paginated read per report. Never share live data across events."""
     items, note = fetch_issues("all")
-    if items is None:
-        return None, note
-    return rescue_counts(items), "Nur Label rettung-eigentümer; offene und geschlossene Issues und PRs."
+    rescues = None
+    rescue_note = note
+    if items is not None:
+        rescues = rescue_counts(items)
+        rescue_note = "Nur Label rettung-eigentümer; offene und geschlossene Issues und PRs."
+        if any(item.get("state") not in ("open", "closed") for item in items):
+            return None, "GitHub-Status fehlt oder ist unbekannt.", rescues, rescue_note
+        opened = [item for item in items if item["state"] == "open"]
+    elif note == PAGE_LIMIT:
+        # A long history must not hide a small, still measurable open set.
+        opened, note = fetch_issues("open")
+    else:
+        return None, note, None, note
+    if opened is None:
+        return None, note, rescues, rescue_note
+    scope = "Nur eindeutige Bereich-Labels zählen; S0 ordnet fehlende Labels nicht selbst zu."
+    return issue_counts(opened), scope, rescues, rescue_note
 
 
 def event_labels() -> set[str]:
@@ -145,8 +154,7 @@ def report(base: str | None) -> str:
                 for name in ("GOVERNING_OBJECTIVE.md", "AGENTS.md")}
     approx_tokens = math.ceil(sum(required.values()) / 4)
     added_e, added_p = added_lines(base) if base else (0, 0)
-    counts, note = live_issue_counts()
-    rescues, rescue_note = live_rescue_counts()
+    counts, note, rescues, rescue_note = live_counts()
     lines = [
         "## P0 – Verfahren und Forschung (#353)", "",
         f"- Bestand: engineering/ {e:,} Textzeichen; projects/ {p:,}; Verhältnis {e / p:.2f}:1."
