@@ -19,7 +19,7 @@ At assignment start and whenever the goal, role, repository, method, tool access
 
 Complete **applicable** context is required; indiscriminate loading of the whole repository is not.
 
-Before loading a long file or multiple revisions, check the size and leave room to save and read back the result. For a bounded question, follow the relevant README links and use GitHub line ranges for the complete applicable sections at the pinned revision. For comparisons, resolve each head first and check the diff before loading a second copy. Expand if a dependency, exception or contradiction remains. Reuse an identical Git blob within this session only after checking its binding and [invalidation conditions](methodology/workflow.md#L266-L281).
+Before loading a long file or multiple revisions, check the size and leave room to save and read back the result. For a bounded question, load the README entry and complete applicable sections by GitHub line range. Check headings at the pinned revision before reusing a range and follow the relevant links. Filtering after retrieval still loads the whole file. For comparisons, resolve each head first and check the diff before loading a second copy. Expand if a dependency, exception or contradiction remains. Reuse an identical Git blob within this session only after checking its binding and [invalidation conditions](methodology/workflow.md#L266-L281).
 
 For a restart use the [handoff requirements](methodology/workflow.md#L26-L50). Before returning, [check the result](methodology/workflow.md#L501-L518), including who receives it, when the work stops and what would allow it to resume.
 
