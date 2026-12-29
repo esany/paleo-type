@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import io
 import re
 import unittest
 from pathlib import Path
@@ -20,15 +21,24 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
+def physical_rows(text: str):
+    """Count every physical line before skipping blank rows."""
+    reader = csv.reader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+    header = next(reader)
+    for number, fields in enumerate(reader, 2):
+        if fields:
+            yield number, dict(zip(header, fields, strict=True))
+
+
 class G4008PropagationTests(unittest.TestCase):
     """Compare reported addresses, without treating a transcription as an image check."""
 
     project = REPO / "projects" / "ega-reg-ii-5-knau"
 
     def setUp(self) -> None:
-        owner = (REPO / "projects" / "ega-reg-ii-4-bd-ii" / "research"
-                 / "knau-fol306v-309r-controlled-collation.md")
-        rows = [line.split("|") for line in owner.read_text(encoding="utf-8").splitlines()
+        self.reg4 = REPO / "projects" / "ega-reg-ii-4-bd-ii"
+        self.owner = self.reg4 / "research/knau-fol306v-309r-controlled-collation.md"
+        rows = [line.split("|") for line in self.owner.read_text(encoding="utf-8").splitlines()
                 if line.startswith("| G4-008 |")]
         self.assertEqual(len(rows), 1, "Expected one G4-008 comparison row")
 
@@ -49,7 +59,7 @@ class G4008PropagationTests(unittest.TestCase):
             ("308r-L19–L25", "62r-L19–L25"), ("308v-L01–L06", "62v-L01–L07")
         ], "If comparison and consumers change together, reassess #166")
         self.assertNotIn("resegmentation", rows[0][4])
-        control = [line.split("|")[4] for line in owner.read_text(encoding="utf-8").splitlines()
+        control = [line.split("|")[4] for line in self.owner.read_text(encoding="utf-8").splitlines()
                    if line.startswith("| G4-006 |")]
         self.assertEqual(len(control), 1)
         self.assertIn("resegmentation", control[0])
@@ -74,6 +84,49 @@ class G4008PropagationTests(unittest.TestCase):
         self.assertEqual(status.count(heading), 1)
         section = status.split(heading, 1)[1].strip().split("\n\n", 1)[0]
         self.check_pairs(section, "STATUS.md")
+
+    def check_target(self, link, project, span, region, text):
+        folio, first, last = re.fullmatch(r"(\d+[rv])-L(\d+)–L(\d+)", span).groups()
+        start, stop = int(first), int(last)
+        prefix = "-" if project == self.reg4 else "-L"
+        refs = [f"{folio}{prefix}{n:02d}" for n in range(start, stop + 1)]
+        label, link = link
+        self.assertEqual(label.strip("`"), f"{refs[0]}–{prefix[1:]}{last}")
+        path, fragment = link.split("#")
+        expected = project / "transcription/first-reading" / f"{folio}.tsv"
+        self.assertEqual((self.owner.parent / path).resolve(), expected.resolve())
+        lo, hi = map(int, re.fullmatch(r"L(\d+)-L(\d+)", fragment).groups())
+        # TSV starts with a header. Every physical row in this region must be linked.
+        actual = [(i, row["line_ref"]) for i, row in physical_rows(text)
+                  if row["region"] == region]
+        self.assertEqual(actual, list(zip(range(lo, hi + 1), refs)))
+        self.assertEqual(hi - lo + 1, len(refs))
+
+    def test_comparison_reaches_both_witnesses(self):
+        text = self.owner.read_text(encoding="utf-8").split("### 2026-09-13 #166", 1)[1]
+        section = text.split("\n### ", 1)[0].splitlines()
+        for pair, regions in zip(self.expected, [("decree_h", "prose_3"), ("decree_i", "prose_1")]):
+            for project, span, region in zip([self.reg4, self.project], pair, regions):
+                with self.subTest(span=span):
+                    links = [link for line in section if f"`{span}`" in line
+                             for link in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", line)]
+                    self.assertEqual(len(links), 1)
+                    folio = span.split("-")[0]
+                    path = project / "transcription/first-reading" / f"{folio}.tsv"
+                    data = path.read_text(encoding="utf-8")
+                    self.check_target(links[0], project, span, region, data)
+                    block = [(i, row["line_ref"]) for i, row in physical_rows(data)
+                             if row["region"] == region]
+                    # The end addresses alone miss a duplicated inner row.
+                    changed = data.replace(f"\t{block[1][1]}\t", f"\t{block[0][1]}\t", 1)
+                    with self.assertRaises(AssertionError):
+                        self.check_target(links[0], project, span, region, changed)
+                    # An empty line shifts the GitHub target without changing any record.
+                    for position, _ in block:
+                        lines = data.split("\n")
+                        lines.insert(position - 1, "")
+                        with self.subTest(blank_before=position), self.assertRaises(AssertionError):
+                            self.check_target(links[0], project, span, region, "\n".join(lines))
 
     def test_invalid_range_suffix_is_not_ignored(self) -> None:
         self.check_pairs(self.notes, "source-uses.tsv")
@@ -146,7 +199,8 @@ class KnauReadingTests(unittest.TestCase):
         path, number = target.groups()
         self.assertEqual((comparison.parent / path).resolve(),
                          (base / "transcription/first-reading/62r.tsv").resolve())
-        self.assertEqual([i for i, row in enumerate(rows, 2) if row["line_ref"] == "62r-L18"],
+        source = (comparison.parent / path).read_text(encoding="utf-8")
+        self.assertEqual([i for i, row in physical_rows(source) if row["line_ref"] == "62r-L18"],
                          [int(number)])
         self.assertNotIn("deleted word at `62r-L18` remain unresolved", pair[0])
 

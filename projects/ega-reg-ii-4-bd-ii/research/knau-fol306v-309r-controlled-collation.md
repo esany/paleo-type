@@ -89,10 +89,10 @@ Fresh #166 execution byte-checked a Human-supplied Reg. Ii 5 PDF against the can
 
 The source-side finding is decisive at the paragraph/decree level:
 
-- Reg. Ii 5 `62r-L19–L25` is a separately initialled paragraph ending at the foot of 62r;
-- Reg. Ii 5 `62v-L01–L07` begins with a new large initial and is a separate paragraph;
-- Reg. Ii 4 `308r-L19–L25` is `decree_h`, separately initialled;
-- Reg. Ii 4 `308v-L01–L06` is `decree_i`, also separately initialled.
+- Reg. Ii 5 [`62r-L19–L25`](../../ega-reg-ii-5-knau/transcription/first-reading/62r.tsv#L20-L26) is a separately initialled paragraph ending at the foot of 62r;
+- Reg. Ii 5 [`62v-L01–L07`](../../ega-reg-ii-5-knau/transcription/first-reading/62v.tsv#L2-L8) begins with a new large initial and is a separate paragraph;
+- Reg. Ii 4 `308r-L19–L25` (TSV [308r-19–25](../transcription/first-reading/308r.tsv#L20-L26)) is `decree_h`, separately initialled;
+- Reg. Ii 4 `308v-L01–L06` (TSV [308v-01–06](../transcription/first-reading/308v.tsv#L2-L7)) is `decree_i`, also separately initialled.
 
 Therefore the current comparison no longer treats the folio-spanning address range as one resegmented decree. It is a convenient **correspondence range containing two aligned decree pairs**. The surviving cross-witness difference is wording/numeral detail, not a demonstrated paragraph-boundary resegmentation at this point.
 
