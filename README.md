@@ -57,6 +57,8 @@ Alter Chat darf nie nötig sein, um den dauerhaften Forschungs- oder Engineering
 
 ### Wiedereinstieg
 
+**QA Kontextabruf · K04** · [Zum lesenden Prüfauftrag ohne Lösungen](https://github.com/esany/paleo-type/blob/ec5eda99a9f0ba5148fd53ed356a00b581aa9aa2/engineering/changes/kontextabruf/README.md).
+
 **„Wiedereinstieg Paleo-Type“** führt zu den Archivständen für Nr. 632 vom 28.12.2026. Nur lesen. Für den aktuellen Forschungsstand gilt der [Rückkehrpunkt](#aktuelle-lage). Vor einer blinden Gegenlesung die Archive geschlossen lassen.
 
 1. **Technische Versuche.** Im [Archivindex](https://github.com/esany/paleo-type/blob/6a212b02c78a7e917d0e1bbdb62bb188d282dd2c/engineering/evidence/research/zeilen-und-flaechen-2026-12-28/index.json) stehen die Versuche zu 0044, 0104 und 0105. Unter `supplements` führt `PT-WISSEN-0105-REPRO-02` zur Reproduktion. Die Kennung `PT-WISSEN-0105` verbindet den Index mit dem Sitzungsabschluss.
