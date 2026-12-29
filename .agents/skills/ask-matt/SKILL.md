@@ -13,6 +13,7 @@ Clarify the requested outcome. Read the selected skill before recommending it. E
 - Unclear decision → grill-me or grill-with-docs. Many dependent decisions → wayfinder. Uncertain behaviour → prototype.
 - Defined change → to-spec, then to-tickets if needed. Single task → implement. Admitted task graph → implement-spec.
 - Failure → diagnosing-bugs. Regression → tdd. Diff → code-review. Delivery → pr.
+- Questions about whether the skills fit the repository structure → [setup-matt-pocock-skills](../setup-matt-pocock-skills/SKILL.md) for a read-only integration check.
 - Structural friction → improve-codebase-architecture and codebase-design. Terminology → domain-modeling. Existing queue → triage.
 - Background facts → research. Explanation → wait-what or teach. Questions for others → to-questionnaire. Restart → handoff. Learning → retro. Instructions → writing-for-agents.
 - For manuscript work start with the actual scholarly owner and method. No engineering flow is a prerequisite.
