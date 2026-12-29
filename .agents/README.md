@@ -8,6 +8,12 @@ Explizit aufrufbare Arbeitsmethoden, angepasst aus [mattpocock/skills](https://g
 2. Für ChatGPT Work und Codex gilt ausschließlich der autorisierte GitHub-Connector. Änderungen auf dem vorgesehenen Arbeitsbranch verifizieren. Prüfbelege aus GitHub dem genauen Commit zuordnen. Fehlende Ausführung offen ausweisen. Ein ausdrücklicher Aufruf ersetzt keine Freigabe.
 3. Bei wissenschaftlicher Arbeit hat die [Fachmethodik](../methodology/historical-source-workflow.md) Vorrang. Ein Skill erzeugt weder Evidenz noch eine fachliche Abnahme. Für materielle Änderungen gilt [D-016](../methodology/maintenance.md).
 
+## Auswahl und Bestand
+
+Der [lokale Wegweiser](skills/methodenwahl/SKILL.md) prüft beim Einstieg und Wechsel die Passung. Er darf dafür gefunden werden. Die 27 Methoden unten bleiben einzeln auf ausdrücklichen Aufruf beschränkt. `savesax` und `methodenwahl` sind projektlokal. Im GitHub-Lesemodus genügt der Einstieg über [AGENTS.md](../AGENTS.md). Native Anzeige und Anwendung in Codex oder Claude Code sind separat im jeweiligen Host zu prüfen.
+
+[Dateiabgleich](pocock.tsv) zum oben verlinkten Manifest, Blob `c4d506e7313e47a225263f8ea882f83b3dff1bf9`. Pfade beginnen mit dem Skillnamen. Die beiden Git-Blob-IDs erlauben den Vergleich von Vorlage und geprüfter Adaption. Ein Strich kennzeichnet eine ausgelassene Hilfe. Die 18 Auslassungen betreffen Ablauf- und Berichtsvorlagen, Skripte und fremde Ablage- oder Einrichtungswege. Keine verlinkte lokale Abhängigkeit fehlt. Die MIT-Lizenz bleibt unverändert. Bei Änderungen zuerst den betroffenen Inhalt und seine Verweise gegen die Vorlage und den Projektauftrag prüfen, dann nur die betroffenen Bindungen anpassen. Das gilt auch beim Zusammenführen offener Änderungen am Router.
+
 ## Issue tracker
 
 GitHub Issues und Pull Requests in esany/paleo-type dienen der Arbeitsverwaltung. Nummer, Art, Zielbranch und aktuelle Fassung prüfen. Auftrag und Abhängigkeiten über die zuständigen Dateien und [Workflow](../methodology/workflow.md) auflösen. Forschungsstand und Priorität haben eigene Eigentümer. Keine automatische Veröffentlichung.

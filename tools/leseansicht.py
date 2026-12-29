@@ -4,7 +4,7 @@ import argparse
 import csv
 import hashlib
 import io
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from difflib import unified_diff
 from pathlib import Path
 
@@ -16,8 +16,9 @@ class View:
     path: Path
     folios: tuple[str, ...]
     intro: str
-    line_format: str
+    line_format: str | None
     crosswalk: Path | None = None
+    folio_notes: dict[str, str] = field(default_factory=dict)
 
 
 REG_II_4 = View(
@@ -38,23 +39,42 @@ REG_II_4 = View(
 REG_II_5 = View(
     Path("projects/ega-reg-ii-5-knau/transcription/derived/61v-63r-first-reading.md"),
     ("61v", "62r", "62v", "63r"),
-    (
-        "# Reg. Ii 5 fol. 61v–63r — derived diplomatic first-reading view\n"
-        "\n"
-        "> **Derived/rebuildable view — not a canonical text owner.** Canonical changing "
-        "diplomatic observations live in `../first-reading/61v.tsv`, `62r.tsv`, `62v.tsv`, and "
-        "`63r.tsv`. Rebuild this view by ordering those folio partitions as 61v → 62r → 62v → 63r, "
-        "sorting each by `reading_order`, and emitting `line_ref` + `diplomatic_reading`. Do not "
-        "edit this file to change a manuscript reading, research status, source phenomenon, "
-        "alternative, abbreviation layer, supply, or evidence note.\n"
-        "\n"
-        "This view exists only so a human reviewer can traverse the current bounded Reg. Ii 5 "
-        "witness basis in source order. Uncertainty/deletion/illegibility markers are carried "
-        "through from the canonical TSV readings. For research status and full evidential detail, "
-        "inspect the corresponding TSV row.\n"
-    ),
-    "- `{line_ref}` {diplomatic_reading}",
+    """# Knau · Visitation im Amt Ziegenrück
+
+Landesarchiv Thüringen – Hauptstaatsarchiv Weimar, Ernestinisches Gesamtarchiv, **Reg. Ii 5, Bl. 61v–63r** · [Projektstand](../../STATUS.md) · [Quellennachweis](../../source-uses.tsv)
+
+Die Zeilennummer führt zur Transkription mit Begründung. **Beobachtet** gibt den erfassten Befund wieder. **Arbeitslesung** ist vorläufig. **Offen** kann schon eine einzelne Stelle der Zeile betreffen. Das Alternativenfeld kann die Lesung wiederholen. Ein leeres Feld bedeutet keine Gewissheit.
+
+Die Schreibweise bleibt erhalten. `⟦unclear⟧` markiert unklare Schrift, `⟦illegible⟧` unleserliche Stellen und `⟦deletion: …⟧` gestrichenen Text. Änderungen erfolgen in den [Transkriptionen](../README.md). Diese Ansicht wird daraus erzeugt.
+""",
+    None,
+    folio_notes={"62r": """Was sollen die Bauern dem Pfarrer jährlich geben? In den Zeilen 12 bis 18 steht eine Regelung für den Fall, dass Land an Bauern überlassen wird. Zwei Stellen zeigen, wie weit sich der Wortlaut lesen lässt.
+
+- **Zeile 12** · Die Schreibweise des Namens nach „wolff von“ bleibt [auch nach dem Vergleich von sechs Stellen offen](../../research/internal-comparanda-relecture-61v-63r.md#L94-L128).
+- **Zeile 18** · Das Wort nach „zu“ ist gestrichen (`deletion`). [Der Vergleich der Buchstaben](../../research/internal-comparanda-relecture-61v-63r.md#L381-L404) stützt die vorläufige Lesung „Knawe“. Die Streichung bleibt sichtbar."""},
 )
+
+
+STATUS = {
+    "observed": "Beobachtet", "working": "Arbeitslesung", "unresolved": "Offen",
+    "variant": "Variante", "rejected": "Verworfen",
+}
+
+
+def table_cell(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("|", "\\|")
+
+
+def reading_table(folio: str, ordered) -> list[str]:
+    lines = ["| Zeile | Diplomatische Lesung | Stand | Alternativenfeld |", "|---|---|---|---|"]
+    for number, row in ordered:
+        ref = row["line_ref"]
+        reading = table_cell(row["diplomatic_reading"])
+        status = STATUS[row["research_status"]]
+        alternatives = table_cell(row["alternatives"])
+        link = f"[{ref}](../first-reading/{folio}.tsv#L{number})"
+        lines.append(f"| {link} | {reading} | {status} | {alternatives} |")
+    return lines
 
 
 def render(root: Path, view: View) -> str:
@@ -74,14 +94,21 @@ def render(root: Path, view: View) -> str:
         data = path.read_bytes()
         stream = io.StringIO(data.decode("utf-8"), newline="")
         rows = csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE)
-        ordered = sorted(rows, key=lambda row: int(row["reading_order"]))
+        # Die Belegzeile folgt der Datei, auch wenn reading_order davon abweicht.
+        numbered = ((rows.line_num, row) for row in rows)
+        ordered = sorted(numbered, key=lambda entry: int(entry[1]["reading_order"]))
         heading = f"## fol. {folio}"
         if view.crosswalk:
             heading += f" / image {images[folio]}"
             header = f"blob {len(data)}\0".encode("ascii")
             oid = hashlib.sha1(header + data, usedforsecurity=False).hexdigest()
             blobs.append(f"- `{path.name}` — `{oid}`")
-        lines = [view.line_format.format_map(row) for row in ordered]
+        if view.line_format is None:
+            lines = reading_table(folio, ordered)
+        else:
+            lines = [view.line_format.format_map(row) for _, row in ordered]
+        if folio in view.folio_notes:
+            lines = [view.folio_notes[folio], "", *lines]
         sections.append("\n".join([heading, "", *lines]))
 
     if blobs:
