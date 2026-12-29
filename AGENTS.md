@@ -15,6 +15,8 @@ Before acting, read:
 
 Use `README.md` for the repository reading/navigation path and generated/resolver views where they are established. Do not reconstruct applicable rules, Project state or priority from memory, old chat, filenames or implementation convenience.
 
+At assignment start and whenever the goal, role, repository, method, tool access or handoff changes, check the current repository and host repertoire for fit. Follow the [local selection guide](.agents/skills/methodenwahl/SKILL.md) even in a GitHub-only reading session. Selection does not activate a skill. Keep explicit-only methods opt-in.
+
 Complete **applicable** context is required; indiscriminate loading of the whole repository is not.
 
 ### Scholarly source-work activation checkpoint
