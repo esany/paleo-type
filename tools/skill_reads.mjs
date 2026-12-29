@@ -90,20 +90,31 @@ export function skillReader(epoch, gitBlob) {
         const key = path + "@" + sha + ":" + size;
         const mandatory = path === prefix + "ask-matt/SKILL.md" ||
                           path === prefix + "methodenwahl/SKILL.md";
-        const reused = !fresh && !mandatory && pool.has(key);
+        const request = async () => {
+          guard(binding);
+          const file = await fetchFull({ repository_full_name: repo, ref: commit, path });
+          guard(binding);
+          if (file.sha !== sha || file.encoding !== "utf-8" ||
+              ![undefined, false].includes(file.git_lfs_pointer) ||
+              file.display_url !== "https://github.com/" + repo + "/blob/" + commit + "/" + path ||
+              typeof file.content !== "string" || file.truncated ||
+              file.content.startsWith("version https://git-lfs.github.com/spec/") ||
+              encodeURIComponent(file.content).replace(/%../g, "x").length !== size ||
+              gitBlob(file.content) !== sha)
+            throw Error("unverified file: " + path);
+          return file.content;
+        };
+        // A mandatory read does not replace another caller's pending response.
+        if (mandatory || fresh) {
+          pool.delete(key);
+          inFlight.delete(key);
+          const content = await request();
+          guard(binding);
+          return { repo, commit, path, sha, reused: false, content };
+        }
+        const reused = pool.has(key);
         if (!reused) {
-          const pending = Promise.resolve().then(async () => {
-            guard(binding);
-            const file = await fetchFull({ repository_full_name: repo, ref: commit, path });
-            guard(binding);
-            if (file.sha !== sha || file.encoding !== "utf-8" || file.git_lfs_pointer !== false ||
-                file.display_url !== "https://github.com/" + repo + "/blob/" + commit + "/" + path ||
-                typeof file.content !== "string" || file.truncated ||
-                encodeURIComponent(file.content).replace(/%../g, "x").length !== size ||
-                gitBlob(file.content) !== sha)
-              throw Error("unverified file: " + path);
-            return file.content;
-          });
+          const pending = Promise.resolve().then(request);
           pool.set(key, pending);
           inFlight.add(key);
           pending.then(

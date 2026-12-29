@@ -31,7 +31,7 @@ async function fetchFull({ repository_full_name, ref, path }) {
   assert.equal(repository_full_name, repo);
   calls++;
   const raw = content(path, ref);
-  return { sha: blob(raw), content: raw, encoding: "utf-8", git_lfs_pointer: false,
+  return { sha: blob(raw), content: raw, encoding: "utf-8",
            display_url: "https://github.com/" + repo + "/blob/" + ref + "/" + path };
 }
 let epoch = Symbol();
@@ -43,8 +43,8 @@ assert.deepEqual(twins.map(z => z.reused), [false, true]);
 await read(rule, fetchFull);
 for (const name of ["ask-matt", "methodenwahl"]) {
   const path = prefix + name + "/SKILL.md";
-  await read(path, fetchFull);
-  assert.equal((await read(path, fetchFull)).reused, false);
+  const both = await Promise.all([read(path, fetchFull), read(path, fetchFull)]);
+  assert.deepEqual(both.map(z => z.reused), [false, false]);
 }
 assert.equal(calls, 6);
 const next = bind(snapshot("b"));
@@ -56,6 +56,7 @@ assert.equal(calls, 7);
 await assert.rejects(next("AGENTS.md", fetchFull), /outside/);
 await assert.rejects(next(doc, () => { throw Error("blocked"); }, { fresh: true }), /blocked/);
 for (const bad of [{ sha: "f".repeat(40) }, { display_url: "other" }, { git_lfs_pointer: true },
+                   { git_lfs_pointer: null }, { truncated: true },
                    { content: "X" + files.get(doc).slice(1) }, { encoding: "base64" }]) {
   const response = async args => ({ ...await fetchFull(args), ...bad });
   await assert.rejects(next(doc, response), /unverified file/);
