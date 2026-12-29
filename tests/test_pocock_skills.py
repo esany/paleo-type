@@ -27,12 +27,17 @@ def differences(files, rows):
             if path not in files or git_blob(files[path]) != expected.get(path)}
 
 
+def unexpected(entries, manifest_names):
+    return set(entries) - manifest_names - {"savesax", "methodenwahl"}
+
+
 class PocockSkillsTest(unittest.TestCase):
     def test_inventory_and_explicit_invocation(self):
         index = (AGENTS / "README.md").read_text(encoding="utf-8")
         names = re.findall(r"^\| \[([a-z0-9-]+)\]\(skills/\1/SKILL\.md\)", index, re.M)
         self.assertEqual(len(names), 27)
         self.assertEqual(len(set(names)), len(names))
+        self.assertEqual(set(names), {r["path"].split("/")[0] for r in inventory()})
         self.assertIn("Matt Pocock", (AGENTS / "LICENSE").read_text(encoding="utf-8"))
         for name in names:
             with self.subTest(skill=name):
@@ -77,16 +82,18 @@ class PocockSkillsTest(unittest.TestCase):
         names = {r["path"].split("/")[0] for r in inventory()}
         extras = {"savesax", "methodenwahl"}
         installed = {p.parent.name for p in root.glob("*/SKILL.md")}
-        self.assertEqual(installed - names, extras)
+        self.assertEqual(unexpected(installed, names), set())
+        self.assertTrue(extras <= installed)
         self.assertTrue(names.isdisjoint(extras))
         # Foreign additions and case collisions must be visible outside the manifest.
         for added in ("unknown-skill", "Ask-Matt"):
             altered = installed | {added}
-            self.assertEqual(altered - names - extras, {added})
+            self.assertEqual(unexpected(altered, names), {added})
         guide = root / "methodenwahl" / "SKILL.md"
         self.assertIn(guide.relative_to(ROOT).as_posix(), (ROOT / "AGENTS.md").read_text("utf-8"))
         self.assertIn("allow_implicit_invocation: true",
                       (guide.parent / "agents/openai.yaml").read_text("utf-8"))
+
         def explicit_only(policy):
             return re.findall(r"^\s*allow_implicit_invocation:\s*(.+)$", policy, re.M) == ["false"]
 
