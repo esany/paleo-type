@@ -129,7 +129,18 @@ class KnauReadingTests(unittest.TestCase):
         pair = [line for line in lines if line.startswith("| G4-007 |")]
         self.assertEqual(len(pair), 1)
         self.assertIn("2026-09-08", pair[0])
-        self.assertIn("62r.tsv#L19", pair[0])
+        endpoints = re.findall(r"`([^`]+)`", pair[0].split("|")[2])
+        witness = REPO / "projects/ega-reg-ii-4-bd-ii/transcription/first-reading/308r.tsv"
+        block = [row["line_ref"] for row in read_tsv(witness) if row["region"] == "decree_g"]
+        self.assertTrue(block)
+        self.assertEqual(endpoints, [block[0], block[-1]])
+        target = re.search(r"\[62r-L18\]\(([^)]+)#L(\d+)\)", pair[0])
+        self.assertIsNotNone(target)
+        path, number = target.groups()
+        self.assertEqual((comparison.parent / path).resolve(),
+                         (base / "transcription/first-reading/62r.tsv").resolve())
+        self.assertEqual([i for i, row in enumerate(rows, 2) if row["line_ref"] == "62r-L18"],
+                         [int(number)])
         self.assertNotIn("deleted word at `62r-L18` remain unresolved", pair[0])
 
     def test_later_working_readings_reach_the_reader(self):

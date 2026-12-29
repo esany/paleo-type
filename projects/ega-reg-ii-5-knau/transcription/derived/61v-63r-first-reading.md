@@ -2,13 +2,13 @@
 
 Landesarchiv Thüringen – Hauptstaatsarchiv Weimar, Ernestinisches Gesamtarchiv, **Reg. Ii 5, Bl. 61v–63r** · [Projektstand](../../STATUS.md) · [Quellennachweis](../../source-uses.tsv)
 
-Die Zeilennummer führt zur Transkription mit Begründung. **Beobachtet** gibt den erfassten Befund wieder. **Arbeitslesung** ist vorläufig. **Offen** kann schon eine einzelne Stelle der Zeile betreffen. Ein leeres Alternativenfeld bedeutet keine Gewissheit.
+Die Zeilennummer führt zur Transkription mit Begründung. **Beobachtet** gibt den erfassten Befund wieder. **Arbeitslesung** ist vorläufig. **Offen** kann schon eine einzelne Stelle der Zeile betreffen. Das Alternativenfeld kann die Lesung wiederholen. Ein leeres Feld bedeutet keine Gewissheit.
 
 Die Schreibweise bleibt erhalten. `⟦unclear⟧` markiert unklare Schrift, `⟦illegible⟧` unleserliche Stellen und `⟦deletion: …⟧` gestrichenen Text. Änderungen erfolgen in den [Transkriptionen](../README.md). Diese Ansicht wird daraus erzeugt.
 
 ## fol. 61v
 
-| Zeile | Diplomatische Lesung | Stand | Weitere Lesarten |
+| Zeile | Diplomatische Lesung | Stand | Alternativenfeld |
 |---|---|---|---|
 | [61v-L01](../first-reading/61v.tsv#L2) | Knawe | Beobachtet |  |
 | [61v-L02](../first-reading/61v.tsv#L3) | hat ij filial Laßgaw / vnnd Bharen | Arbeitslesung | Laßkaw; Bahren |
@@ -33,7 +33,7 @@ Die Schreibweise bleibt erhalten. `⟦unclear⟧` markiert unklare Schrift, `⟦
 
 ## fol. 62r
 
-| Zeile | Diplomatische Lesung | Stand | Weitere Lesarten |
+| Zeile | Diplomatische Lesung | Stand | Alternativenfeld |
 |---|---|---|---|
 | [62r-L01](../first-reading/62r.tsv#L2) | Vnnd ⟦unclear⟧lich fur den armen aus dem ob⟦unclear⟧ | Offen |  |
 | [62r-L02](../first-reading/62r.tsv#L3) | vnnd andern huff zu Knawe soll der | Arbeitslesung |  |
@@ -63,7 +63,7 @@ Die Schreibweise bleibt erhalten. `⟦unclear⟧` markiert unklare Schrift, `⟦
 
 ## fol. 62v
 
-| Zeile | Diplomatische Lesung | Stand | Weitere Lesarten |
+| Zeile | Diplomatische Lesung | Stand | Alternativenfeld |
 |---|---|---|---|
 | [62v-L01](../first-reading/62v.tsv#L2) | ⟦unclear⟧ 80 der | Offen |  |
 | [62v-L02](../first-reading/62v.tsv#L3) | pfarrern aus der ⟦unclear⟧ / zu Knawe | Offen | Mulß |
@@ -93,7 +93,7 @@ Die Schreibweise bleibt erhalten. `⟦unclear⟧` markiert unklare Schrift, `⟦
 
 ## fol. 63r
 
-| Zeile | Diplomatische Lesung | Stand | Weitere Lesarten |
+| Zeile | Diplomatische Lesung | Stand | Alternativenfeld |
 |---|---|---|---|
 | [63r-L01](../first-reading/63r.tsv#L2) | Soll auch ein jeder hausgenos zu Knawe / | Beobachtet |  |
 | [63r-L02](../first-reading/63r.tsv#L3) | dem pfarrer jerlich acht pfennig zu | Beobachtet |  |

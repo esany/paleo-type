@@ -42,7 +42,7 @@ REG_II_5 = View(
 
 Landesarchiv Thüringen – Hauptstaatsarchiv Weimar, Ernestinisches Gesamtarchiv, **Reg. Ii 5, Bl. 61v–63r** · [Projektstand](../../STATUS.md) · [Quellennachweis](../../source-uses.tsv)
 
-Die Zeilennummer führt zur Transkription mit Begründung. **Beobachtet** gibt den erfassten Befund wieder. **Arbeitslesung** ist vorläufig. **Offen** kann schon eine einzelne Stelle der Zeile betreffen. Ein leeres Alternativenfeld bedeutet keine Gewissheit.
+Die Zeilennummer führt zur Transkription mit Begründung. **Beobachtet** gibt den erfassten Befund wieder. **Arbeitslesung** ist vorläufig. **Offen** kann schon eine einzelne Stelle der Zeile betreffen. Das Alternativenfeld kann die Lesung wiederholen. Ein leeres Feld bedeutet keine Gewissheit.
 
 Die Schreibweise bleibt erhalten. `⟦unclear⟧` markiert unklare Schrift, `⟦illegible⟧` unleserliche Stellen und `⟦deletion: …⟧` gestrichenen Text. Änderungen erfolgen in den [Transkriptionen](../README.md). Diese Ansicht wird daraus erzeugt.
 """,
@@ -61,7 +61,7 @@ def table_cell(text: str) -> str:
 
 
 def reading_table(folio: str, ordered) -> list[str]:
-    lines = ["| Zeile | Diplomatische Lesung | Stand | Weitere Lesarten |", "|---|---|---|---|"]
+    lines = ["| Zeile | Diplomatische Lesung | Stand | Alternativenfeld |", "|---|---|---|---|"]
     for number, row in ordered:
         ref = row["line_ref"]
         reading = table_cell(row["diplomatic_reading"])
