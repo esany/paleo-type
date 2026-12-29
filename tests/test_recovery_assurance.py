@@ -22,10 +22,12 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
 
 
 def physical_rows(text: str):
-    """Keep the original file positions even when DictReader skips blank lines."""
-    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
-    for row in reader:
-        yield reader.line_num, row
+    """Count every physical line before skipping blank rows."""
+    reader = csv.reader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
+    header = next(reader)
+    for number, fields in enumerate(reader, 2):
+        if fields:
+            yield number, dict(zip(header, fields, strict=True))
 
 
 class G4008PropagationTests(unittest.TestCase):
@@ -120,10 +122,11 @@ class G4008PropagationTests(unittest.TestCase):
                     with self.assertRaises(AssertionError):
                         self.check_target(links[0], project, span, region, changed)
                     # An empty line shifts the GitHub target without changing any record.
-                    lines = data.split("\n")
-                    lines.insert(block[2][0] - 1, "")
-                    with self.assertRaises(AssertionError):
-                        self.check_target(links[0], project, span, region, "\n".join(lines))
+                    for position, _ in block:
+                        lines = data.split("\n")
+                        lines.insert(position - 1, "")
+                        with self.subTest(blank_before=position), self.assertRaises(AssertionError):
+                            self.check_target(links[0], project, span, region, "\n".join(lines))
 
     def test_invalid_range_suffix_is_not_ignored(self) -> None:
         self.check_pairs(self.notes, "source-uses.tsv")
