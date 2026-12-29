@@ -86,7 +86,9 @@ class LeseansichtTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         view = (ROOT / REG_II_5.path).read_text(encoding="utf-8").splitlines()
         for folio, start, first in (("62r", 61, 19), ("62v", 73, 1)):
-            self.assertIn(f"({REG_II_5.path.as_posix()}#L{start}-L{start + 6})", readme)
+            label = f"Blatt {folio}, Zeilen {first}–{first + 6}"
+            target = f"{REG_II_5.path.as_posix()}#L{start}-L{start + 6}"
+            self.assertEqual(readme.count(f"[{label}]({target})"), 1)
             for offset in range(7):
                 self.assertTrue(view[start - 1 + offset].startswith(
                     f"| [{folio}-L{first + offset:02d}]("))
