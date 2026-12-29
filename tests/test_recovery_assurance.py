@@ -45,6 +45,14 @@ class G4008PropagationTests(unittest.TestCase):
             return result
 
         self.expected = list(zip(addresses(rows[0][2]), addresses(rows[0][3])))
+        self.assertEqual(self.expected, [
+            ("308r-L19–L25", "62r-L19–L25"), ("308v-L01–L06", "62v-L01–L07")
+        ], "If comparison and consumers change together, reassess #166")
+        self.assertNotIn("resegmentation", rows[0][4])
+        control = [line.split("|")[4] for line in owner.read_text(encoding="utf-8").splitlines()
+                   if line.startswith("| G4-006 |")]
+        self.assertEqual(len(control), 1)
+        self.assertIn("resegmentation", control[0])
         uses = [row for row in read_tsv(self.project / "source-uses.tsv")
                 if row["use_id"] == "USE-REGII4-00000089-TEXTUAL-COMPARISON"]
         self.assertEqual(len(uses), 1)
@@ -84,6 +92,24 @@ class G4008PropagationTests(unittest.TestCase):
         self.assertIn("former boundary-level `resegmentation` label is superseded", changed)
         with self.assertRaisesRegex(AssertionError, "G4-008 mismatch"):
             self.check_pairs(changed, "isolated control")
+
+
+class KnauReadingTests(unittest.TestCase):
+    """#123 updated the witness. The earlier G4 comparison is a different question."""
+
+    def test_later_working_readings_reach_the_reader(self):
+        base = REPO / "projects" / "ega-reg-ii-5-knau"
+        rows = read_tsv(base / "transcription/first-reading/63r.tsv")
+        view = (base / "transcription/derived/61v-63r-first-reading.md").read_text(
+            encoding="utf-8").splitlines()
+        for ref, text in [("63r-L04", "Zulage"), ("63r-L10", "agustini / des xxxij Jhars damit")]:
+            with self.subTest(ref=ref):
+                source = [r for r in rows if r["line_ref"] == ref]
+                self.assertEqual(len(source), 1)
+                self.assertEqual(source[0]["research_status"], "working")
+                self.assertEqual(source[0]["diplomatic_reading"], text)
+                prefix = f"- `{ref}` "
+                self.assertEqual([line for line in view if line.startswith(prefix)], [prefix + text])
 
 
 class HistoricalRecoveryAssuranceTests(unittest.TestCase):

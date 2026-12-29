@@ -71,6 +71,16 @@ Alter Chat darf nie nötig sein, um den dauerhaften Forschungs- oder Engineering
 
 Beim Wiedereinstieg je Archiv den tatsächlich gelesenen Commit und die Einstiegsdatei nennen. Bei OneDrive zwischen einem dokumentierten Speicherort und heute gelesenen Originalen unterscheiden. Fehlenden Zugriff ausdrücklich benennen. Private Pfade, Dialoge und Bilder bleiben geschützt.
 
+### Knau mitlesen und Korrekturen prüfen
+
+| Frage | Leseweg |
+|---|---|
+| Wie gliedern die Textzeugen den Blattwechsel? | [Vergleich und Bildbefund aus #166](projects/ega-reg-ii-4-bd-ii/research/knau-fol306v-309r-controlled-collation.md#L80-L99) mit [Reg. Ii 5](projects/ega-reg-ii-5-knau/STATUS.md#L119-L124) abgleichen. [Die Synthese](projects/ega-reg-ii-5-knau/research/source-understanding-synthesis-61v-63r.md#L54-L69) erklärt, warum der frühere Adressbereich keine einzelne Verfügung belegt. [G4-006](projects/ega-reg-ii-4-bd-ii/research/knau-fol306v-309r-controlled-collation.md#L78) gesondert beurteilen. |
+| Was lese ich am Ende von Blatt 63r? | [Zeilen im Zusammenhang](projects/ega-reg-ii-5-knau/transcription/derived/61v-63r-first-reading.md#L86-L98) und [Lesestatus mit Begründung](projects/ega-reg-ii-5-knau/transcription/first-reading/63r.tsv#L5-L11) zusammen lesen. Der [Vergleich G4-012 vom 8. September](https://github.com/esany/paleo-type/blob/4db4e44b19672952bd62114cc7b1c1fa804f0bf2/projects/ega-reg-ii-4-bd-ii/research/knau-fol306v-309r-controlled-collation.md#L84) liegt vor der Nachlesung von [Überschrift](projects/ega-reg-ii-5-knau/research/internal-comparanda-relecture-61v-63r.md#L979-L986) und [Zeichenfolge](projects/ega-reg-ii-5-knau/research/internal-comparanda-relecture-61v-63r.md#L1030-L1046). Die Kollation entscheidet über Entsprechungen. Über den Wortlaut entscheidet die jeweilige Transkription. |
+| Was darf als Nächstes untersucht werden? | Die Rückkehrpunkte von [Reg. Ii 4](projects/ega-reg-ii-4-bd-ii/STATUS.md#next-action--canonical-restart-point) und [Reg. Ii 5](projects/ega-reg-ii-5-knau/STATUS.md#next-action--canonical-restart-point) prüfen. Die Leseprobe erteilt keinen Forschungsauftrag. |
+
+Mit Leserecht auf die private Wissensbasis über den GitHub-Connector im zugänglichen Bestand des Eigentümers nach `knau/G4-008.json` suchen. Im gefundenen Repo über die README einsteigen und den Berichtsstand mit der Kollation abgleichen. Bei fehlendem Zugang bleiben die obigen Fachstellen direkt prüfbar. Vor einer Blindlesung keine Vergleichsantwort öffnen.
+
 ## Navigation zur Systementwicklung
 
 Die für Menschen sichtbare Arbeits- und Entscheidungsansicht der Systementwicklung war GitHub **#244**. Die Umsetzung von SD-KA-01 war unter der dokumentierten D-016-Freigabe in **#256–#261** gegliedert.

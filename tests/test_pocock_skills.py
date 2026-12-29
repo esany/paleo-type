@@ -79,12 +79,18 @@ class PocockSkillsTest(unittest.TestCase):
         installed = {p.parent.name for p in root.glob("*/SKILL.md")}
         self.assertEqual(installed - names, extras)
         self.assertTrue(names.isdisjoint(extras))
-        self.assertNotIn("unknown-skill", installed)
+        # Foreign additions and case collisions must be visible outside the manifest.
+        for added in ("unknown-skill", "Ask-Matt"):
+            altered = installed | {added}
+            self.assertEqual(altered - names - extras, {added})
         guide = root / "methodenwahl" / "SKILL.md"
         self.assertIn(guide.relative_to(ROOT).as_posix(), (ROOT / "AGENTS.md").read_text("utf-8"))
         self.assertIn("allow_implicit_invocation: true",
                       (guide.parent / "agents/openai.yaml").read_text("utf-8"))
+        def explicit_only(policy):
+            return re.findall(r"^\s*allow_implicit_invocation:\s*(.+)$", policy, re.M) == ["false"]
+
         for name in names:
             policy = (root / name / "agents/openai.yaml").read_text("utf-8")
-            self.assertEqual(re.findall(r"^\s*allow_implicit_invocation:\s*(.+)$", policy, re.M),
-                             ["false"], name)
+            self.assertTrue(explicit_only(policy), name)
+            self.assertFalse(explicit_only(policy.replace("false", "true")), name)
