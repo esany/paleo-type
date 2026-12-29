@@ -53,7 +53,7 @@ class G4008PropagationTests(unittest.TestCase):
     def check_pairs(self, text: str, consumer: str) -> None:
         pairs = re.findall(
             r"Reg\. Ii 4 (\d+[rv]-L\d+–L\d+)(?: \(decree_\w+\))? ↔ "
-            r"Reg\. Ii 5 (\d+[rv]-L\d+–L\d+)", text.replace("`", "")
+            r"Reg\. Ii 5 (\d+[rv]-L\d+–L\d+)(?= and Reg\. Ii 4 |[.;](?:\s|$)|$)", text.replace("`", "")
         )
         self.assertEqual(text.count("↔"), len(pairs), f"Unparsed pairing in {consumer}")
         self.assertEqual(self.expected, pairs, f"G4-008 mismatch in {consumer}")
@@ -66,6 +66,13 @@ class G4008PropagationTests(unittest.TestCase):
         self.assertEqual(status.count(heading), 1)
         section = status.split(heading, 1)[1].strip().split("\n\n", 1)[0]
         self.check_pairs(section, "STATUS.md")
+
+    def test_invalid_range_suffix_is_not_ignored(self) -> None:
+        self.check_pairs(self.notes, "source-uses.tsv")
+        address = self.expected[1][1]
+        malformed = self.notes.replace(address, address + "–L08")
+        with self.assertRaisesRegex(AssertionError, "Unparsed pairing"):
+            self.check_pairs(malformed, "isolated control")
 
     def test_changed_endpoint_with_unchanged_summary_is_detected(self) -> None:
         self.check_pairs(self.notes, "source-uses.tsv")
