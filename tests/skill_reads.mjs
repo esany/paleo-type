@@ -54,13 +54,66 @@ assert.ok(same.reused && same.commit === "b".repeat(40));
 assert.equal((await next(rule, fetchFull)).content, files.get(rule) + "\n");
 assert.equal(calls, 7);
 await assert.rejects(next("AGENTS.md", fetchFull), /outside/);
+// A one-off freshness requirement must not cancel another caller's valid read.
+for (const firstFresh of [false, true]) {
+  const local = skillReader(() => epoch, blob).bind(snapshot());
+  const before = calls;
+  const pair = await Promise.all([local(doc, fetchFull, { fresh: firstFresh }),
+                                  local(doc, fetchFull, { fresh: !firstFresh })]);
+  assert.equal(calls - before, 2);
+  assert.deepEqual(pair.map(r => r.reused), [false, false]);
+  assert.ok(pair.every(r => r.content === files.get(doc)));
+}
+{
+  const owner = skillReader(() => epoch, blob);
+  const local = owner.bind(snapshot());
+  let finish;
+  const pending = local(doc, args => new Promise(resolve => {
+    finish = () => resolve(fetchFull(args));
+  }));
+  await Promise.resolve();
+  await assert.rejects(local(doc, () => { throw Error("blocked"); }, { fresh: true }), /blocked/);
+  finish();
+  await assert.rejects(pending, /expired/);
+  assert.throws(() => owner.bind(snapshot()), /expired reader/);
+}
+// A delayed valid answer belongs to its original revision only.
+{
+  const local = skillReader(() => epoch, blob);
+  const old = local.bind(snapshot());
+  await old(doc, fetchFull);
+  let deliver;
+  const waiting = old(rule, args => new Promise(resolve => {
+    deliver = () => resolve(fetchFull(args));
+  }));
+  await Promise.resolve();
+  const newer = local.bind(snapshot("b"));
+  deliver();
+  await assert.rejects(waiting, /expired inventory/);
+  assert.ok((await newer(doc, fetchFull)).reused);
+  assert.equal((await newer(rule, fetchFull)).content, files.get(rule) + "\n");
+}
+// A failed response on an earlier binding still invalidates the access context.
+for (const malformed of [undefined, { isError: true }, { truncated: true }]) {
+  const local = skillReader(() => epoch, blob);
+  const old = local.bind(snapshot());
+  await old(doc, fetchFull);
+  let deliver;
+  const waiting = old(rule, () => new Promise(resolve => { deliver = resolve; }));
+  await Promise.resolve();
+  const newer = local.bind(snapshot("b"));
+  deliver(malformed);
+  await assert.rejects(waiting, /unverified file/);
+  await assert.rejects(newer(doc, fetchFull), /expired/);
+  assert.throws(() => local.bind(snapshot()), /expired reader/);
+}
 const denied = skillReader(() => epoch, blob);
 const previouslyAllowed = denied.bind(snapshot());
 await previouslyAllowed(doc, fetchFull);
 await assert.rejects(previouslyAllowed(rule, () => { throw Error("blocked"); }), /blocked/);
 await assert.rejects(previouslyAllowed(doc, fetchFull), /expired/);
 assert.throws(() => denied.bind(snapshot()), /expired reader/);
-for (const bad of [{ sha: "f".repeat(40) }, { display_url: "other" }, { git_lfs_pointer: true },
+for (const bad of [{ isError: true }, { sha: "f".repeat(40) }, { display_url: "other" }, { git_lfs_pointer: true },
                    { git_lfs_pointer: null }, { truncated: true },
                    { content: "X" + files.get(doc).slice(1) }, { encoding: "base64" }]) {
   const response = async args => ({ ...await fetchFull(args), ...bad });

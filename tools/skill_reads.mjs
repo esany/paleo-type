@@ -95,28 +95,26 @@ export function skillReader(epoch, gitBlob) {
           let file;
           try {
             file = await fetchFull({ repository_full_name: repo, ref: commit, path });
+            if (!file || file.isError || file.sha !== sha || file.encoding !== "utf-8" ||
+                ![undefined, false].includes(file.git_lfs_pointer) ||
+                file.display_url !== "https://github.com/" + repo + "/blob/" + commit + "/" + path ||
+                typeof file.content !== "string" || file.truncated ||
+                file.content.startsWith("version https://git-lfs.github.com/spec/") ||
+                encodeURIComponent(file.content).replace(/%../g, "x").length !== size ||
+                gitBlob(file.content) !== sha)
+              throw Error("unverified file: " + path);
           } catch (error) {
-            // A denied read invalidates cached answers in this access context too.
+            // Even a late failure invalidates the entire access context.
             close();
             throw error;
           }
+          // A valid but stale answer expires without closing the new binding.
           guard(binding);
-          if (!file || file.sha !== sha || file.encoding !== "utf-8" ||
-              ![undefined, false].includes(file.git_lfs_pointer) ||
-              file.display_url !== "https://github.com/" + repo + "/blob/" + commit + "/" + path ||
-              typeof file.content !== "string" || file.truncated ||
-              file.content.startsWith("version https://git-lfs.github.com/spec/") ||
-              encodeURIComponent(file.content).replace(/%../g, "x").length !== size ||
-              gitBlob(file.content) !== sha) {
-            close();
-            throw Error("unverified file: " + path);
-          }
           return file.content;
         };
-        // A mandatory read does not replace another caller's pending response.
+        // A fresh read bypasses the pool. Other requests for this verified blob
+        // keep their own response unless the access context or binding expires.
         if (mandatory || fresh) {
-          pool.delete(key);
-          inFlight.delete(key);
           const content = await request();
           guard(binding);
           return { repo, commit, path, sha, reused: false, content };
