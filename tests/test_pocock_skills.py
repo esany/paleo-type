@@ -77,6 +77,23 @@ class PocockSkillsTest(unittest.TestCase):
         self.assertEqual(len(swapped), len(files))
         self.assertEqual(differences(swapped, rows), {path})
 
+    def test_selection_route_resolves_without_enabling_the_router(self):
+        # Validate navigation and invocation policy only. Usage needs a host probe.
+        entry = ROOT / "AGENTS.md"
+        guide = AGENTS / "skills/methodenwahl/SKILL.md"
+        router = AGENTS / "skills/ask-matt/SKILL.md"
+
+        def linked(source, target):
+            links = re.findall(r"\]\(([^)#]+)\)", source.read_text(encoding="utf-8"))
+            return any((source.parent / path).resolve() == target.resolve()
+                       for path in links if not path.startswith("https://"))
+
+        for source, target in ((entry, guide), (entry, router), (guide, router)):
+            with self.subTest(source=source.name, target=target.parent.name):
+                self.assertTrue(target.is_file())
+                self.assertTrue(linked(source, target))
+        self.assertFalse(linked(guide, guide.parent / "missing/SKILL.md"))
+
     def test_local_routes_are_separate(self):
         root = AGENTS / "skills"
         names = {r["path"].split("/")[0] for r in inventory()}

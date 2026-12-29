@@ -89,7 +89,7 @@ Mit Leserecht auf die private Wissensbasis über den GitHub-Connector die freige
 
 ## Navigation zur Systementwicklung
 
-**Erste Iteration prüfen** · [Auftrag, Prüfreihenfolge und Beleggrenzen](engineering/evidence/audits/bug-intent-root-cause-wirknetz-plan-fit-audit-2026-10-07.md#erste-iteration--was-kann-ich-mit-dem-ergebnis-anfangen) in ENG-A-0118. [Entwurf 429](https://github.com/esany/paleo-type/pull/429) und der jeweilige Prüfzweig haben getrennte Nachweise. Die Prüfung setzt keine Forschung in Gang.
+**Gesamtabnahme vorbereiten** · [Arbeitsteilung, Prüfreihenfolge und Rückgabe](engineering/evidence/audits/bug-intent-root-cause-wirknetz-plan-fit-audit-2026-10-07.md#verantwortung-und-abnahme) in ENG-A-0118. Der [Entwurf 429](https://github.com/esany/paleo-type/pull/429) und der jeweilige Prüfzweig haben getrennte Nachweise. Die Prüfung setzt keine Forschung in Gang.
 
 Die für Menschen sichtbare Arbeits- und Entscheidungsansicht der Systementwicklung war GitHub **#244**. Die Umsetzung von SD-KA-01 war unter der dokumentierten D-016-Freigabe in **#256–#261** gegliedert.
 

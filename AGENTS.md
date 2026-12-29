@@ -15,9 +15,13 @@ Before acting, read:
 
 Use `README.md` for the repository reading/navigation path and generated/resolver views where they are established. Do not reconstruct applicable rules, Project state or priority from memory, old chat, filenames or implementation convenience.
 
-At assignment start and whenever the goal, role, repository, method, tool access or handoff changes, check the current repository and host repertoire for fit. Follow the [local selection guide](.agents/skills/methodenwahl/SKILL.md) even in a GitHub-only reading session. Selection does not activate a skill. Keep explicit-only methods opt-in.
+For every request, including follow-ups, and whenever the goal, role, repository, method, tool access or handoff changes, check the current repository and host repertoire for fit. Follow the [local selection guide](.agents/skills/methodenwahl/SKILL.md) even in a GitHub-only reading session. When the user explicitly requests [ask-matt](.agents/skills/ask-matt/SKILL.md), apply it to the current request. Selection alone grants no permission to run an explicit-only method.
 
 Complete **applicable** context is required; indiscriminate loading of the whole repository is not.
+
+Before loading a long file or multiple revisions, check the size and leave room to save and read back the result. For a bounded question, load the README entry and complete applicable sections by GitHub line range. Check headings at the pinned revision before reusing a range and follow the relevant links. Filtering after retrieval still loads the whole file. For comparisons, resolve each head first and check the diff before loading a second copy. Expand if a dependency, exception or contradiction remains. Reuse an identical Git blob within this session only after checking its binding and [invalidation conditions](methodology/workflow.md#L266-L281).
+
+For a restart use the [handoff requirements](methodology/workflow.md#L26-L50). Before returning, [check the result](methodology/workflow.md#L501-L518), including who receives it, when the work stops and what would allow it to resume.
 
 ### Scholarly source-work activation checkpoint
 
