@@ -71,7 +71,27 @@ class LeseansichtTests(unittest.TestCase):
         self.assertNotIn("paren", target)
         self.assertNotIn("parem", target)
 
-    def test_reg_ii_5_ist_aktuell(self):
+    def test_vergleichswoerter_und_grenze_des_hinweises(self):
+        note = REG_II_4.folio_notes["307r"]
+        self.assertIn("(../first-reading/307v.tsv#L21-L22)", note)
+        source = (ROOT / REG_II_4.path).parents[1] / "first-reading/307v.tsv"
+        rows = [line.split("\t") for line in source.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(["307v-20", "307v-21"], [row[2] for row in rows[20:22]])
+        self.assertIn("dem", rows[20][1].split())
+        self.assertIn("knawen", rows[21][1].replace(",", "").split())
+        self.assertIn("reicht der Befund nicht", note)
+        self.assertNotRegex(note.casefold(), r"\bpare[nm]\b")
+
+    def test_readme_fuehrt_zu_beiden_abschnitten_des_blattwechsels(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        view = (ROOT / REG_II_5.path).read_text(encoding="utf-8").splitlines()
+        for folio, start, first in (("62r", 61, 19), ("62v", 73, 1)):
+            self.assertIn(f"({REG_II_5.path.as_posix()}#L{start}-L{start + 6})", readme)
+            for offset in range(7):
+                self.assertTrue(view[start - 1 + offset].startswith(
+                    f"| [{folio}-L{first + offset:02d}]("))
+
+    def test_reg_ii_5_ist_aktuell(self):(self):
         diff = difference(ROOT / REG_II_5.path, render(ROOT, REG_II_5))
         if diff:
             self.fail(diff)
