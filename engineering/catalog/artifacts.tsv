@@ -124,4 +124,3 @@ ENG-A-0122	audit	engineering/evidence/audits/chat-end-knowledge-monopoly-restart
 ENG-A-0123	need-set	requirements/beduerfnisse.tsv	repository	canonical	active		Intent, Rahmen, Bedürfnisse und Pains des Eigentümers mit O-Ton und Fundstelle
 ENG-A-0124	navigation	requirements/kette.md	repository	derived	active		Erzeugte Ansicht der Anforderungskette (tools/anforderungskette.py)
 ENG-A-0125	function-set	requirements/funktionen.tsv	repository	canonical	active		Funktionen mit Schmerz, Perspektiven, Abhängigkeiten, DOR, DOD und Rang (Vorschlag)
-ENG-A-0128	audit	engineering/evidence/audits/inventur-wirkung-g4-008-2026-12-29.md	cross-project	non-normative-evidence	active		Inventur, technische Schulden und Wirkungsprüfung an G4-008 (29.12.2026)
