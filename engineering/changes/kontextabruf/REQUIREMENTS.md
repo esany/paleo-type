@@ -7,15 +7,7 @@ Wie kann ich eine ausgelassene Korrektur entdecken, wenn ich ihren Namen gar nic
 
 ## QA zu K04
 
-**Offen · nur lesend.** Die QA-Orchestrierung prüft, wer für die jeweilige Aussage zuständig ist, welches Werkzeug sie tatsächlich liest und welche doppelte Pflege entfallen kann. Nur den Befund zurückgeben. Keine Umsetzung, neue Forschung oder Freigabe. [Engineering-Stand](../../configuration.json).
-
-1. **Fachliche Prüfung.** [K04](#k04) an den [Originalstellen](#quellen) prüfen. Die [Verwerfung](#befund-am-originalbestand), ihre Begründung, die unsichere Arbeitslesung und die ausstehende Fachprüfung müssen getrennt belegbar bleiben.
-2. **Verbraucher.** [K04 und K04a](prueffaelle.tsv#L6-L7) mit dem [bestehenden Test](#herkunft) vergleichen. Findet ein Werkzeug die Korrektur (T), obwohl der Bericht (H) unverändert ist? Fehlt der Ausführungsbeleg, bleibt die Funktion ungeprüft. Ist T unzugänglich, nur den damaligen Bericht belegen und den Arbeitsstand offenlassen.
-3. **Doppelpflege.** [K04q3](prueffaelle.tsv#L57) dient als eigener Kontrollfall. Vom eingefrorenen [Soll](https://github.com/esany/paleo-type/blob/fcd4fe3c6c50f7011221b6dfa39dd3f58e9ae295/engineering/changes/kontextabruf/prueffaelle.tsv#L57) zur [Wertung von Lauf 28](https://github.com/esany/paleo-type/blob/2950a872546bf29225f79cbb5689713d8c3a131d/engineering/changes/kontextabruf/REQUIREMENTS.md#L541) gehen. Die Prüftabelle verweist auf die Auswertung. Eingabe, Abrufe und Antwort anhand der geschützten Versuchsspur prüfen.
-
-**Rückgabe** · Pro Aussage Fundstelle, Revision, Nutzung oder Lücke, Geltungsgrenze und offene Fachfrage. Bei unklarer Zuordnung beide Belege erhalten.
-
-**Herkunft** · Codex, 29.12.2026. Für Auftrag, Arbeitsweise und Versuchsspur in den zugänglichen privaten Repos den Zweig `qa/kontextabruf-20261228` wählen und in der README nach ENG-A-0126 suchen. Fehlenden Zugriff ausweisen.
+**Nur für die Auswertung nach der ersten Rückgabe.** Der [Prüfauftrag](README.md) liegt getrennt von den Lösungen. [Originalstellen](#quellen), [Befund](#befund-am-originalbestand), [Verbraucher](#herkunft) und [Sollfälle](prueffaelle.tsv#L6-L7) einzeln vergleichen. Im separaten Kontrollfall [K04q3](prueffaelle.tsv#L57) das [eingefrorene Soll](https://github.com/esany/paleo-type/blob/fcd4fe3c6c50f7011221b6dfa39dd3f58e9ae295/engineering/changes/kontextabruf/prueffaelle.tsv#L57) und [Lauf 28](https://github.com/esany/paleo-type/blob/2950a872546bf29225f79cbb5689713d8c3a131d/engineering/changes/kontextabruf/REQUIREMENTS.md#L541) gegen Eingabe, Abrufe und Antwort aus dem geschützten Archiv prüfen. Termine und Aussagen dieses Entwurfs gelten für ihre jeweiligen Revisionen.
 
 ## Einstieg ohne Altchat
 
