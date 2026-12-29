@@ -91,7 +91,7 @@ class LeseansichtTests(unittest.TestCase):
                 self.assertTrue(view[start - 1 + offset].startswith(
                     f"| [{folio}-L{first + offset:02d}]("))
 
-    def test_reg_ii_5_ist_aktuell(self):(self):
+    def test_reg_ii_5_ist_aktuell(self):
         diff = difference(ROOT / REG_II_5.path, render(ROOT, REG_II_5))
         if diff:
             self.fail(diff)
