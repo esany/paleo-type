@@ -3,7 +3,19 @@
 **Entwurf ENG-A-0126 · Nr. 632 · 28.12.2026**  
 Wie kann ich eine ausgelassene Korrektur entdecken, wenn ich ihren Namen gar nicht kenne? Der Abruf soll eine nachprüfbare Teilantwort geben und zeigen, was noch ungeklärt ist. Haben alle zugänglichen Quellen dieselbe Lücke und fehlt jede Spur, lässt sich die Existenz des fehlenden Belegs nicht feststellen.
 
-**0 von 71 TSV-Zeilen am vorgesehenen technischen Verbraucher nachgewiesen.** Die [vierte Blindprobe](#vierte-blindprobe) prüfte die [Abrufgrenze](#was-rechtfertigt-den-nächsten-abruf) und den Zeitbezug in zehn neuen [Sollfällen](prueffaelle.tsv). Die [dritte Blindprobe](#dritte-blindprobe) untersuchte an Agenten die [nach der zweiten Probe](#zweite-blindprobe) präzisierten Anforderungen an [Geltung vor der Freigabe](#gilt-der-beleg-zum-zielzeitpunkt) und [Grenzen für Zusatzabrufe](#wann-ist-ein-weiterer-abruf-nötig). Vorläufer sind die Agentenproben [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf). Unabhängige Prüfung und Implementierungsfreigabe offen. Diese Datei enthält Lösungen. Für Blindlesungen und verdeckte Versuche ist sie als Eingabe gesperrt.
+**0 von 71 TSV-Zeilen am vorgesehenen technischen Verbraucher nachgewiesen.** [Agentenproben](#herkunft) und unabhängige Abnahme getrennt halten. Enthält Lösungen. Für Blindlesungen und verdeckte Versuche gesperrt.
+
+## QA zu K04
+
+**Offen · nur lesend.** Die QA-Orchestrierung prüft, wer für die jeweilige Aussage zuständig ist, welches Werkzeug sie tatsächlich liest und welche doppelte Pflege entfallen kann. Nur den Befund zurückgeben. Keine Umsetzung, neue Forschung oder Freigabe. [Engineering-Stand](../../configuration.json).
+
+1. **Fachliche Prüfung.** [K04](#k04) an den [Originalstellen](#quellen) prüfen. Die [Verwerfung](#befund-am-originalbestand), ihre Begründung, die unsichere Arbeitslesung und die ausstehende Fachprüfung müssen getrennt belegbar bleiben.
+2. **Verbraucher.** [K04 und K04a](prueffaelle.tsv#L6-L7) mit dem [bestehenden Test](#herkunft) vergleichen. Findet ein Werkzeug die Korrektur (T), obwohl der Bericht (H) unverändert ist? Fehlt der Ausführungsbeleg, bleibt die Funktion ungeprüft. Ist T unzugänglich, nur den damaligen Bericht belegen und den Arbeitsstand offenlassen.
+3. **Doppelpflege.** [K04q3](prueffaelle.tsv#L57) dient als eigener Kontrollfall. Vom eingefrorenen [Soll](https://github.com/esany/paleo-type/blob/fcd4fe3c6c50f7011221b6dfa39dd3f58e9ae295/engineering/changes/kontextabruf/prueffaelle.tsv#L57) zur [Wertung von Lauf 28](https://github.com/esany/paleo-type/blob/2950a872546bf29225f79cbb5689713d8c3a131d/engineering/changes/kontextabruf/REQUIREMENTS.md#L541) gehen. Die Prüftabelle verweist auf die Auswertung. Eingabe, Abrufe und Antwort anhand der geschützten Versuchsspur prüfen.
+
+**Rückgabe** · Pro Aussage Fundstelle, Revision, Nutzung oder Lücke, Geltungsgrenze und offene Fachfrage. Bei unklarer Zuordnung beide Belege erhalten.
+
+**Herkunft** · Codex, 29.12.2026. Für Auftrag, Arbeitsweise und Versuchsspur in den zugänglichen privaten Repos den Zweig `qa/kontextabruf-20261228` wählen und in der README nach ENG-A-0126 suchen. Fehlenden Zugriff ausweisen.
 
 ## Einstieg ohne Altchat
 
@@ -163,6 +175,8 @@ Diese Zuordnung ist aus dem Textvergleich und den ausdrücklichen Korrekturen f�
 **Rückblick auf die erste Fassung** · [K03 im Vorgänger](https://github.com/esany/paleo-type/blob/2455ccd967e24964d00acf59988cbe8364b076be/engineering/changes/kontextabruf/prueffaelle.tsv#L4-L5) verlangte zwei Änderungen. Damit konnte der Vorbehalt auf H 19 → T 20 verschwinden, obwohl T 20 im verlinkten Bereich lag. Die bloße Verlinkung verhinderte das nicht. K03a entfernt genau dieses Zeichen der Unsicherheit. K04 prüfte nur einen schon benannten Nachfolger. K04a–i trennen Entdeckung, unvollständige Sicht und Fehlalarm. [K09 vorher](https://github.com/esany/paleo-type/blob/2455ccd967e24964d00acf59988cbe8364b076be/engineering/changes/kontextabruf/prueffaelle.tsv#L10) deckte Vorwissen der Person nicht ab. Diese Beobachtungen betreffen den Entwurf. Die Ursache eines möglichen Produktfehlers ist ungeprüft.
 
 ## Herkunft
+
+Die [vierte Blindprobe](#vierte-blindprobe) prüfte die [Abrufgrenze](#was-rechtfertigt-den-nächsten-abruf) und den Zeitbezug in zehn neuen [Sollfällen](prueffaelle.tsv). Die [dritte Blindprobe](#dritte-blindprobe) untersuchte an Agenten die [nach der zweiten Probe](#zweite-blindprobe) präzisierten Anforderungen an [Geltung vor der Freigabe](#gilt-der-beleg-zum-zielzeitpunkt) und [Grenzen für Zusatzabrufe](#wann-ist-ein-weiterer-abruf-nötig). Vorläufer sind die Agentenproben [K04j–l](#blindprobe-k04) und [K04m–x](#blindprobe-zum-belegbedarf). Unabhängige Prüfung und Implementierungsfreigabe offen.
 
 **Ist-Stand** · Der [lokale WK-1-Test](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tests/test_wk1.py#L13-L46) bildet drei Aussagen aus H ab. [Seine Kontrollen](https://github.com/esany/paleo-type/blob/edd702a463339e8cb5534a7c9c5f78f8008abd13/tests/test_wk1.py#L84-L132) prüfen unter anderem geänderte Bytes, Statusaufwertung und fehlende Einträge. Im [bestehenden Lauf auf M](https://github.com/esany/paleo-type/actions/runs/52010196740/job/160810533085) waren die beiden WK-1-Schritte erfolgreich. Die Suche nach einer weiteren Datei gehört nicht zu diesem Test. Der Lauf liefert keinen Nachweis für die hier formulierten Sollfälle.
 

@@ -21,6 +21,8 @@ Stand: 21.11.2026. Hier stehen nur Hinweise, wo der jeweilige Stand liegt; der S
 - **Systementwicklung:** Das Vorhaben SD-KA-01 ist abgeschlossen. Laut `engineering/configuration.json` gibt es keinen aktuellen Engineering-Fokus und keine laufende Änderung.
 - **Übergabestand des Prüfchats:** das offene Issue mit Label `uebergabe` ([#368](https://github.com/esany/paleo-type/issues/368)), jüngster Kommentar.
 
+**QA-Zweig · Kontextabruf** · [ENG-A-0126 / K04 · Auftrag und nächste Prüfung](engineering/changes/kontextabruf/REQUIREMENTS.md#qa-zu-k04). Enthält Lösungen. Bei einer Blindprüfung geschlossen lassen.
+
 ## Schichten des Repos
 
 - **METHODE** — `methodology/`, `AGENTS.md`, `DECISIONS.md`, `templates/`: wiederverwendbare wissenschaftliche und operative Regeln, Begründungen der Steuerung und Vorlagen.
