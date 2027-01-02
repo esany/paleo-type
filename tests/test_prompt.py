@@ -6,6 +6,20 @@ from tools import prompt
 
 
 class PromptCapabilityTests(unittest.TestCase):
+    def test_create_preserves_whitespace_at_source_boundaries(self) -> None:
+        source = "  Ändere nichts.\t\r\n"
+        self.assertIn(source, prompt.build_prompt(source, "paleo-type"))
+
+    def test_review_never_substitutes_inside_an_owner_quote(self) -> None:
+        source = "Vermeide „read everything“.\n"
+        self.assertIn(source, prompt.review_prompt(source)["prompt"])
+
+    def test_result_without_a_source_comparison_cannot_pass(self) -> None:
+        # A narrowed assignment and a matching answer can share the same omission.
+        checked = prompt.test_prompt("Prüfe nur A.", result="A geprüft. Alles erledigt.")
+        self.assertEqual("NEEDS_REVIEW", checked["status"])
+        self.assertIn("unverified-result", checked["findings"])
+
     def test_simple_non_repo_prompt_stays_simple(self) -> None:
         result = prompt.build_prompt("Improve this paragraph without changing its meaning.")
         self.assertIn("Improve this paragraph", result)
