@@ -41,9 +41,7 @@ Stand 02.01.2027. Gezielter Vergleich von Primärquellen und Praxisberichten. Ke
 
 ### Kleinstes prüfbares Interface
 
-**Als Eingabe dienen** Frage, Rolle, erlaubte Quellmenge, Repository und Revision, gegebenenfalls Projekt, REQ oder Befund und die betroffene Stelle. **Der Leseweg folgt dieser Reihenfolge**
-
-exakte ID → aktuelle Zuständigkeit oder historische Fassung → prüfbarer Quellbeleg → ausdrücklich begründete Abhängigkeiten und Gegenbelege → begrenzte Handlung. **Zurückgegeben werden** Aussageart, Geltung, Herkunft mit Commit, Pfad, Blob und Locator, offene Prüfung, Gegenposition, Nachfolger und zulässige Folge. Fehlende, mehrdeutige oder veraltete Ziele bleiben mit Grund sichtbar. Keine Auswahl nach Zeitstempel allein.
+**Als Eingabe dienen** Frage, Rolle, erlaubte Quellmenge, Repository und Revision, gegebenenfalls Projekt, REQ oder Befund und die betroffene Stelle. Der Leseweg beginnt bei der exakten ID und führt über die zuständige Fassung zum prüfbaren Quellbeleg. Ausdrücklich begründete Abhängigkeiten und Gegenbelege begrenzen die Handlung. **Zurückgegeben werden** Aussageart, Geltung, Herkunft mit Commit, Pfad, Blob und Locator, offene Prüfung, Gegenposition, Nachfolger und zulässige Folge. Fehlende, mehrdeutige oder veraltete Ziele bleiben mit Grund sichtbar. Keine Auswahl nach Zeitstempel allein.
 
 **Beispiel für einen Verbraucher.** REQ-EDIT-008 verweist auf zwei Tests. Der Entwickler bekommt den Vergleich der erzeugten Ansichten und den zugeordneten Lauf, sofern vorhanden. Die Frage nach der inhaltlichen Entsprechung braucht dagegen die aktuelle Kollation. Die Frage nach der Nutzbarkeit braucht einen Gebrauchstest. Ein späterer Blobwechsel lässt den alten Lauf historisch prüfbar, seine Übertragbarkeit bleibt offen.
 

@@ -85,3 +85,15 @@ REL-0083	artifact:ENG-A-0122	affects	github-issue:esany/paleo-type#293	accepted	
 REL-0084	artifact:ENG-A-0122	affects	github-issue:esany/paleo-type#308	accepted	artifact:ENG-A-0122
 REL-0085	artifact:ENG-A-0122	affects	github-issue:esany/paleo-type#267	accepted	artifact:ENG-A-0122
 REL-0086	artifact:ENG-A-0122	affects	github-issue:esany/paleo-type#292	accepted	artifact:ENG-A-0122
+REL-0087	artifact:ENG-A-0129	derived-from	artifact:ENG-A-0126	candidate	artifact:ENG-A-0129
+REL-0088	artifact:ENG-A-0129	describes	github-issue:esany/paleo-type#432	candidate	artifact:ENG-A-0129
+REL-0089	artifact:ENG-A-0130	supports	artifact:ENG-A-0129	candidate	artifact:ENG-A-0130
+REL-0090	artifact:ENG-A-0131	supports	artifact:ENG-A-0129	candidate	artifact:ENG-A-0131
+REL-0091	artifact:ENG-A-0132	derived-from	artifact:ENG-A-0128	candidate	artifact:ENG-A-0132
+REL-0092	artifact:ENG-A-0132	affects	finding:F44	candidate	artifact:ENG-A-0132
+REL-0093	artifact:ENG-A-0132	describes	artifact:ENG-A-0125	candidate	artifact:ENG-A-0132
+REL-0094	artifact:ENG-A-0133	derived-from	artifact:ENG-A-0132	candidate	artifact:ENG-A-0133
+REL-0095	artifact:ENG-A-0133	derived-from	artifact:ENG-A-0130	candidate	artifact:ENG-A-0133
+REL-0096	artifact:ENG-A-0133	derived-from	artifact:ENG-A-0131	candidate	artifact:ENG-A-0133
+REL-0097	artifact:ENG-A-0127	describes	artifact:ENG-A-0124	candidate	artifact:ENG-A-0127
+REL-0098	artifact:ENG-A-0128	affects	github-issue:esany/paleo-type#272	candidate	artifact:ENG-A-0128

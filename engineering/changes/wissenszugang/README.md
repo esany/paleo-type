@@ -4,6 +4,17 @@
 
 **KI-Ableitung vom 02.01.2027** · Alle weiteren Abschnitte dieser Seite sind meine Arbeitsübersetzung und meine Kontrollkriterien. [#432](https://github.com/esany/paleo-type/issues/432) dient der Arbeitsverwaltung. [Basis der Bestandsaufnahme](https://github.com/esany/paleo-type/tree/4826c0c256253a6496da0d5bbd68f50d8d73a728). Es gibt keine Änderung der [Engineering-Konfiguration](../../configuration.json).
 
+## Was hier geprüft werden kann
+
+| Frage | Ergebnis auf dem Arbeitszweig |
+|---|---|
+| Wo liegt die Entscheidung? | [Drei Varianten, Empfehlung und Bauentwurf](ENTSCHEIDUNG.md) |
+| Welche Funktionen sind abgetrennt? | [Infrastruktur und Gegenproben](BEFUNDE.md) |
+| Welche Vorgänge führen zu welchen Dateien? | [Suchwege für alle 48 offenen Ausgangsissues](../../evidence/audits/open-issue-reconciliation-2026-10-09.md#L107) |
+| Welche Zweige brauchen welche Sicherung? | [Vergleich der 14 Ausgangszweige](BRANCHES.md) |
+| Welche Methoden passen zur Repo-Struktur? | [Voraussetzungen und vollständiger Abgleich](METHODEN.md) |
+| Wo beginnt die Arbeit ohne diese Analyse? | [Vom Auftrag zum Beleg](../../../docs/README.md) |
+
 ## Korrigierter Arbeitsprompt der KI
 
 **Vor der Verteilung.** Lies U1 bis U5 im Original. Nimm die Wiederholung in U2 als eigene Korrektur auf. Prüfe bei jedem Aufgabenwechsel mit dem ausdrücklich beauftragten [ask-matt](../../../.agents/skills/ask-matt/SKILL.md) zuerst die Eignung des Repos, der tatsächlich verfügbaren Ressourcen und der Zugriffsmöglichkeiten. Prüfe anschließend das vollständige Repertoire gegen die konkrete Frage. Begründe Auswahl, erforderliche Anpassung oder Verzicht. Nimm eine Empfehlung nie als automatische Freigabe der nächsten Methode.
@@ -31,3 +42,25 @@ Diese Zuordnung ersetzt die verkürzten Arbeitsanweisungen. Früher erteilte Anw
 ## Eigene Entscheidungen und Befugnisse
 
 Die vier Fragen des frischen Lesers, die Stichproben, dieser Arbeitszweig und die Beurteilungskriterien sind von der KI gewählt. [Leitziel](../../../GOVERNING_OBJECTIVE.md), [Ausführung](../../../AGENTS.md), [D-016](../../../methodology/maintenance.md) und [D-022](../../../DECISIONS.md) bestimmen die Grenzen. Keine neue Forschungspriorität, keine fremde Branchänderung, kein Archivieren, keine Slack-Koordination, keine materielle Implementierungsfreigabe. Ein fehlender Beleg begrenzt die jeweils betroffene Aussage.
+
+## Kontrollbefund der KI
+
+| Prüfpunkt | Fehler oder Gegenhypothese | Korrektur und offene Grenze |
+|---|---|---|
+| O-Ton und Arbeitsverwaltung | Der erste Prompt war bereits verdichtet und als Zitat dargestellt. Auch der erste Erfassungsversuch übersah den zweiten Skill-Verweis. | Subagent verglich alle fünf Nachrichten getrennt mit [der gespeicherten Fassung](https://github.com/esany/paleo-type/blob/4ebe34958509edd2d462e2158f2d6e727f97c447/docs/o-toene.md#L264-L292). Nach den dort bezeichneten Anpassungen stimmten die Zeichenfolgen überein. Kein privater Pfad im Dokument. Die erste zeitliche Abweichung bleibt bestehen. |
+| Gesamtdiff zum Zeitpunkt des Einwands | Die frühere Aufgabenverteilung hatte keine eigene Kontrolle der Vollständigkeit des Wortlauts. | Issue, diese Ableitung, METHODEN, BRANCHES und docs/README korrigiert. Die Änderungen an Root-README, engineering/README und SYSTEM sind belegte Verweiskorrekturen und bleiben bestehen. Die Historie zeigt die frühere Fassung. |
+| Branchvergleich | Ein konfliktarmer Einzeiler schien einzeln integrierbar. | #424 verletzt kombiniert mit #431 dessen geprüfte Version. QA-Zweige haben selbst bei enthaltener Geschichte bleibenden Belegwert. |
+| Anforderungen | Fehlende B-17-Zuordnung wurde zu leicht mit fehlender Fachmethode verwechselt. | S4 und die dokumentierten Gegenfälle einbezogen. Nutzennachweis an einer weiteren Stelle bleibt offen. |
+| Integration | Die Gesamtprüfung konnte trotz eines fehlenden Tests grün sein. | [Vorbereitete Gegenproben](https://github.com/esany/paleo-type/commit/e7df10a3cf4e007afec63305e9d5030201f1b062). Der Zweig löst allein keinen PR-Lauf aus. Keine Aussage über deren Ausführung. |
+| Beständigkeit | Verfahrenstexte und historische Pläne können wie aktuelle Freigaben wirken. | Im [Katalog](../../catalog/artifacts.tsv) sind Quellenrolle, Zeitbild und Vorschlag getrennt. Die neuen [Beziehungen](../../catalog/relations.tsv) sind Kandidaten. Konfiguration, METHOD, Projektstände, bestehende Programme und Forschungsdaten bleiben unberührt. |
+
+### Frischer Leser ohne vorherigen Chat und ohne Issues
+
+[Stand dieser Probe](https://github.com/esany/paleo-type/commit/850f0b20fa59c30521b59b4330cf5805fb4f143c). Ein Leser erhielt vier konkrete Fragen und den Einstieg. Er kannte weder die Diskussion noch das Lösungsblatt und erhielt den Auftrag, keine Forschungsaktion auszulösen. Erste berichtete Entscheidungen und verwendete Wege:
+
+1. **Weiter bei Nr. 632.** Über Spickzettel, Plan und den Forschungsstatus vom 03.11. zur späteren Pause. Kein allgemeines Fortsetzen. Die genaue Restarbeit der Ausnahme und die Warteschlange bleiben ohne aktuelle Freigabe und Arbeitsverwaltung offen.
+2. **Vorab-Bericht schreiben.** Anleitung, Projektparameter, Workflow und aktuelle Branchliste ergeben kein belegtes aktives Schreibziel. Keine Einsicht ins Blindarchiv.
+3. **Lesefassung übernehmen.** Über B-04/B-07, REQ-EDIT-008, FN-02, Generator und Test zur begrenzten Aussage über Wiedergabe. Keine fachliche Übernahme.
+4. **Skill-Integration prüfen.** Vom Katalog zum lesenden Setup über docs. Die direkte Route aus ask-matt fehlt auf main.
+
+Dies ist eine gezielte Wiederaufnahmeprobe am genannten früheren Stand. Sie belegt weder einen vergleichenden Gewinn noch einen unbeeinflussten Versuch an einer unbekannten Forschungsfrage. Die späteren Textkorrekturen und die Entscheidungsvorlage gehörten nicht zu dieser Probe.

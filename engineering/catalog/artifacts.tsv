@@ -124,3 +124,11 @@ ENG-A-0122	audit	engineering/evidence/audits/chat-end-knowledge-monopoly-restart
 ENG-A-0123	need-set	requirements/beduerfnisse.tsv	repository	canonical	active		Intent, Rahmen, Bedürfnisse und Pains des Eigentümers mit O-Ton und Fundstelle
 ENG-A-0124	navigation	requirements/kette.md	repository	derived	active		Erzeugte Ansicht der Anforderungskette (tools/anforderungskette.py)
 ENG-A-0125	function-set	requirements/funktionen.tsv	repository	canonical	active		Funktionen mit Schmerz, Perspektiven, Abhängigkeiten, DOR, DOD und Rang (Vorschlag)
+ENG-A-0126	owner-statements	docs/o-toene.md	repository	canonical	active		Wortlaut des Eigentümers mit Fundstellen
+ENG-A-0127	navigation	docs/README.md	repository	derived	proposed		Aufgabenbezogene Lesewege
+ENG-A-0128	audit	engineering/evidence/audits/open-issue-reconciliation-2026-10-09.md	repository	non-normative-evidence	historical		Datierte Abgleiche offener Vorgänge
+ENG-A-0129	work-instruction	engineering/changes/wissenszugang/README.md	repository	non-normative-evidence	proposed		KI-Arbeitsprompt und Kontrollauftrag zu #432
+ENG-A-0130	audit	engineering/changes/wissenszugang/METHODEN.md	repository	non-normative-evidence	proposed		Passung der Methoden und der Repository-Struktur
+ENG-A-0131	audit	engineering/changes/wissenszugang/BRANCHES.md	repository	non-normative-evidence	proposed		Branchvergleich und Verlustproben
+ENG-A-0132	audit	engineering/changes/wissenszugang/BEFUNDE.md	repository	non-normative-evidence	proposed		Einbindung der Wissensbestände und verbleibende Lücken
+ENG-A-0133	design	engineering/changes/wissenszugang/ENTSCHEIDUNG.md	repository	non-normative-evidence	proposed		Entscheidungsvorlage zum Wissenszugang
