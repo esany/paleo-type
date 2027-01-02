@@ -64,3 +64,9 @@ Die vier Fragen des frischen Lesers, die Stichproben, dieser Arbeitszweig und di
 4. **Skill-Integration prüfen.** Vom Katalog zum lesenden Setup über docs. Die direkte Route aus ask-matt fehlt auf main.
 
 Dies ist eine gezielte Wiederaufnahmeprobe am genannten früheren Stand. Sie belegt weder einen vergleichenden Gewinn noch einen unbeeinflussten Versuch an einer unbekannten Forschungsfrage. Die späteren Textkorrekturen und die Entscheidungsvorlage gehörten nicht zu dieser Probe.
+
+### Zweiter Leser ohne Issue-Verlauf
+
+Ein weiterer Leser begann ohne Chatgeschichte auf [c591dd8a](https://github.com/esany/paleo-type/tree/c591dd8a2c4c8991012b1eb0bc1378233a66d38d). Über die allgemeine Vorgangssuche fand er die Abgrenzung des archivierten Paketprüfers vom heutigen Dateiabgleich und die Aussagegrenze von work_return. Er leitete weder eine vorliegende Registrierung noch einen automatischen Wiederanlauf ab. Er konnte Original und KI-Vorschlag unterscheiden. Die fehlenden direkten Einstiege für Paket und Unterbrechung wurden daraufhin ergänzt.
+
+**Neuer Gegenbefund zu P-10.** Bei I-01 steht eine umformulierte Aussage neben dem Status `wörtlich`. Im Ausgangsstand tragen 22 Zeilen diesen Status. Keine der 22 vollständigen Spaltenangaben `aussage` kommt als identische zusammenhängende Zeichenfolge in der damaligen O-Ton-Datei vor. Das misst Textgleichheit und sagt nichts über die Güte der Paraphrase aus. Die [Lesehilfe](../../../requirements/README.md) führt deshalb direkt zum vollständigen Abschnitt. Die erzeugte Ansicht und die historischen Statuswerte bleiben unverändert. Eine eindeutige Darstellung direkt in der generierten Ausgabe ist noch offen.

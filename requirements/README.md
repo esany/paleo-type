@@ -10,9 +10,13 @@ A file's presence under `requirements/` is **not** by itself evidence that it is
 
 ## Anforderungskette (seit 22.11.2026)
 
-Hier steht die Kette **Intent → Bedürfnis → Pain → Anforderung → Prüfung** an einer Stelle:
+**Wessen Worte sind das?** Für ein Zitat zählt der [vollständige Abschnitt in den O-Tönen](../docs/o-toene.md). Die Spalte `aussage` enthält KI-Formulierungen. Auch bei `status = wörtlich` belegt der Status keine Zeichenidentität. `o_ton` enthält ausgewählte Textteile. `fundstelle` führt zum Kontext. Die [erzeugte Ansicht](kette.md) zeigt mit `first_quote` jeweils nur den ersten Ausschnitt.
 
-- `beduerfnisse.tsv`: Intent, Rahmenbedingungen, Bedürfnisse und Pains des Eigentümers. Jede Zeile nennt den O-Ton und seinen Abschnitt in `docs/o-toene.md`. Die Aussage daneben ist eine Ableitung der KI, gekennzeichnet als `wörtlich` (gibt den O-Ton nur wieder), `abgeleitet` (deutet ihn) oder `Hypothese`.
+Bei **I-01** lässt sich das direkt prüfen. Vergleiche die [erste Datenzeile](beduerfnisse.tsv#L2) mit dem [vollständigen Ziel vom 21.11.2026](../docs/o-toene.md#L98-L100). Der Ausschnitt endet vor dem Schluss der Aussage. Wer die KI-Kurzfassung als Nutzerzitat weitergibt, verliert genau diese Unterscheidung.
+
+Die Kette verbindet **Intent → Bedürfnis → Pain → Anforderung → Prüfung**.
+
+- [beduerfnisse.tsv](beduerfnisse.tsv) führt Intent, Rahmenbedingungen, Bedürfnisse und Pains. Die bisherigen Kennzeichnungen `wörtlich`, `abgeleitet` und `Hypothese` geben die damalige Einschätzung der KI zur Art ihrer Ableitung wieder.
 - `domain-requirements.tsv`: die Anforderungen der Fächer, ergänzt um sechs Spalten:
   - `kurz`: deutsche Kurzbezeichnung;
   - `need_ids`: welchem Bedürfnis, Pain oder welcher Rahmenbedingung die Anforderung dient, oder `fach`, wenn nur ein Fach sie begründet;
