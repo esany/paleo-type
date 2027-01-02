@@ -1,30 +1,33 @@
 # Wissenszugang für die Arbeit an paleo-type
 
-**Prüfauftrag vom 02.01.2027** · [Ausgangsstand](https://github.com/esany/paleo-type/tree/4826c0c256253a6496da0d5bbd68f50d8d73a728) · Analyse und Vorbereitung einer Entscheidung. Dieser Entwurf begründet weder eine laufende Änderung in der [Konfiguration](../../configuration.json) noch einen Forschungsauftrag.
+**Original des Eigentümers** · [Fünf Beiträge, einschließlich der Korrekturen](../../../docs/o-toene.md#L264-L292) · [Unveränderliche Fassung](https://github.com/esany/paleo-type/blob/4ebe34958509edd2d462e2158f2d6e727f97c447/docs/o-toene.md#L264-L292)
 
-## Arbeitsauftrag für die erneute Prüfung
+**KI-Ableitung vom 02.01.2027** · Alle weiteren Abschnitte dieser Seite sind meine Arbeitsübersetzung und meine Kontrollkriterien. [#432](https://github.com/esany/paleo-type/issues/432) dient der Arbeitsverwaltung. [Basis der Bestandsaufnahme](https://github.com/esany/paleo-type/tree/4826c0c256253a6496da0d5bbd68f50d8d73a728). Es gibt keine Änderung der [Engineering-Konfiguration](../../configuration.json).
 
-> Arbeite als frischer Orchestrator von paleo-type. Rekonstruiere aus den aktuellen Zuständigkeiten, welches wissenschaftliche Ergebnis die Infrastruktur tragen soll, welche Entscheidungen gelten und was offen ist. Halte den Bezug zu einem gemeinsamen Ausgangsstand. Prüfe jede Abweichung vor der Übernahme.
->
-> 1. Ordne jeder Frage einen Verantwortlichen, Zugriffe, Gegenprobe und überprüfbares Ergebnis zu. Suche unbesetzte Aufgaben, gemeinsame Vorannahmen, fehlende Ressourcen und ungeprüfte Agentenaussagen. Schließe behebbare Lücken und wiederhole die Probe.
-> 2. Verfolge Bedarf, Methode, Daten, Werkzeuge, Tests, Entscheidungen und Gebrauch in beiden Richtungen. Unterscheide Archiv, schlechte Auffindbarkeit, unterbrochene Einbindung und Überholung. Belege Ursachen und Verlustrisiko.
-> 3. Vergleiche jeden Branch nach Inhalt, Historie, Ziel, Abhängigkeit und Erhaltungsbedarf. Begründe Integration, Teilübernahme, Archiv oder Löschung einzeln. Schütze laufende Arbeit.
-> 4. Ermittle ohne alten Chat oder Issue-Verlauf, welche Entscheidung noch möglich ist. Erschließe Wissen aus offenen und geschlossenen Vorgängen. Trenne Befund, Vorschlag, Freigabe und Nachweis.
-> 5. Vergleiche aktuelle Ansätze anhand derselben fachlichen, technischen und organisatorischen Anforderungen. Berücksichtige Mehragentenarbeit, Erweiterung, Aufwand, Fehlerrisiken und Rückweg. Nenne Befunde, die die Empfehlung ändern würden.
-> 6. Liefere nutzbare Einstiege, Spezifikation, konkrete Testfälle und entscheidbare Optionen. Prüfe den Wiedereinstieg aus einem frischen Kontext. Überlasse materielle Entscheidungen zu Architektur, Forschung, Übernahme und Löschung dem Eigentümer.
->
-> Vor Zusammenführung und Abschluss vergleiche Auftrag, Teilantwort, Originalbeleg und tatsächliche Wirkung. Trenne belegt, korrigiert, erneut geprüft und offen.
+## Korrigierter Arbeitsprompt der KI
 
-Dieser Auftrag korrigiert die erste, zu kurze Aufgabenverteilung. Die ersten drei Leser erbten Kontext. Ihre Übereinstimmung zählt weder als unabhängige Bestätigung noch als blinde Gebrauchsprobe.
+**Vor der Verteilung.** Lies U1 bis U5 im Original. Nimm die Wiederholung in U2 als eigene Korrektur auf. Prüfe bei jedem Aufgabenwechsel mit dem ausdrücklich beauftragten [ask-matt](../../../.agents/skills/ask-matt/SKILL.md) zuerst die Eignung des Repos, der tatsächlich verfügbaren Ressourcen und der Zugriffsmöglichkeiten. Prüfe anschließend das vollständige Repertoire gegen die konkrete Frage. Begründe Auswahl, erforderliche Anpassung oder Verzicht. Nimm eine Empfehlung nie als automatische Freigabe der nächsten Methode.
 
-## Arbeitsteilung und Rückkehr
+**Gesamtergebnis.** Erarbeite als frischer, ganzheitlich und systemisch arbeitender transdisziplinärer Orchestrator mit mehreren Agenten ein tiefes Istbild. Verfolge den Nutzen für die Arbeit an historischen Quellen durch Fachmethoden, Daten, Entwicklung, Technik, menschliche Kontrolle und Gebrauch. Prüfe für sämtliche Strukturbereiche, welche Verbraucher sie erreichen, wo Verbindungen fehlen, warum das geschah und welche zentralen Konzepte verloren gehen könnten. Trenne bewusste Historie, fehlende Auffindbarkeit, unterbrochene Nutzung, belegte Überholung und ungeklärte Fälle. Prüfe jeden Branch auf Zusammenlegung, Übernahme auf main, Archivierung und Löschbarkeit.
 
-| Verantwortung | Benötigte Quelle | Probe gegen die eigene Annahme | Rückgabe |
-|---|---|---|---|
-| Leitung | Leitziel, Regeln, Konfiguration, Zuständigkeiten, vollständiger Baum, GitHub-Sammlungen | Ausfallsimulation ohne Issue-Verlauf, Abgleich Index gegen Original und Gegenbeispiel | Entscheidung, Korrektur oder belegte Grenze pro Befund |
-| Branchvergleich | Refs, Tags, PR-Ziele, Commit- und Dateidifferenzen, Archivregeln | Enthaltene Historie gegen abweichende Inhalte und lebende Verbraucher prüfen | Erhaltungsbedingung pro Kopf |
-| Anforderungen | O-Ton, Bedürfnisse, Anforderungen, Funktion, Methode, Issues, Test | Fehlt nur der Verweis oder die fachliche Fähigkeit selbst? | Ein konkreter Weg samt Fehlentscheidung und Gegenfall |
-| Integration | Aufrufer, Vertrag, Tests, Jobprotokoll | Grüner Lauf mit ungültigem Nachweis, Archiv mit aktivem Verbraucher | Ausführbare und fachliche Grenze getrennt |
-| Frischer Leser | Ausschließlich Einstieg am Arbeitsstand, dann freigegebene Dateien | Ohne Lösungsblatt und ohne Issue-Verlauf den ersten zulässigen Schritt begründen | Verwendete Fundstellen, Irrweg und Restfrage |
+**Wissen für die Entwicklung.** Prüfe die vom Eigentümer benannten Probleme im Doc-Ordner, in den übrigen Repostrukturen und in den Issues. Bestimme, welcher konkrete Entscheid ohne dieses Wissen falsch ausfallen kann. Mache den nötigen Kontext für Entwickler und Agenten direkt nutzbar. Vergleiche aktuelle Ansätze für multiagentische Dokumentation, Spezifikationen und Wissensbasis an den tatsächlichen Anforderungen und Entwicklungsperspektiven. Lege offene Fragen, Unsicherheit, Vorzugsvariante, Alternativen und Gegenbedingungen vor. Bereite die Infrastruktur und Architektur mit überprüfbaren Beispielen so vor, dass nach der Entscheidung gebaut werden kann.
 
-**Arbeitsgrenze.** GitHub-Connector für Repository und Belege, GitHub Actions für Testläufe. Keine lokale Kopie. Kein Eingriff in private Bestände, Blindmaterial, Priorität, Projektdateien, fremde Branches oder Slack. Bei abweichendem Stand betroffene Zuordnung neu prüfen. Bei einem fehlenden Beleg die betroffene Aussage begrenzen. Keine Entwicklung einer materiell neuen Architektur vor [D-016](../../../methodology/maintenance.md). Rückkehr zur Eigentümerentscheidung, sobald Varianten, Verluste und prüfbare Annahmekriterien vorliegen.
+**Kontrollschleife.** Zerlege den Auftrag im Issue in einzeln überprüfbare Teile. Ordne jeder Agentenarbeit ihren Originalbezug zu. Prüfe vor Ausgabe, bei Rückgabe und vor Abschluss auf Sinnverschiebung, Auslassung, zusätzliche Vorgaben, Lücken der eigenen Ressourcen und gemeinsam geerbte Annahmen. Schließe behebbare Lücken funktional und prüfe das Ergebnis nochmals am Verbraucher. Bei einer Abweichung die betroffene Ableitung und alle von ihr abhängigen Aussagen korrigieren. Beschreibe verbleibende Grenzen, ohne sie durch Teilabschlüsse zu verdecken.
+
+## Korrektur der Teilaufträge und ihrer Reichweite
+
+Diese Zuordnung ersetzt die verkürzten Arbeitsanweisungen. Früher erteilte Anweisungen bleiben als Vorgeschichte erkennbar. Jede Zeile benennt eine KI-seitig gewählte Probe.
+
+| Original | Verantwortlich und korrigierter Prüfauftrag | Grenze der bisherigen Arbeit |
+|---|---|---|
+| [U1, erster Absatz](../../../docs/o-toene.md#L269-L271) und [U2](../../../docs/o-toene.md#L278-L283) | Leitung und alle Leser gleichen Umfang, Ressourcen und Resultate mit dem Wortlaut ab. | Die erste Kurzform und der nachgereichte sechsteilige Prompt waren KI-Ableitungen. Der geforderte Zeitpunkt vor Arbeitsbeginn wurde verfehlt und lässt sich rückwirkend nicht erfüllen. |
+| [U1, zweiter Absatz](../../../docs/o-toene.md#L274) | Integration verfolgt Methode → Modell → Umsetzung → Wirkung und zurück. Die Leitung prüft insbesondere verwaiste Konzepte, Alternativerklärungen und fachlichen Verlust. | Nur technische Aufrufer zu zählen wäre zu eng. Die gezielten Fallprüfungen sind keine semantische Vollprüfung aller Dateien. |
+| [U1, Branchfragen](../../../docs/o-toene.md#L274) | Branchvergleich prüft jedes Ziel und vorhandene Gegenbelege, auch historische und externe Abhängigkeiten. | [Branchmatrix](BRANCHES.md). Entbehrlicher Arbeitszweig kann weiterhin benötigter Beleg sein. Die Frage nach Löschbarkeit ist keine Löschanweisung. |
+| [U1, dritter Absatz](../../../docs/o-toene.md#L276) | Anforderungsprüfung und Leitung untersuchen Wissensmonopole in Dateien und Diskussionen einschließlich des Nutzens in einer nächsten Aufgabe. Die Leitung verantwortet zusätzlich aktuelle Forschung, Alternativen und Bauvorbereitung. | Die frühere Mindestprobe von je einem positiven und negativen Fall war eine eigene Einschränkung. Sie entfällt als Abschlussmaßstab. |
+| [U3](../../../docs/o-toene.md#L285-L286) | Leitung prüft jedes Teilresultat im [Issue](https://github.com/esany/paleo-type/issues/432) mit Quelle, Ergebnis und offenem Rest. | Die Einteilung und Anzahl der Pakete sind meine Wahl. Die Arbeitsverwaltung ersetzt keine Fachentscheidung. |
+| [U4](../../../docs/o-toene.md#L288-L289) | Leitung prüft zuerst Repository und Zugriff, dann das Repertoire und die passende Unterstützung für die konkrete Teilaufgabe. | [Passungsprüfung](METHODEN.md). Eine vorhandene Anleitung beweist keine native Ausführung. |
+| [U5](../../../docs/o-toene.md#L291-L292) | Ein eigener Subagent vergleicht Nutzertexte direkt mit Issue, Aufträgen und vollständigem Dateidiff. Leitung korrigiert und lässt rücklesen. | Der Subagent kennt die Sitzung. Der getrennte frische Leser hatte nur vier Gebrauchsfragen und kann den O-Ton nicht bestätigen. |
+
+## Eigene Entscheidungen und Befugnisse
+
+Die vier Fragen des frischen Lesers, die Stichproben, dieser Arbeitszweig und die Beurteilungskriterien sind von der KI gewählt. [Leitziel](../../../GOVERNING_OBJECTIVE.md), [Ausführung](../../../AGENTS.md), [D-016](../../../methodology/maintenance.md) und [D-022](../../../DECISIONS.md) bestimmen die Grenzen. Keine neue Forschungspriorität, keine fremde Branchänderung, kein Archivieren, keine Slack-Koordination, keine materielle Implementierungsfreigabe. Ein fehlender Beleg begrenzt die jeweils betroffene Aussage.

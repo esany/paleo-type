@@ -1,6 +1,6 @@
 # Welche Methode passt und was trägt das Repository?
 
-[Prüfauftrag](README.md) · [Katalog](../../../.agents/README.md) · [Regeln](../../../AGENTS.md) · [Ausgangsstand](https://github.com/esany/paleo-type/tree/4826c0c256253a6496da0d5bbd68f50d8d73a728)
+**KI-Bewertung zu [U4](../../../docs/o-toene.md#L288-L289)** · [Abgeleiteter Prüfauftrag](README.md) · [Katalog](../../../.agents/README.md) · [Regeln](../../../AGENTS.md) · [Ausgangsstand](https://github.com/esany/paleo-type/tree/4826c0c256253a6496da0d5bbd68f50d8d73a728)
 
 ## Vorprüfung der Voraussetzungen
 
@@ -8,13 +8,15 @@
 
 | Voraussetzung | Tatsächlicher Befund | Konsequenz |
 |---|---|---|
-| Herkunft und Umfang | [Manifest 1.3.2](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/.claude-plugin/plugin.json) gegen vollständige Bäume. 27 Namen, 78 Dateien in den ausgewählten Upstream-Ordnern. Auf main 60 davon vorhanden, 11 bytegleich nach Git-Blob, 49 angepasst, 18 ausgelassen. | Namen, SKILL.md, Beschreibungen, YAML und explizite Beschränkung für alle 27 abgeglichen. Der [Installationstest](../../../tests/test_pocock_skills.py) zählt Katalogeinträge. Fremde oder fehlende Nebenpfade sind damit allein nicht vollständig geprüft. |
+| Herkunft und Umfang | [Manifest 1.3.2](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/.claude-plugin/plugin.json) gegen vollständige Bäume. 27 Namen, 78 Dateien in den ausgewählten Upstream-Ordnern. Auf main 60 davon vorhanden, 11 mit identischem Git-Blob, 49 angepasst, 18 ausgelassen. | Namen, SKILL.md, Beschreibungen, YAML und explizite Beschränkung für alle 27 abgeglichen. Der [Installationstest](../../../tests/test_pocock_skills.py) zählt Katalogeinträge. Fremde oder fehlende Nebenpfade sind damit allein nicht vollständig geprüft. |
 | Bewusste Kürzung oder Verlust | Ausgelassen sind fünf Setup-Vorlagen, je zwei Dateien zu Domänenmodell, Prototyp und Triage, drei Lehrvorlagen und je eine Datei für ask-matt, Diagnose, Architektur und Wizard. | Keine pauschale Nachinstallation. Shell-Aktionen und zweite Ablagen widersprechen der Adaption. Für die fehlende Phasenhilfe muss der Aufgabenwechsel ausdrücklich beurteilt werden. |
 | Issue, Triage, Fachbegriffe | [Workflow](../../../methodology/workflow.md), [Spickzettel](../../../SPICKZETTEL.md), [D-019](../../../DECISIONS.md) und lokale Verträge erreichbar. | GitHub-Status begründet weder fachliche Geltung noch Priorität. Ein gleich benanntes Label wie wontfix wird nicht automatisch gesetzt. |
 | Aufrufwege | 27 explizite Methoden und das implizite savesax. Unter den 26 übrigen Pocock-Methoden benennt ask-matt auf main 23 unmittelbar. grilling ist über die Interviewmethoden erreichbar. Setup und wizard fehlen als direkte Auswahl. | Der Einstieg über den Katalog funktioniert. Native Erkennung, Treffer ohne Namen und tatsächliche Verwendung im Zielhost sind separat zu prüfen. Der ausdrücklich übergebene lokale Einstieg belegt nur diesen einen Zugriff. |
 | Zugriff und Prüfung | GitHub-Connector kann Dateien lesen, Arbeitsstände schreiben und vorhandene Läufe belegen. [source-contract](../../../.github/workflows/source-contract.yml) läuft für PR-Ereignisse und Push auf main. | Ein Arbeitsbranch allein löst diese Prüfung nicht aus. Keine lokale Ersatzprüfung. Keine Aussage über eine bestandene Regression ohne zugeordneten Lauf. |
 
 ## Auswahl nach Aufgabe
+
+Die folgenden Einsatzgrenzen sind mein Abgleich der Anleitungen mit dem Auftrag. Bei einer anderen Teilfrage ist die Passung erneut zu prüfen. Aus dem ausdrücklichen Aufruf von ask-matt folgt keine Umstellung der 27 Methoden auf automatischen Start.
 
 | Methode | Zweck | Passung und Grenze |
 |---|---|---|
