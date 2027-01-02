@@ -10,15 +10,13 @@ Diese README ist die **Orientierungs- und Leseweg-Ansicht** des Repos. Sie ist k
 
 Die wörtlichen Aussagen des Eigentümers stehen gesammelt in [`docs/o-toene.md`](docs/o-toene.md), getrennt von allem KI-Text.
 
-**[Vom Auftrag zum Beleg](docs/README.md)** · Forschungsstand, Anforderungen, Entwicklung, Prüfwege und Methodenwahl
-
 ## Aktuelle Lage
 
-Orientierung vom 21.11.2026, Archivverweis am 02.01.2027 geprüft. Maßgeblich sind die jeweiligen Eigentümer.
+Stand: 21.11.2026. Hier stehen nur Hinweise, wo der jeweilige Stand liegt; der Stand selbst steht bei seinem Eigentümer.
 
 - **Aktives Projekt:** `projects/ssta-20578-nr-632/` (Sächsisches Staatsarchiv, 20578, Nr. 632), laut [`SPICKZETTEL.md`](SPICKZETTEL.md).
 - **Forschungspause:** Die Forschung an Nr. 632 ruht seit dem 03.11.2026; der Eigentümer hat das am 14.11.2026 bestätigt. Maßgeblich ist Issue [#399](https://github.com/esany/paleo-type/issues/399). Seit dem 21.11.2026 gilt eine einzige Ausnahme: ein Durchgang am Gesuch 0104R–0107L. Was dazu gehört, steht in [#399](https://github.com/esany/paleo-type/issues/399#issuecomment-7066954647). Ganz endet die Pause erst durch Entscheidung des Eigentümers.
-- **Wo die Forschung zu Nr. 632 liegt:** nicht auf `main`, sondern auf dem Branch `research/nr632-transcription-t0-t1-20261030` (Entwurfs-PR [#359](https://github.com/esany/paleo-type/pull/359)). Der Rückkehrpunkt ist die dortige `projects/ssta-20578-nr-632/STATUS.md`. Die gleichnamige Datei auf `main` ist vom 30.10.2026 und nicht der aktuelle Stand. Der frühere Branch `review/nr632-gegenlesung-vorab` ist archiviert. Der Endstand trägt den Tag `archiv/review/nr632-gegenlesung-vorab-endstand-20261201` (Commit `40d143bfc746da94b72d4d6dd1ff08481834e842`). Vor einer Blindprobe das Archiv geschlossen lassen. Der alte Branchname in Plan und Workflow belegt kein aktives Schreibziel.
+- **Wo die Forschung zu Nr. 632 liegt:** nicht auf `main`, sondern auf dem Branch `research/nr632-transcription-t0-t1-20261030` (Entwurfs-PR [#359](https://github.com/esany/paleo-type/pull/359)). Der Rückkehrpunkt ist die dortige `projects/ssta-20578-nr-632/STATUS.md`. Die gleichnamige Datei auf `main` ist vom 30.10.2026 und nicht der aktuelle Stand. Die Vorab-Gegenlesung liegt auf dem Branch `review/nr632-gegenlesung-vorab`.
 - **Archive und Originale zu Nr. 632** · [Wiedereinstieg ohne alten Chat](#wiedereinstieg).
 - **Prüfung des Gesamtsystems:** Am 21.11.2026 hat der Eigentümer entschieden: reparieren statt neu starten (D-022 in `DECISIONS.md`). Grundlage ist `engineering/evidence/audits/zweck-und-zielbild-2026-11-21-fassung-2.md`. Die Audit-Kette ([#398](https://github.com/esany/paleo-type/issues/398), [#405](https://github.com/esany/paleo-type/issues/405), [#411](https://github.com/esany/paleo-type/issues/411)–[#413](https://github.com/esany/paleo-type/issues/413) und die Entwurfs-PRs #401, #402, #408, #409, #414) ist auf seine Entscheidung hin beendet: geschlossen, nicht abgenommen, die Branches als `archiv/…` gesichert. Jeder einzelne Reparaturschritt braucht weiter seine Freigabe. Die Ursachenanalyse der bekannten Bugs (Warum-Ketten, Hypothese) steht in `engineering/evidence/audits/warum-ketten-bekannte-bugs-2026-11-21.md`.
 - **Systementwicklung:** Das Vorhaben SD-KA-01 ist abgeschlossen. Laut `engineering/configuration.json` gibt es keinen aktuellen Engineering-Fokus und keine laufende Änderung.
@@ -102,7 +100,7 @@ Ein allgemeiner Aufruf kann kontextabhängig aktuelle oder nächste Arbeit ermit
 
 ## Informationsarchitektur nach WP5
 
-[Die Anforderungskette](requirements/README.md) ergänzt die angenommene Baseline `domain-requirements.tsv` um Bedürfnisse, Funktionsvorschläge und eine erzeugte Ansicht. Die Zuordnungen haben einen eigenen Prüfstand. Der frühere gemischte Engineering-Bestand ist zu seinen inhaltlichen Eigentümern umgezogen, ohne dass sich Befugnis oder Aktualität geändert haben:
+`requirements/` ist jetzt bewusst schmal: `README.md` und die angenommene wiederverwendbare Baseline `domain-requirements.tsv`. Der frühere gemischte Engineering-Bestand ist zu seinen inhaltlichen Eigentümern umgezogen, ohne dass sich Befugnis oder Aktualität geändert haben:
 
 - Belege der begrenzten Änderung SD-KA: `engineering/changes/SD-KA-01/`;
 - Architekturbegründungen: `engineering/decisions/`;

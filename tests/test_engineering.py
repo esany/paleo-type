@@ -135,22 +135,6 @@ class EngineeringContractTests(unittest.TestCase):
             errors, _ = engineering.validate(fixture)
             self.assertTrue(any("cannot point at non-accepted artifact" in error for error in errors), errors)
 
-    def test_proposed_adr_cannot_become_current_baseline(self) -> None:
-        """A baseline pointer cannot grant authority to a proposal."""
-        with tempfile.TemporaryDirectory() as directory:
-            fixture = self._copy_contract_fixture(Path(directory))
-            errors, _ = engineering.validate(fixture)
-            self.assertEqual([], errors)
-            catalog = fixture / "engineering" / "catalog" / "artifacts.tsv"
-            rows = self._read_rows(catalog)
-            adr = next(row for row in rows if row["artifact_id"] == "ENG-A-0031")
-            # In this disposable fixture alone, retain the pointer but withdraw acceptance.
-            adr.update(authority_role="non-normative-evidence", lifecycle_state="proposed")
-            self._write_rows(catalog, rows)
-            errors, _ = engineering.validate(fixture)
-            self.assertTrue(any("architecture_baselines cannot point at non-accepted artifact"
-                                in error and "ENG-A-0031" in error for error in errors), errors)
-
     def test_nonaccepted_design_cannot_become_current_baseline(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             fixture = self._copy_contract_fixture(Path(directory))

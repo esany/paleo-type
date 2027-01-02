@@ -258,35 +258,3 @@ Lesehinweise des Eigentümers. Ein Hinweis ist keine Gegenlesung; was die KI dar
 > transdisziplinärer Ansatz
 
 > keinen Pfifferling wert
-
----
-
-## 02.01.2027 · ChatGPT · direkt
-
-Fundstelle im Gespräch zu [#432](https://github.com/esany/paleo-type/issues/432), fünf Beiträge in zeitlicher Folge. Bei U1, U2 und U4 bezeichnet […] ausschließlich das private Linkziel. Leerraum am Zeilenende und der Absatzabstand am Skill-Verweis sind für Markdown vereinheitlicht. Die eingeblendete Skill-Datei gehört nicht zum Wortlaut des Eigentümers.
-
-**U1**
-> [$ask-matt][…]
->
-> Erstelle dir initial einen Prompt aus meinem Auftrag - prüfe dich selbst auf Vollständigkeit und Drifts. Auch in der multiagentischen Bearbeitung. Prüfe deine Strukturen und Ressourcen auf Lücken, diese gilt es aktiv zu erkennen und funktional zu schließen.
->
->
-> du bist ein frischer ganzheitlich und systemisch transdisziplinärer Orchestrator dieses Repos - verschaffe dir ein tiefes Verständnis über den aktuellen Entwicklungsstand. du arbeitest multiagentisch. Prüfe die aktuelle Infrastruktur akribisch - sind alle Strukturen eingebunden .. haben wir verwaiste Repo-Teile, wenn ja wieso .. sind sie veraltet, oder sind zentrale Entwicklungskonzepte nicht mehr in die Entwicklungsarbeit eingebunden. Prüfe auch die aktuellen BRanches .. können hier klarere Strukturen erarbeitet werden, durch zusammenlegung oder Übernahme auf Main - können andere archiviert oder gelöscht werden?
->
-> unser Doc Ordner ist ein FAIL - er ist nicht auf der Höhe von SOTA für Multiagentisches Entwicklung. Wir haben massive Wissensmopole und -silos in den Repostrukturen, wie in den Issues - das stellt eine massive Fehlerquelle dar! Dieses Wissens müssen wir funktional für die Entwicklung verfügbar machen .. in specs bzw. als Knowledge-Base .. welche Sota ansätze gibt es hierfür - berücksichtige unsere Requirments und auch die perpektivische Weiterentwicklung des Systems! Prüfe auch hier auf SOTA - mach Unsicherheiten transparent - Gib mir transparente Entscheidungsvorlagen, bereite auch Infrastruktur - Architektur vor, damit wir die Vorzugsvariante umsetzen und bauen können.
-
-**U2**
-> [$ask-matt][…]
->
-> FAIL:
->
-> Erstelle dir initial einen Prompt aus meinem Auftrag - prüfe dich selbst auf Vollständigkeit und Drifts. Auch in der multiagentischen Bearbeitung. Prüfe deine Strukturen und Ressourcen auf Lücken, diese gilt es aktiv zu erkennen und funktional zu schließen.
-
-**U3**
-> Erstelle dir daraus einen Issue - teile ggf. modular, damit du Aufgaben aktiv abschließen kannst bzw. dich selber besser kontrollieren kannst.
-
-**U4**
-> nutze immer passgenau [$ask-matt][…] ..prüfe sauber und detailliert das skill repertoire auf passfähige unterstützung - prüfe zuvor, ob unser repo auch passfähig zu den skills ist, oder Anpassungen erfolgen müssen, dass diese sauber arbeiten können
-
-**U5**
-> FAIL - hast du meinen O-Ton sauber wiedergegegebn .. oder bereits KI Aggregation, Drift und Zusammenfassungen genutzt, und damit meinen Auftrag verfälscht!!! schwerer FAIL .. prüfe das in einem Subagenten nach und korrigiere die Aufträge und alle Abgeleiteten Dokumente

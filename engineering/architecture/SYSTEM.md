@@ -16,7 +16,7 @@ WP1 established the semantic/catalog foundation; WP2 implemented accepted-baseli
 
 The executable current-state surface is derived from `engineering/configuration.json`, `engineering/changes/SD-KA-01/STATE.json` and managed catalogs. `tools/engineering_context.py` builds role/task context views; `tools/prompt.py` implements the bounded prompt interaction contract; `tools/check.py` is the shared local/CI deterministic full check; `tools/engineering_fitness.py` checks the admitted repository-testable ENG-FIT surface. None chooses accepted architecture by newest file, newest path, newest Git commit, Issue/PR state or CI success.
 
-The canonical configuration now records no active SD-KA change and no current focus. WP5 moved 74 classified artifacts into semantic owners while preserving stable IDs, exact pre-move blob identity, legacy-path continuity and rollback evidence. For the subsequent needs mapping, proposed functions and derived view, see the [requirements guide](../../requirements/README.md). Their presence does not change baseline authority. Cross-project Human decision/admission records moved to `engineering/evidence/decisions/` without transferring their authority into SD-KA-01.
+The canonical configuration now records no active SD-KA change and no current focus. WP5 moved 74 classified artifacts into semantic owners while preserving stable IDs, exact pre-move blob identity, legacy-path continuity and rollback evidence. `requirements/` is narrowed to its README and accepted reusable Requirement baseline. Cross-project Human decision/admission records moved to `engineering/evidence/decisions/` without transferring their authority into SD-KA-01.
 
 ## Boundaries
 
