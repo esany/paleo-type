@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import csv
 import hashlib
 import json
@@ -23,6 +24,28 @@ class EngineeringFitnessTests(unittest.TestCase):
         self.assertEqual({f"ENG-FIT-{i:02d}" for i in range(1, 10)}, set(report["checks"]))
         self.assertEqual("active", report["checks"]["ENG-FIT-08"]["applicability"])
         self.assertGreater(report["checks"]["ENG-FIT-08"]["row_count"], 0)
+
+    def test_structured_fixture_references_resolve_to_one_method(self) -> None:
+        """Check static test pointers only. Discovery and execution are separate."""
+        contract = json.loads((REPO / "engineering/assurance/fitness.json").read_text(encoding="utf-8"))
+        for family, ref in contract["fixture_families"].items():
+            if family in {"exact-head", "tiny-routine-change"}:  # descriptive evidence
+                continue
+            with self.subTest(family=family, ref=ref):
+                path, separator, method = ref.partition("::")
+                self.assertEqual(separator, "::")
+                source = REPO / path
+                self.assertEqual(source.resolve().parent, (REPO / "tests").resolve())
+                self.assertTrue(source.match("test_*.py"))
+                owner, _, name = method.rpartition(".")
+                self.assertTrue(name.startswith("test_"))
+                tree = ast.parse(source.read_text(encoding="utf-8"))
+                matches = [
+                    cls.name for cls in tree.body
+                    if isinstance(cls, ast.ClassDef) and (not owner or cls.name == owner)
+                    for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == name
+                ]
+                self.assertEqual(len(matches), 1, (ref, matches))
 
     def test_orphan_finding_is_detected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
